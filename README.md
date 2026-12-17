@@ -1,5 +1,22 @@
 <img src="icons/172x172/harbour-threesea.png" width="96" alt="Threesea's icon: a speech bubble afloat in a green sea">
 
+> [!WARNING]
+> **This application is not actively maintained.**
+> *For now.*
+>
+> I don't use SFOS as my main device anymore, and interacting with the forum has become draining for me. Due to time constraints (and the bad effect on my mood), I'm unable to actively maintain and test Threesea at a level I'm comfortable with, especially since I'm not even using it myself right now.
+>
+> This might change in the future, depending on how the climate in the forum and the usability of SFOS in my daily life evolve.
+>
+> **Until then:**
+>
+> The latest release still works, and it should keep working for at least some time.
+> Security vulnerabilities and breaking changes in the Threema architecture, tho, might happen at any time and without prior notice.
+>
+> Since the source is AGPL-licensed, forking and further development is up for grabs for anybody willing to do it.
+>
+> Thank you to everybody who trusted and used Threesea. 
+
 # Threesea
 
 **An unofficial [Threema](https://threema.ch) client for Sailfish OS.** Native, private, no Google.
