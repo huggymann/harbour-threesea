@@ -5,6 +5,17 @@ All notable changes. Versions follow `MAJOR.MINOR.PATCH`; each release is built 
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-18
+
+A dependency update so that `cargo audit` passes again: `serde_json` 1.0.154 had three
+published advisories (RUSTSEC-2026-0649, -0650 and -0659, all fixed in 1.0.157), and `serde`
+1.0.229 was yanked.
+
+Changed:
+
+- The Rust crates are updated within their pinned lines: `serde_json` 1.0.157 and `serde`,
+  `serde_core` and `serde_derive` 1.0.230, by [penttimus](https://github.com/penttimus).
+
 ## [0.5.0] - 2026-12-05
 
 Calls that work with Bluetooth headsets and can be answered on a locked phone, voice messages
