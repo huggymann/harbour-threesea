@@ -194,10 +194,10 @@ rustversion 1.0.23: MIT OR Apache-2.0; https://github.com/dtolnay/rustversion
 salsa20 0.10.2: MIT OR Apache-2.0; https://github.com/RustCrypto/stream-ciphers
 scrypt 0.11.0: MIT OR Apache-2.0; https://github.com/RustCrypto/password-hashes/tree/master/scrypt
 semver 1.0.28: MIT OR Apache-2.0; https://github.com/dtolnay/semver
-serde 1.0.229: MIT OR Apache-2.0; https://github.com/serde-rs/serde
-serde_core 1.0.229: MIT OR Apache-2.0; https://github.com/serde-rs/serde
-serde_derive 1.0.229: MIT OR Apache-2.0; https://github.com/serde-rs/serde
-serde_json 1.0.154: MIT OR Apache-2.0; https://github.com/serde-rs/json
+serde 1.0.230: MIT OR Apache-2.0; https://github.com/serde-rs/serde
+serde_core 1.0.230: MIT OR Apache-2.0; https://github.com/serde-rs/serde
+serde_derive 1.0.230: MIT OR Apache-2.0; https://github.com/serde-rs/serde
+serde_json 1.0.157: MIT OR Apache-2.0; https://github.com/serde-rs/json
 serde_repr 0.1.21: MIT OR Apache-2.0; https://github.com/dtolnay/serde-repr
 sha1 0.10.7: MIT OR Apache-2.0; https://github.com/RustCrypto/hashes
 sha1 0.11.0: MIT OR Apache-2.0; https://github.com/RustCrypto/hashes
@@ -2847,7 +2847,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 ==============================================================================
-Used by: adler2 2.0.1 (LICENSE-MIT), anyhow 1.0.105 (LICENSE-MIT), atomic-waker 1.1.2 (LICENSE-MIT), displaydoc 0.2.7 (LICENSE-MIT), fastrand 2.5.0 (LICENSE-MIT), itoa 1.0.19 (LICENSE-MIT), lazy_static 1.5.1 (LICENSE-MIT), linux-raw-sys 0.12.1 (LICENSE-MIT), once_cell 1.21.4 (LICENSE-MIT), pin-project-lite 0.2.19 (LICENSE-MIT), prettyplease 0.2.37 (LICENSE-MIT), proc-macro2 1.0.107 (LICENSE-MIT), quote 1.0.47 (LICENSE-MIT), rustix 1.1.6 (LICENSE-MIT), rustversion 1.0.23 (LICENSE-MIT), semver 1.0.28 (LICENSE-MIT), serde 1.0.229 (LICENSE-MIT), serde_core 1.0.229 (LICENSE-MIT), serde_derive 1.0.229 (LICENSE-MIT), serde_json 1.0.154 (LICENSE-MIT), serde_repr 0.1.21 (LICENSE-MIT), syn 2.0.119 (LICENSE-MIT), syn 3.0.10 (LICENSE-MIT), thiserror 2.0.21 (LICENSE-MIT), thiserror-impl 2.0.21 (LICENSE-MIT), typed-path 0.13.0 (LICENSE-MIT), unicode-ident 1.0.27 (LICENSE-MIT), zmij 1.0.23 (LICENSE-MIT)
+Used by: adler2 2.0.1 (LICENSE-MIT), anyhow 1.0.105 (LICENSE-MIT), atomic-waker 1.1.2 (LICENSE-MIT), displaydoc 0.2.7 (LICENSE-MIT), fastrand 2.5.0 (LICENSE-MIT), itoa 1.0.19 (LICENSE-MIT), lazy_static 1.5.1 (LICENSE-MIT), linux-raw-sys 0.12.1 (LICENSE-MIT), once_cell 1.21.4 (LICENSE-MIT), pin-project-lite 0.2.19 (LICENSE-MIT), prettyplease 0.2.37 (LICENSE-MIT), proc-macro2 1.0.107 (LICENSE-MIT), quote 1.0.47 (LICENSE-MIT), rustix 1.1.6 (LICENSE-MIT), rustversion 1.0.23 (LICENSE-MIT), semver 1.0.28 (LICENSE-MIT), serde 1.0.230 (LICENSE-MIT), serde_core 1.0.230 (LICENSE-MIT), serde_derive 1.0.230 (LICENSE-MIT), serde_json 1.0.157 (LICENSE-MIT), serde_repr 0.1.21 (LICENSE-MIT), syn 2.0.119 (LICENSE-MIT), syn 3.0.10 (LICENSE-MIT), thiserror 2.0.21 (LICENSE-MIT), thiserror-impl 2.0.21 (LICENSE-MIT), typed-path 0.13.0 (LICENSE-MIT), unicode-ident 1.0.27 (LICENSE-MIT), zmij 1.0.23 (LICENSE-MIT)
 ==============================================================================
 
 Permission is hereby granted, free of charge, to any
@@ -3266,7 +3266,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <http://unlicense.org/>
 
 ==============================================================================
-Used by: anyhow 1.0.105 (LICENSE-APACHE), constant_time_eq 0.6.2 (LICENSE-APACHE), itoa 1.0.19 (LICENSE-APACHE), libc 0.2.191 (LICENSE-APACHE), prettyplease 0.2.37 (LICENSE-APACHE), proc-macro2 1.0.107 (LICENSE-APACHE), proc-macro2-diagnostics 0.10.1 (LICENSE-APACHE), quote 1.0.47 (LICENSE-APACHE), rustversion 1.0.23 (LICENSE-APACHE), semver 1.0.28 (LICENSE-APACHE), serde 1.0.229 (LICENSE-APACHE), serde_core 1.0.229 (LICENSE-APACHE), serde_derive 1.0.229 (LICENSE-APACHE), serde_json 1.0.154 (LICENSE-APACHE), serde_repr 0.1.21 (LICENSE-APACHE), syn 2.0.119 (LICENSE-APACHE), syn 3.0.10 (LICENSE-APACHE), thiserror 2.0.21 (LICENSE-APACHE), thiserror-impl 2.0.21 (LICENSE-APACHE), typed-path 0.13.0 (LICENSE-APACHE), unicode-ident 1.0.27 (LICENSE-APACHE)
+Used by: anyhow 1.0.105 (LICENSE-APACHE), constant_time_eq 0.6.2 (LICENSE-APACHE), itoa 1.0.19 (LICENSE-APACHE), libc 0.2.191 (LICENSE-APACHE), prettyplease 0.2.37 (LICENSE-APACHE), proc-macro2 1.0.107 (LICENSE-APACHE), proc-macro2-diagnostics 0.10.1 (LICENSE-APACHE), quote 1.0.47 (LICENSE-APACHE), rustversion 1.0.23 (LICENSE-APACHE), semver 1.0.28 (LICENSE-APACHE), serde 1.0.230 (LICENSE-APACHE), serde_core 1.0.230 (LICENSE-APACHE), serde_derive 1.0.230 (LICENSE-APACHE), serde_json 1.0.157 (LICENSE-APACHE), serde_repr 0.1.21 (LICENSE-APACHE), syn 2.0.119 (LICENSE-APACHE), syn 3.0.10 (LICENSE-APACHE), thiserror 2.0.21 (LICENSE-APACHE), thiserror-impl 2.0.21 (LICENSE-APACHE), typed-path 0.13.0 (LICENSE-APACHE), unicode-ident 1.0.27 (LICENSE-APACHE)
 ==============================================================================
 
 Apache License
