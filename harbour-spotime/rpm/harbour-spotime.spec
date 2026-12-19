@@ -25,16 +25,9 @@ BuildRequires:  pkgconfig(Qt5Quick)
 BuildRequires:  pkgconfig(Qt5DBus)
 BuildRequires:  pkgconfig(Qt5Multimedia)
 BuildRequires:  desktop-file-utils
-%if %{with full}
-# The tokens and the offline store's key live in Sailfish Secrets (ADR 0005); not every image
-# ships the daemon (the 5.1 emulator does not).
-Requires:   sailfishsecretsdaemon
-Requires:   sailfishsecretsdaemon-secretsplugins-default
-BuildRequires:  pkgconfig(sailfishsecrets)
-# The now-playing cover's system controls (Amber.Mpris, not Harbour-allowed: Lite leaves it out).
-Requires:   amber-qml-plugin-mpris
-BuildRequires:  pkgconfig(amber-qml-plugin-mpris)
-%endif
+# Sailfish Secrets will hold the tokens and the offline store's key (ADR 0005), with Phase 1's
+# SecretStore in the bridge; its packages are added then (the SDK image has its client library,
+# the emulator has no daemon).
 
 %description
 Native Sailfish OS client for Spotify, built on librespot and Spotify's Web API.

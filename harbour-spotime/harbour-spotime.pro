@@ -64,7 +64,8 @@ INSTALLS += licenses
 # Lite build (Jolla Store rules) must not contain them.
 full {
     DEFINES += SPOTIME_FULL
-    PKGCONFIG += sailfishsecrets
+    # Sailfish Secrets (tokens, offline key) is a runtime dependency in the spec; nothing links
+    # its client library yet (Phase 1's SecretStore adds `PKGCONFIG += sailfishsecrets` here).
     service.files = systemd/harbour-spotime.service
     service.path = /usr/lib/systemd/user
     INSTALLS += service
