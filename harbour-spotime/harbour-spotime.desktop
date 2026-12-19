@@ -1,0 +1,21 @@
+[Desktop Entry]
+Type=Application
+X-Nemo-Application-Type=silica-qt5
+Icon=harbour-spotime
+Exec=harbour-spotime
+Name=Spotime
+Comment=Unofficial Spotify client
+# Launch through D-Bus: if Spotime is still running without a window (background playback, Full),
+# the launcher asks it to show its window instead of trying to start it again.
+X-Maemo-Service=org.spotime.harbour-spotime
+X-Maemo-Object-Path=/
+X-Maemo-Method=org.spotime.harbourspotime.activate
+
+[X-Sailjail]
+# Internet for Spotify's hosts; Music and Documents for the encrypted offline store's size limit
+# and exports; Secrets for the tokens and the offline key (Full only; Lite leaves it out,
+# ADR 0006).
+Permissions=Internet;Music;Documents;MediaIndexing
+OrganizationName=org.spotime
+ApplicationName=harbour-spotime
+ExecDBus=harbour-spotime

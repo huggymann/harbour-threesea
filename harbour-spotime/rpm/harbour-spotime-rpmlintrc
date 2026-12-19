@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# rpmlint's known noise for this package (the Jolla Store's own check, rpmvalidation, passes).
+from Config import *
+# No %changelog in the spec: CHANGELOG.md is the record.
+addFilter("no-changelogname-tag")

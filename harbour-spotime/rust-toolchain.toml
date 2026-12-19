@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Pinned to what librespot 0.8 needs (MSRV 1.88; SFOS ships 1.75, see
+# docs/decisions/0007-rust-toolchain.md). The SDK image (scripts/sdk/Dockerfile) ships exactly
+# this toolchain; scripts/build-core.sh never lets rustup fetch another.
+[toolchain]
+channel = "1.95.0"
+targets = ["aarch64-unknown-linux-gnu", "armv7-unknown-linux-gnueabihf", "i686-unknown-linux-gnu"]
+profile = "minimal"

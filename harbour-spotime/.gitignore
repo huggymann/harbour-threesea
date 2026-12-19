@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: GPL-3.0-only
+/target
+/RPMS
+/tools
+/.local
+*.user
+*.qm
+/audit.toml
+/third_party/*/*.cargo-checksum.json

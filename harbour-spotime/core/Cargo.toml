@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: GPL-3.0-only
+[package]
+name = "spotime-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Spotify client core for harbour-spotime: auth, Web API, librespot playback, offline store"
+
+[lib]
+# A static library the Qt bridge links; no cdylib, the C ABI lives in `ffi`.
+crate-type = ["staticlib", "rlib"]
+
+[features]
+default = []
+# A Jolla Store build leaves the GitHub update check out (ADR 0008).
+store = []
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt", "sync", "time", "macros"] }
+zeroize = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# librespot 0.8.0 (the Spotify session and audio; probe: docs/research/librespot-probe.md).
+# A normal dependency, not a dev one: only then does its rustls feature chain reach its core's
+# proxy (a dev-only one would leave the core on the TLS-less proxy default, which needs OpenSSL).
+librespot = { version = "=0.8.0", default-features = false, features = ["rustls-tls-webpki-roots"] }
+# What the patched vergen-gitcl exports: one vergen-lib for both vergen and vergen-gitcl.
+vergen = { version = "=9.1.0", default-features = false }
+vergen-lib = { version = "=9.1.0" }

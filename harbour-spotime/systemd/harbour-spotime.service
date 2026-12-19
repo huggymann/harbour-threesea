@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# The Full flavour's background playback (ADR 0006): at login the app starts without a window, so
+# the queue keeps playing after the window was closed. The app does nothing until it has a queue
+# (Phase 3); until then the process waits for one.
+[Unit]
+Description=Spotime background playback
+After=lipstick.service
+
+[Service]
+Type=simple
+# Sailjail only runs the .desktop's exact Exec line, so the window-less start is a D-Bus call.
+ExecStart=/usr/bin/gdbus call --session --timeout 10 --dest org.spotime.harbour-spotime \
+    --object-path / --method org.spotime.harbourspotime.background
+RemainAfterExit=yes
+# If the app isn't there yet (first login), try again a little later.
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=post-user-session.target

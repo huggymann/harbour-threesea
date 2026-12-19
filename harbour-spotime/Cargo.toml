@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: GPL-3.0-only
+[workspace]
+members = ["core"]
+default-members = ["core"]
+resolver = "2"
+
+# librespot-core's build script fails with vergen-gitcl 1.0.x and vergen 9.1.0 (two vergen-lib
+# crates, E0277). The patched copy pins one; vergen/vergen-lib stay pinned to what it exports
+# (core's dependencies). Remove when librespot's build works with released vergen crates again.
+[patch.crates-io]
+vergen-gitcl = { path = "third_party/vergen-gitcl" }
+# librespot 0.8.0's proxy takes hyper-rustls 0.26, i.e. rustls 0.22, which has advisories. The
+# copy moves it to hyper-rustls 0.27/tokio-rustls 0.26 (rustls 0.23), no source change.
+hyper-proxy2 = { path = "third_party/hyper-proxy2" }
+# librespot-core 0.8.0's quick-xml 0.38 has advisories; the copy takes 0.41 (one API call).
+librespot-core = { path = "third_party/librespot-core" }
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "GPL-3.0-only"
+repository = "https://github.com/penttimus/harbour-spotime"
+
+[profile.release]
+# Small and fast enough for a phone; panic unwinding stays (the FFI catches at the boundary).
+opt-level = "s"
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"

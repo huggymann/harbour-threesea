@@ -1,0 +1,84 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# On every push and pull request that changes more than Markdown files: the checks (scripts/check.sh)
+# and both flavours built for all three architectures, the Lite ones through the Jolla Store's
+# validator. A C++ or QML change that stops building shows on the push that did it.
+name: CI
+
+on:
+  push:
+    paths-ignore:
+      - '**.md'
+  pull_request:
+    paths-ignore:
+      - '**.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rust toolchain (rust-toolchain.toml)
+        run: rustup show active-toolchain || rustup toolchain install
+      - name: Rust build output from the cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: rust-checks-${{ hashFiles('rust-toolchain.toml') }}-${{ hashFiles('Cargo.lock') }}
+          restore-keys: rust-checks-${{ hashFiles('rust-toolchain.toml') }}-
+      - name: cargo-audit from the cache
+        id: cargo-audit
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cargo/bin/cargo-audit
+          key: cargo-audit-0.22.2-ubuntu-24.04
+      - name: cargo-audit
+        if: steps.cargo-audit.outputs.cache-hit != 'true'
+        run: cargo install cargo-audit --locked --version 0.22.2
+      - name: Checks
+        run: scripts/check.sh
+        env:
+          CARGO_INCREMENTAL: 0
+
+  sdk-build:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        flavour: [full, lite]
+        arch: [aarch64, armv7hl, i486]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Sailfish SDK image
+        run: scripts/ci-prepare-sdk.sh
+      # The crates; our own are built anew, as a checkout makes their files newer.
+      - name: Rust build output from the cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            target/cargo-home
+            target/release
+            target/*-unknown-linux-*
+          key: rust-${{ matrix.arch }}-${{ hashFiles('rust-toolchain.toml') }}-${{ hashFiles('Cargo.lock') }}
+          restore-keys: rust-${{ matrix.arch }}-${{ hashFiles('rust-toolchain.toml') }}-
+      - name: Build
+        run: FLAVOUR=${{ matrix.flavour }} FLAVOUR_SUFFIX=0 scripts/sdk-build.sh ${{ matrix.arch }}
+      # The Lite flavour is what the Jolla Store takes: Jolla's own validator must pass.
+      - name: Harbour validation (Lite)
+        if: matrix.flavour == 'lite'
+        run: scripts/validate-rpm.sh RPMS/lite/harbour-spotime-*-1.${{ matrix.arch }}.rpm
+      - name: Look inside the package
+        run: scripts/check-package.sh RPMS/${{ matrix.flavour }}/harbour-spotime-[0-9]*-1.${{ matrix.arch }}.rpm
