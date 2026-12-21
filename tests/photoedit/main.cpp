@@ -169,8 +169,15 @@ void squarePictures(const QString &dir)
         panorama.setText(QStringLiteral("Comment"), QString::fromLatin1(Secret));
         const QString path = dir + "/panorama." + format;
         check(panorama.save(path), "panorama fixture");
+        // Read first, the file removed before preparing: what ThreeseBackend::sendSquarePicture
+        // does with the edited copy PictureChooser removes as soon as it has handed it over.
+        QFile file(path);
+        check(file.open(QIODevice::ReadOnly), "panorama readable");
+        const QByteArray bytes = file.readAll();
+        file.close();
+        check(QFile::remove(path), "panorama removed before preparing");
         QByteArray jpeg, safe;
-        check(PhotoEdit::squarePicture(path, jpeg, &safe).isEmpty(), "square panorama prepared");
+        check(PhotoEdit::squarePicture(bytes, jpeg, &safe).isEmpty(), "square panorama prepared");
         const QImage picture = QImage::fromData(jpeg);
         check(picture.size() == QSize(512, 512), "normal picture dimensions");
         check(QImage::fromData(safe).size() == QSize(400, 400), "Safe picture dimensions");
@@ -178,13 +185,14 @@ void squarePictures(const QString &dir)
               "panorama centre fills the picture");
         check(!jpeg.contains(Secret) && !safe.contains(Secret), "both outputs strip metadata");
     }
-    QFile large(dir + "/large.ppm");
-    large.open(QIODevice::WriteOnly);
-    large.write("P6\n40000 1000\n255\n");
-    large.close();
     QByteArray jpeg;
-    check(PhotoEdit::squarePicture(large.fileName(), jpeg, nullptr) == QStringLiteral("unsupported picture size")
-          && jpeg.isEmpty(), "oversized input refused before decoding");
+    check(PhotoEdit::squarePicture(QByteArrayLiteral("P6\n40000 1000\n255\n"), jpeg, nullptr)
+                  == QStringLiteral("unsupported picture size")
+              && jpeg.isEmpty(),
+          "oversized input refused before decoding");
+    check(PhotoEdit::squarePicture(QByteArray(), jpeg, nullptr) == QStringLiteral("unsupported picture size")
+              && jpeg.isEmpty(),
+          "nothing to read: refused");
 }
 
 void turnsAndCuts()

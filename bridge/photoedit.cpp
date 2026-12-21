@@ -78,9 +78,12 @@ QImage withoutMetadata(const QImage &image)
     return bare.copy();
 }
 
-QString squarePicture(const QString &path, QByteArray &jpeg, QByteArray *safeJpeg)
+QString squarePicture(const QByteArray &data, QByteArray &jpeg, QByteArray *safeJpeg)
 {
-    QImageReader reader(path);
+    QBuffer source;
+    source.setData(data);
+    source.open(QIODevice::ReadOnly);
+    QImageReader reader(&source);
     reader.setAutoTransform(true);
     const QSize full = reader.size();
     // Some Qt 5 readers decode the full image before applying a crop or scale.

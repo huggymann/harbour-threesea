@@ -14,8 +14,10 @@ namespace PhotoEdit {
 // comments, a PNG's text chunks) through scaling and copying, and Qt's writers write it out again.
 QImage withoutMetadata(const QImage &image);
 
-// Prepare the centre crop for a contact or group, with the optional Safe-sized copy.
-QString squarePicture(const QString &path, QByteArray &jpeg, QByteArray *safeJpeg);
+// Prepare the centre crop for a contact or group, with the optional Safe-sized copy, from the
+// picture file's bytes: the caller reads the file while it is sure to be there (the edited copy
+// PictureChooser hands over is removed as soon as its signal returns, before a worker runs).
+QString squarePicture(const QByteArray &data, QByteArray &jpeg, QByteArray *safeJpeg);
 
 // Zeroes the pixels if nothing else shares them (decrypted pictures, once done with).
 void wipe(QImage &image);

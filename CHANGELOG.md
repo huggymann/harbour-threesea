@@ -5,6 +5,13 @@ All notable changes. Versions follow `MAJOR.MINOR.PATCH`; each release is built 
 
 ## [Unreleased]
 
+Fixed:
+
+- Setting a profile or group picture failed with a short error, nearly every time since 0.3.0:
+  the edited copy of the picture was removed before the picture was read from it. It is now read
+  at once, and a picture that can't be prepared says why in the log, by
+  [huggymann](https://github.com/huggymann).
+
 ## [0.5.2] - 2026-12-21
 
 The first release of this fork ([huggymann/harbour-threesea](https://github.com/huggymann/harbour-threesea)):
