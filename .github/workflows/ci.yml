@@ -39,10 +39,11 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # The TLS pin check (scripts/check-pins.py) reads upstream's file from the
-          # threema-android submodule; with CI set (GitHub sets it) a missing file fails it.
-          submodules: true
           persist-credentials: false
+      # The submodules, retried (scripts/ci-submodules.sh). The TLS pin check
+      # (scripts/check-pins.py) reads upstream's file from the threema-android submodule; with CI
+      # set (GitHub sets it) a missing file fails it.
+      - run: scripts/ci-submodules.sh
       - name: Rust toolchain (rust-toolchain.toml) and protoc
         run: |
           rustup show active-toolchain || rustup toolchain install
@@ -96,9 +97,10 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # The core compiles in Android's list of bad passwords from the threema-android submodule.
-          submodules: true
           persist-credentials: false
+      # The submodules, retried (scripts/ci-submodules.sh). The core compiles in Android's list of
+      # bad passwords from the threema-android submodule.
+      - run: scripts/ci-submodules.sh
       - name: Nightly toolchain and protoc
         run: |
           rustup toolchain install nightly --profile minimal
@@ -112,8 +114,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          submodules: true
           persist-credentials: false
+      # The submodules, retried (scripts/ci-submodules.sh)
+      - run: scripts/ci-submodules.sh
       - name: Sailfish SDK image
         run: |
           scripts/ci-prepare-sdk.sh
@@ -139,8 +142,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          submodules: true
           persist-credentials: false
+      # The submodules, retried (scripts/ci-submodules.sh)
+      - run: scripts/ci-submodules.sh
       - name: Sailfish SDK image
         run: scripts/ci-prepare-sdk.sh
       # The map renderer takes long to build; its result is kept per architecture and pin.

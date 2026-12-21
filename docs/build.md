@@ -52,6 +52,23 @@ what is about to be committed, before every commit. The private-data check reads
 `.local/private-patterns` (local, ignored by git: one extended regex per line, e.g. test
 credentials) and reports only file names, never the match.
 
+## Checks with Docker only (no Rust on the host)
+
+```sh
+git submodule update --init --depth 1   # once, if cloned without --recurse-submodules
+scripts/docker-check.sh                 # scripts/check.sh in a container
+scripts/docker-check.sh --full          # + libthreema's tests, the C ABI under ASan, every SDK test
+scripts/docker-check.sh --quick         # private data, logging, TLS pins and format only
+```
+
+`scripts/docker-check.sh` builds the image `harbour-threesea-check:<toolchain>` once
+(`scripts/check-image/Dockerfile`: the Rust toolchain `rust-toolchain.toml` pins, nightly for the
+ASan run, `cargo-audit` 0.22.2 like CI) and runs the checks in it as the host user on this tree.
+Crates are kept in `target/docker-cargo`, build output in `target/` as on the host. `--full` runs
+the SDK tests on the host (`scripts/run-sdk-tests.sh` starts the SDK image itself). Together with
+`scripts/sdk-build.sh` below this is everything CI does, on a machine with Docker alone. Room:
+about 16 GB for the SDK image, the same again for `target/` with every architecture built.
+
 ## Device RPMs
 
 ```sh

@@ -117,7 +117,8 @@ harbour-threesea/
                             (STORE=1), %bcond_with demo the emulator's demo data
   systemd/                  Full only: user service starting the app at login
   notifications/            Full only: lipstick's category of the incoming call's notification
-  scripts/                  sdk-build.sh = full Docker build (sdk/Dockerfile), build-core.sh,
+  scripts/                  sdk-build.sh = full Docker build (sdk/Dockerfile), docker-check.sh =
+                            check.sh with Docker only (check-image/Dockerfile), build-core.sh,
                             maplibre/ (the bundled map renderer: pins, build, our patch),
                             update-libthreema.sh, emulator*.py/sh (UI testing), check.sh (all
                             checks; hooks/pre-commit runs its quick part), check-qml.py (UI
@@ -562,8 +563,9 @@ section under "Known"; details in `docs/STATUS.md`.
   touches only the files you meant to change. No pull requests to Threema (user decision).
 - **Git workflow:** work happens on `main`; a release is a version bump plus a CHANGELOG
   section merged into `release` by pull request, which CI builds and publishes
-  (docs/release.md). Commits are authored as `penttimus <348773418+penttimus@users.noreply.github.com>`
-  (set in the repository's git config). `scripts/check.sh` before pushing; the pre-commit hook
+  (docs/release.md). This is huggymann's fork of penttimus/harbour-threesea: commits are authored
+  as `huggymann <61777949+huggymann@users.noreply.github.com>` (set in the repository's git
+  config), never under someone else's name. `scripts/check.sh` before pushing; the pre-commit hook
   runs its quick part.
 - **Public repository:** no personal data in files, tests or commit messages: no real Threema
   IDs, names, phone numbers, e-mail addresses, PINs, device names or test credentials (made-up
