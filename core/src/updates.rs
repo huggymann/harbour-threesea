@@ -13,7 +13,7 @@ use std::{sync::Arc, time::Duration};
 use serde_json::Value;
 
 /// The repository whose releases are checked.
-pub const REPOSITORY: &str = "penttimus/harbour-threesea";
+pub const REPOSITORY: &str = "huggymann/harbour-threesea";
 /// The only host the check contacts.
 #[cfg(not(feature = "store"))]
 const HOST: &str = "api.github.com";

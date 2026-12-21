@@ -55,5 +55,5 @@ others can't write to them. Details: [docs/android-backup-design.md](docs/androi
 ## Verifying a release
 
 Each release lists `SHA256SUMS`, and every RPM has a build provenance attestation:
-`gh attestation verify <file>.rpm --repo penttimus/harbour-threesea` shows that it was built by
+`gh attestation verify <file>.rpm --repo huggymann/harbour-threesea` shows that it was built by
 this repository's release workflow from the tagged source.

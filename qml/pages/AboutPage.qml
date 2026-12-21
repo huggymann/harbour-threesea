@@ -222,7 +222,7 @@ Page {
                 color: Theme.highlightColor
                 linkColor: Theme.primaryColor
                 //% "Source code and bug reports: %1"
-                plainText: qsTrId("threesea-la-license-source").arg("https://github.com/penttimus/harbour-threesea")
+                plainText: qsTrId("threesea-la-license-source").arg("https://github.com/huggymann/harbour-threesea")
             }
         }
 

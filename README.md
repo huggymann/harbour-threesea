@@ -21,9 +21,9 @@
 
 **An unofficial [Threema](https://threema.ch) client for Sailfish OS.** Native, private, no Google.
 
-[![CI](https://github.com/penttimus/harbour-threesea/actions/workflows/ci.yml/badge.svg)](https://github.com/penttimus/harbour-threesea/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/penttimus/harbour-threesea?label=release)](https://github.com/penttimus/harbour-threesea/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/penttimus/harbour-threesea/total)](https://github.com/penttimus/harbour-threesea/releases)
+[![CI](https://github.com/huggymann/harbour-threesea/actions/workflows/ci.yml/badge.svg)](https://github.com/huggymann/harbour-threesea/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/huggymann/harbour-threesea?label=release)](https://github.com/huggymann/harbour-threesea/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/huggymann/harbour-threesea/total)](https://github.com/huggymann/harbour-threesea/releases)
 [![Sailfish OS 5.1+](https://img.shields.io/badge/Sailfish%20OS-5.1%2B-1b9ac2)](#install)
 [![Get it with Harpoon](https://img.shields.io/badge/get%20it%20with-Harpoon-2e7d32)](#install)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
@@ -69,12 +69,12 @@
 releases and keeps them up to date, picking the right package for your phone
 ([forum thread](https://forum.sailfishos.org/t/obtainium-like-installer-for-sailfish-harpoon/34515)).
 
-<img src="docs/assets/harpoon-qr.svg" width="160" align="right" alt="QR code: github.com/penttimus/harbour-threesea">
+<img src="docs/assets/harpoon-qr.svg" width="160" align="right" alt="QR code: github.com/huggymann/harbour-threesea">
 
 1. Install Harpoon from its [latest release](https://github.com/JuhaniLehtimaeki/Harpoon/releases/latest)
    (Sailfish OS 5.0+, allow untrusted software in Settings).
 2. In Harpoon, add an app: **scan the QR code**, or paste
-   `https://github.com/penttimus/harbour-threesea`.
+   `https://github.com/huggymann/harbour-threesea`.
 3. Pick **full** when Harpoon asks which build you want (see [below](#full-or-lite)). Releases
    up to 0.3.1 name their files so that it can't ask: in the same dialog, set
    **Package filter (regular expression)** to `full` (or `lite`). The filter keeps working later.
@@ -84,7 +84,7 @@ recognises a Threesea you installed by hand, and shows its icon.
 
 ### By hand
 
-Download the RPM for your phone from the [releases](https://github.com/penttimus/harbour-threesea/releases/latest)
+Download the RPM for your phone from the [releases](https://github.com/huggymann/harbour-threesea/releases/latest)
 (`aarch64` for current phones, `armv7hl` for older ones) and open it on the phone
 ([details](docs/release.md#installing-a-release-on-a-phone)). Every release is built by GitHub
 Actions from the tagged source, with checksums and [build attestations](SECURITY.md#verifying-a-release).
@@ -161,7 +161,7 @@ With "Encrypt stored data" on, Threesea asks for that passphrase first. Nothing 
 
 ## Contributing
 
-Bug reports and pull requests are welcome in the [issues](https://github.com/penttimus/harbour-threesea/issues).
+Bug reports and pull requests are welcome in the [issues](https://github.com/huggymann/harbour-threesea/issues).
 
 Everything the AI was told and learned is in the repository, so anyone can pick up the work:
 [CLAUDE.md](CLAUDE.md) is the standing brief, [docs/](docs) has the decisions, protocol notes,
@@ -170,7 +170,7 @@ audits and the [status log](docs/STATUS.md). `scripts/check.sh` runs all checks.
 Build with Docker ([details](docs/build.md)):
 
 ```sh
-git clone --recurse-submodules --shallow-submodules https://github.com/penttimus/harbour-threesea
+git clone --recurse-submodules --shallow-submodules https://github.com/huggymann/harbour-threesea
 cd harbour-threesea && scripts/sdk-build.sh aarch64
 ```
 
@@ -179,6 +179,7 @@ cd harbour-threesea && scripts/sdk-build.sh aarch64
 <!-- contributors: written by scripts/make-contributors.py from contributors.json -->
 - **[penttimus](https://github.com/penttimus)**, since 27 October 2026
 - **[jmpx448](https://github.com/jmpx448)**, since 8 November 2026
+- **[huggymann](https://github.com/huggymann)**, since 21 December 2026: **new in 0.5.2**
 <!-- /contributors -->
 
 ## Credits

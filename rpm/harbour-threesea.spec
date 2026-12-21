@@ -18,10 +18,10 @@
 %endif
 Name:       harbour-threesea
 Summary:    Unofficial Threema client for Sailfish OS
-Version:    0.5.0
+Version:    0.5.2
 Release:    1
 License:    AGPLv3
-URL:        https://github.com/penttimus/harbour-threesea
+URL:        https://github.com/huggymann/harbour-threesea
 Source0:    %{name}-%{version}.tar.bz2
 Source1:    %{name}-rpmlintrc
 Requires:   sailfishsilica-qt5 >= 0.10.9

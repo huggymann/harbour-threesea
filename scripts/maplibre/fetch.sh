@@ -13,6 +13,17 @@ ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 SRC=$ROOT/target/maplibre-src
 mkdir -p "$SRC"
 
+# Network steps are tried up to five times: GitHub answers a busy runner with a 503 now and then
+# (CI, 2026-12-18), and one such answer shouldn't fail a build.
+retry() {
+  n=1
+  until "$@"; do
+    [ $n -lt 5 ] || return 1
+    echo "retrying ($n): $*" >&2
+    n=$((n + 1)); sleep 15
+  done
+}
+
 fetch() { # dir url commit
   dir=$SRC/$1
   if [ -d "$dir/.git" ] && [ "$(git -C "$dir" rev-parse HEAD)" = "$3" ] &&
@@ -21,11 +32,11 @@ fetch() { # dir url commit
   fi
   rm -rf "$dir"
   git init -q "$dir"
-  git -C "$dir" fetch -q --depth 1 "$2" "$3"
+  retry git -C "$dir" fetch -q --depth 1 "$2" "$3"
   git -C "$dir" -c advice.detachedHead=false checkout -q FETCH_HEAD
   [ "$(git -C "$dir" rev-parse HEAD)" = "$3" ] || { echo "$1: wrong commit" >&2; exit 1; }
   # The submodules at the commits the superproject records.
-  git -C "$dir" submodule update -q --init --recursive --depth 1 --jobs 4
+  retry git -C "$dir" submodule update -q --init --recursive --depth 1 --jobs 4
   touch "$dir/.fetched"
 }
 

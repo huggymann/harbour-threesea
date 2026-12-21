@@ -149,7 +149,7 @@ def main():
     out.append("")
     out.append("Threesea is free software under the GNU Affero General Public License, version 3")
     out.append("(AGPL-3.0-only), in the file LICENSE next to this one. Its source code:")
-    out.append("https://github.com/penttimus/harbour-threesea")
+    out.append("https://github.com/huggymann/harbour-threesea")
     out.append("It contains libthreema and code adapted from threema-android, both by Threema AG")
     out.append("(https://github.com/threema-ch/threema-android), under the same licence.")
     out.append("")
