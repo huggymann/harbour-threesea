@@ -5,16 +5,29 @@ All notable changes. Versions follow `MAJOR.MINOR.PATCH`; each release is built 
 
 ## [Unreleased]
 
-## [0.5.1] - 2026-12-18
+## [0.5.2] - 2026-12-21
 
-A dependency update so that `cargo audit` passes again: `serde_json` 1.0.154 had three
-published advisories (RUSTSEC-2026-0649, -0650 and -0659, all fixed in 1.0.157), and `serde`
-1.0.229 was yanked.
+The first release of this fork ([huggymann/harbour-threesea](https://github.com/huggymann/harbour-threesea)):
+a dependency update so that `cargo audit` passes again, and CI that builds on the fork. 0.5.1
+was prepared but never released.
 
 Changed:
 
-- The Rust crates are updated within their pinned lines: `serde_json` 1.0.157 and `serde`,
-  `serde_core` and `serde_derive` 1.0.230, by [penttimus](https://github.com/penttimus).
+- The Rust crates are updated within their pinned lines: `serde_json` 1.0.157 (1.0.154 had
+  RUSTSEC-2026-0649, -0650 and -0659) and `serde`, `serde_core` and `serde_derive` 1.0.230
+  (1.0.229 was yanked), by [huggymann](https://github.com/huggymann).
+- CI tries the submodules, the map renderer's sources and the advisory database a few times
+  before it fails: GitHub's network hiccups failed builds that had nothing wrong with them, by
+  [huggymann](https://github.com/huggymann).
+
+Added:
+
+- `scripts/docker-check.sh`: all of CI's checks on a machine with Docker only, no Rust needed
+  (docs/build.md), by [huggymann](https://github.com/huggymann).
+
+New contributors:
+
+- [huggymann](https://github.com/huggymann)
 
 ## [0.5.0] - 2026-12-05
 

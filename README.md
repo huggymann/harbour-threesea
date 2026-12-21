@@ -179,6 +179,7 @@ cd harbour-threesea && scripts/sdk-build.sh aarch64
 <!-- contributors: written by scripts/make-contributors.py from contributors.json -->
 - **[penttimus](https://github.com/penttimus)**, since 27 October 2026
 - **[jmpx448](https://github.com/jmpx448)**, since 8 November 2026
+- **[huggymann](https://github.com/huggymann)**, since 21 December 2026: **new in 0.5.2**
 <!-- /contributors -->
 
 ## Credits

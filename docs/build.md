@@ -61,7 +61,7 @@ scripts/docker-check.sh --full          # + libthreema's tests, the C ABI under 
 scripts/docker-check.sh --quick         # private data, logging, TLS pins and format only
 ```
 
-`scripts/docker-check.sh` builds the image `harbour-threesea-check:<toolchain>` once
+`scripts/docker-check.sh` builds the image `harbour-threesea-check:<toolchain>-<Dockerfile hash>` once
 (`scripts/check-image/Dockerfile`: the Rust toolchain `rust-toolchain.toml` pins, nightly for the
 ASan run, `cargo-audit` 0.22.2 like CI) and runs the checks in it as the host user on this tree.
 Crates are kept in `target/docker-cargo`, build output in `target/` as on the host. `--full` runs

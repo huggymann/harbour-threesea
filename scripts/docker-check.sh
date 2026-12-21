@@ -13,7 +13,8 @@ set -eu
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 cd "$ROOT"
 RUST=$(sed -n 's/^channel = "\(.*\)"/\1/p' rust-toolchain.toml)
-IMAGE=harbour-threesea-check:$RUST
+# The Dockerfile's hash in the tag: a changed one is built anew.
+IMAGE=harbour-threesea-check:$RUST-$(sha256sum scripts/check-image/Dockerfile | cut -c1-12)
 
 full=false
 args=
@@ -38,9 +39,10 @@ run() {
 }
 
 failed=0
-# protoc for libthreema's build, fetched once into tools/ (scripts/fetch-protoc.sh).
-# shellcheck disable=SC2086 # args: zero or more single-word flags
-run "export PROTOC=\$(scripts/fetch-protoc.sh); scripts/check.sh$args" || failed=1
+# The crates of every target first, as CI does: the licence notices (scripts/make-notices.py) read
+# them offline. protoc for libthreema's build, fetched once into tools/ (scripts/fetch-protoc.sh).
+run "cargo fetch --locked && export PROTOC=\$(scripts/fetch-protoc.sh) && scripts/check.sh$args" ||
+    failed=1
 
 if $full; then
     echo "== libthreema"

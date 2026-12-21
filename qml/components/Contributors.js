@@ -4,5 +4,6 @@
 
 var list = [
     {"login": "penttimus", "since": "2026-10-27", "release": "0.1.0"},
-    {"login": "jmpx448", "since": "2026-11-08", "release": "0.3.0"}
+    {"login": "jmpx448", "since": "2026-11-08", "release": "0.3.0"},
+    {"login": "huggymann", "since": "2026-12-21", "release": "0.5.2"}
 ]
