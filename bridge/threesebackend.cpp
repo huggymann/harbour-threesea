@@ -1145,9 +1145,29 @@ void ThreeseBackend::sendSquarePicture(const QString &path, QVariantMap request,
         m_callbacks.insert(id, callback);
     }
     request.insert(QStringLiteral("id"), static_cast<double>(id));
-    QThreadPool::globalInstance()->start(new Task([this, localPath, request, safeCopy]() {
+    // Read now, decoded on the worker: the edited copy PictureChooser hands over is removed as
+    // soon as this call returns (ThreeseBackend::editPhoto), before a worker gets to open it.
+    // Reading it there failed every profile and group picture since 0.3.0. A file far beyond what
+    // squarePicture takes (30 megapixels) isn't read at all.
+    QByteArray source;
+    QString readError;
+    QFile file(localPath);
+    if (file.size() > 128 * 1024 * 1024) {
+        readError = QStringLiteral("unsupported picture size");
+    } else if (!file.open(QIODevice::ReadOnly)) {
+        readError = QStringLiteral("picture could not be read");
+    } else {
+        source = file.readAll();
+    }
+    QThreadPool::globalInstance()->start(new Task([this, source, readError, request, safeCopy]() {
         QByteArray jpeg, safeJpeg;
-        const QString error = PhotoEdit::squarePicture(localPath, jpeg, safeCopy ? &safeJpeg : nullptr);
+        const QString error = readError.isEmpty()
+                                  ? PhotoEdit::squarePicture(source, jpeg, safeCopy ? &safeJpeg : nullptr)
+                                  : readError;
+        if (!error.isEmpty()) {
+            // Fixed texts only (PhotoEdit::squarePicture, above); the UI shows a generic error.
+            qWarning("picture not prepared: %s", qPrintable(error));
+        }
         QMetaObject::invokeMethod(this, "filePrepared", Qt::QueuedConnection, Q_ARG(QVariantMap, request),
                                   Q_ARG(QByteArray, jpeg), Q_ARG(QByteArray, safeJpeg), Q_ARG(QString, error));
     }));
