@@ -2,7 +2,7 @@ Threesea: third-party notices
 
 Threesea is free software under the GNU Affero General Public License, version 3
 (AGPL-3.0-only), in the file LICENSE next to this one. Its source code:
-https://github.com/penttimus/harbour-threesea
+https://github.com/huggymann/harbour-threesea
 It contains libthreema and code adapted from threema-android, both by Threema AG
 (https://github.com/threema-ch/threema-android), under the same licence.
 

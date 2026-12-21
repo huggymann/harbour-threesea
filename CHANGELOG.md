@@ -20,6 +20,11 @@ Changed:
   before it fails: GitHub's network hiccups failed builds that had nothing wrong with them, by
   [huggymann](https://github.com/huggymann).
 
+- The update check, the About page's source link, the package's URL, the README and the
+  security contact point to this fork, huggymann/harbour-threesea: a build of the fork finds the
+  fork's releases. Builds from penttimus/harbour-threesea keep asking there, by
+  [huggymann](https://github.com/huggymann).
+
 Added:
 
 - `scripts/docker-check.sh`: all of CI's checks on a machine with Docker only, no Rust needed

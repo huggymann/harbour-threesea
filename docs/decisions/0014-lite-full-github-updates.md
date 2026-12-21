@@ -21,7 +21,9 @@ store.
   - at most one attempt a day (the core's hourly tick; the attempt is recorded before the
     request, so failures count too), or on "Check for updates now"; the request runs as a task
     of its own and reports back by events, so the core doesn't wait for GitHub;
-  - one HTTPS GET to `api.github.com/repos/penttimus/harbour-threesea/releases/latest`, ordinary
+  - one HTTPS GET to `api.github.com/repos/<repository>/releases/latest` (`REPOSITORY` in
+    `core/src/updates.rs`: this fork, `huggymann/harbour-threesea`, from 0.5.2 on; up to 0.5.0
+    it was `penttimus/harbour-threesea`, whose builds keep asking there), ordinary
     WebPKI (GitHub's keys are not pinned), no redirects, at most 1 MiB read; nothing about the
     user in it but the app version (User-Agent). GitHub sees the IP address, which the texts say;
   - a newer version shows a notification once; Settings → Advanced lists it with a button to its
