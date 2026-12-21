@@ -5,6 +5,10 @@ All notable changes. Versions follow `MAJOR.MINOR.PATCH`; each release is built 
 
 ## [Unreleased]
 
+## [0.5.3] - 2026-12-21
+
+Profile and group pictures can be set again.
+
 Fixed:
 
 - Setting a profile or group picture failed with a short error, nearly every time since 0.3.0:
