@@ -5,6 +5,10 @@ All notable changes. Versions follow `MAJOR.MINOR.PATCH`; each release is built 
 
 ## [Unreleased]
 
+## [0.5.4] - 2026-12-24
+
+Swipe a message to quote it, and a message's menu stays open when the finger lifts.
+
 Added:
 
 - Swiping a message from right to left quotes it: the bubble follows the finger, and past the
