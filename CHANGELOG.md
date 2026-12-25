@@ -5,6 +5,22 @@ All notable changes. Versions follow `MAJOR.MINOR.PATCH`; each release is built 
 
 ## [Unreleased]
 
+## [0.5.4] - 2026-12-24
+
+Swipe a message to quote it, and a message's menu stays open when the finger lifts.
+
+Added:
+
+- Swiping a message from right to left quotes it: the bubble follows the finger, and past the
+  reply icon it quotes when the finger lifts. A swipe beside or between the bubbles still opens
+  the contact's page, by [huggymann](https://github.com/huggymann).
+
+Fixed:
+
+- A message's menu picked the item under the finger as soon as the finger lifted from the
+  long press. Lifting it now only shows the menu; tap the item wanted, or drag onto it as
+  before, by [huggymann](https://github.com/huggymann).
+
 ## [0.5.3] - 2026-12-21
 
 Profile and group pictures can be set again.

@@ -54,7 +54,62 @@ ListItem {
     signal selectToggled()
     // A jump (a quote, a search hit) landed here just now.
     property bool landed: false
-    highlighted: down || menuOpen || selected || landed
+    highlighted: ((down || menuOpen) && !swiping) || selected || landed
+
+    // Swiping a bubble from right to left quotes it (Android's swipe to reply; the other way
+    // goes back here). Past `swipeDistance` it quotes when the finger lifts; the bubble follows
+    // the finger and slides back. A swipe that starts beside or between the bubbles, or more down
+    // than sideways, still scrolls the chat or turns the page.
+    readonly property bool canSwipeQuote: canQuote && !readOnly && !isStatus && !isDeleted && !isPoll
+                                          && !selectionMode
+    readonly property real swipeDistance: Theme.itemSizeSmall
+    property bool swiping: false
+    // This press ended as a swipe: no tap, no menu.
+    property bool _swiped: false
+    property real _pressX: 0
+    property real _pressY: 0
+    // The press began on the bubble itself, not in the row's empty part beside it.
+    property bool _pressOnBubble: false
+    readonly property real _swipeOffset: swiping ? Math.max(0, Math.min(_pressX - mouseX, 1.25 * swipeDistance)) : 0
+    property real _shownOffset: _swipeOffset
+    Behavior on _shownOffset {
+        enabled: !item.swiping
+        NumberAnimation { duration: 150; easing.type: Easing.OutQuad }
+    }
+    contentX: -_shownOffset
+
+    function _endSwipe() {
+        if (!swiping) return
+        swiping = false
+        preventStealing = false
+        openMenuOnPressAndHold = true
+    }
+
+    onPressed: {
+        _swiped = false
+        _pressX = mouse.x
+        _pressY = mouse.y
+        var p = bubble.mapFromItem(item, mouse.x, mouse.y)
+        _pressOnBubble = bubble.visible && bubble.contains(Qt.point(p.x, p.y))
+    }
+    // Claimed before the chat or the page stack would take it (they start at the system's drag
+    // distance): from then on only this bubble moves.
+    onPositionChanged: {
+        if (swiping || !canSwipeQuote || !_pressOnBubble || menuOpen || !pressed) return
+        var dx = _pressX - mouse.x
+        if (dx > Theme.startDragDistance / 2 && dx > 2 * Math.abs(mouse.y - _pressY)) {
+            swiping = true
+            _swiped = true
+            preventStealing = true
+            openMenuOnPressAndHold = false
+        }
+    }
+    onReleased: {
+        var quote = swiping && _swipeOffset >= swipeDistance
+        _endSwipe()
+        if (quote) quoteRequested()
+    }
+    onCanceled: _endSwipe()
 
     // Apply or withdraw one of our reactions.
     signal react(string emoji, bool apply)
@@ -148,6 +203,7 @@ ListItem {
     }
 
     onClicked: {
+        if (_swiped) return
         if (selectionMode) selectToggled()
         else if (failed && !readOnly) resendRequested()
         else if (isFile) fileRequested()
@@ -160,6 +216,12 @@ ListItem {
         id: contextMenuComponent
         ContextMenu {
             id: contextMenu
+            // The finger that opened the menu is often over one of its items by then (in the
+            // bottom-to-top chat the bubble moves up and the menu opens where it was), and Silica
+            // picks the item under a lifted finger unless the list moved meanwhile. So lifting it
+            // only shows the menu, to be read and then tapped; dragging it half a row onto an item
+            // still picks that one, as in Silica (its own guard, ContextMenu._updatePosition).
+            onActiveChanged: if (active) _flickableMoved = true
             readonly property string copyableText: Fmt.copyText(model.kind, model.text, model.body, model.mentions)
             // Its upload or file download is on the way.
             readonly property bool transferring: item.isFile && (model.body.fileState === 1
@@ -390,6 +452,18 @@ ListItem {
         text: item.isStatus ? Fmt.status(model.body) : ""
         font.pixelSize: Theme.fontSizeExtraSmall
         color: Theme.secondaryColor
+    }
+
+    Icon {
+        // Not in the sliding content: it stays at the edge while the bubble moves off it.
+        parent: item
+        visible: item._shownOffset > 0
+        anchors.right: parent.right
+        anchors.rightMargin: Theme.paddingMedium
+        y: bubble.y + (bubble.height - height) / 2
+        source: "image://theme/icon-m-message-reply"
+        opacity: Math.min(1, item._shownOffset / item.swipeDistance)
+        highlighted: item._swipeOffset >= item.swipeDistance
     }
 
     Item {

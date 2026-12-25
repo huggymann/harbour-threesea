@@ -498,6 +498,9 @@ section under "Known"; details in `docs/STATUS.md`.
     stops on closing the window, drops when paused and the chat is left, never restarts by itself;
     voice and video on the system's media controls over MPRIS (`MediaSession.qml`): Sailfish shows
     those on the lock screen only, without a position slider. *(done; the phone must confirm video)*
+  - A message's menu: lifting the finger of the long press picks nothing (the menu opens under
+    it in the bottom-to-top chat); swiping a bubble right to left quotes it (user 2026-12-24).
+    *(done; the phone must confirm the swipe beside the page's own)*
 - Navigation rule: pulley menus are for actions; details of the current object are attached
   pages (`pageStack.pushAttached`).
 
