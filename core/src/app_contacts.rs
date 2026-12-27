@@ -98,6 +98,12 @@ impl Shared {
     /// Publish [`FEATURE_MASK`] if the directory doesn't have it yet; without forward security
     /// while multi-device is active (SE-199, like Android's `updateFeatureMask(isFsAllowed)`).
     pub(crate) async fn publish_feature_mask(&self) -> Result<(), ApiError> {
+        // The feature mask is the ID's, and the main app publishes it: a linked device's would
+        // take the main app's place in the directory (ADR 0042; Threema for Desktop doesn't
+        // publish one either).
+        if self.role.linked() {
+            return Ok(());
+        }
         let Some(identity) = self.store.identity()? else {
             return Ok(());
         };

@@ -216,8 +216,10 @@ impl Shared {
     /// Multi-device ends if this device turns out to be the only one in the group; the
     /// connection decides from the mediator's list and reports it as an event. Android's
     /// `DeactivateMultiDeviceIfAloneTask`.
+    /// Never on a linked device (ADR 0042): it is in the group the main app made, and alone
+    /// there it stays a linked device, it doesn't become a main app.
     fn deactivate_if_alone(&self) {
-        if matches!(self.store.multi_device(), Ok(Some(_))) {
+        if !self.role.linked() && matches!(self.store.multi_device(), Ok(Some(_))) {
             let (reply, _answer) = oneshot::channel();
             self.tell_connection(ToConnection::DropDevices {
                 ids: Some(Vec::new()),
@@ -353,11 +355,19 @@ impl Shared {
     /// `ResetAppTask` does too), because afterwards this phone can't reach them any more. True
     /// if some may have stayed: no connection, or no answer in time. That doesn't stop the
     /// removal; the user asked for it and is told.
+    ///
+    /// On a linked device (ADR 0042) this device alone leaves the group: the main app and the
+    /// other linked devices stay. If it may have stayed, the user can remove it in the main app's
+    /// Linked devices.
     pub(crate) async fn drop_linked_devices_for_removal(&self) -> bool {
-        if !matches!(self.store.multi_device(), Ok(Some(_))) {
+        let Ok(Some(properties)) = self.store.multi_device() else {
             return false;
-        }
-        let dropped = timeout(REMOVAL_DROP_LIMIT, self.drop_from_group(None)).await;
+        };
+        let ids = self
+            .role
+            .linked()
+            .then(|| vec![properties.mediator_device_id]);
+        let dropped = timeout(REMOVAL_DROP_LIMIT, self.drop_from_group(ids)).await;
         let remain = !matches!(dropped, Ok(Ok(_)));
         if remain {
             tracing::warn!("removing the ID without dropping the linked devices");
@@ -868,7 +878,7 @@ impl Shared {
 
 /// A picture another device changed is here, or removed (`data`). All it changes goes in one store
 /// step, with the end of the note that it is to be done.
-fn store_synced_picture(
+pub(crate) fn store_synced_picture(
     store: &Store,
     media: &crate::media::MediaStore,
     target: &str,
@@ -1229,6 +1239,10 @@ mod tests {
     };
 
     fn app() -> (tempfile::TempDir, App) {
+        app_as(crate::app::Role::MainApp)
+    }
+
+    fn app_as(role: crate::app::Role) -> (tempfile::TempDir, App) {
         let dir = tempfile::tempdir().unwrap();
         let app = App::new(
             &StartConfig {
@@ -1242,7 +1256,7 @@ mod tests {
                 calls: false,
                 log_level: None,
                 update_check: false,
-                role: crate::app::Role::MainApp,
+                role,
             },
             &[3; 32],
         )
@@ -2133,7 +2147,18 @@ mod tests {
     /// and its mirror stops being used.
     #[tokio::test(flavor = "current_thread")]
     async fn removing_the_id_drops_the_linked_devices_first() {
-        let (_dir, mut app) = app();
+        removing_leaves_the_group_first(crate::app::Role::MainApp).await;
+    }
+
+    /// On a linked device (ADR 0042) only this device leaves: the main app and the other linked
+    /// devices stay.
+    #[tokio::test(flavor = "current_thread")]
+    async fn removing_a_linked_device_takes_it_alone_out_of_the_group() {
+        removing_leaves_the_group_first(crate::app::Role::LinkedDevice).await;
+    }
+
+    async fn removing_leaves_the_group_first(role: crate::app::Role) {
+        let (_dir, mut app) = app_as(role);
         with_identity(&app);
         let mut rx = in_a_group(&mut app);
         app.apply_multi_device();
@@ -2144,6 +2169,13 @@ mod tests {
             .and_then(|properties| properties.device_group_key())
             .unwrap()
             .device_group_id();
+        let own = app
+            .store
+            .multi_device()
+            .unwrap()
+            .unwrap()
+            .mediator_device_id;
+        let expected = role.linked().then(|| vec![own]);
         let store = std::rc::Rc::clone(&app.store);
         let local = tokio::task::LocalSet::new();
         let result = local
@@ -2153,10 +2185,10 @@ mod tests {
                         panic!("no wait for what was queued");
                     };
                     flushed.send(()).unwrap();
-                    let Some(ToConnection::DropDevices { ids: None, reply }) = rx.recv().await
-                    else {
-                        panic!("no request to remove all the others");
+                    let Some(ToConnection::DropDevices { ids, reply }) = rx.recv().await else {
+                        panic!("no request to leave the group");
                     };
+                    assert_eq!(ids, expected, "all the others, or this device alone");
                     assert!(store.identity().unwrap().is_some(), "not wiped yet");
                     let _ = reply.send(Ok(DropOutcome {
                         remaining: vec![device(1, true)],

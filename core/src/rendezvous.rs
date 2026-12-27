@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-//! Device linking, first half (ADR 0011): the QR code Threema Desktop shows, and the Connection
-//! Rendezvous Protocol over its WebSocket relay.
+//! Device linking, first half (ADR 0011, ADR 0042): the QR code the new device shows, and the
+//! Connection Rendezvous Protocol over its WebSocket relay.
 //!
-//! Upstream: Android's `DeviceLinkingPartOneTask` and `RendezvousConnection` (we are always the
-//! existing device: RRD and nominator). The crypto and framing are libthreema's
-//! `RendezvousProtocol`; this is the I/O around it.
+//! Both roles: the existing device (RRD and nominator, Android's `DeviceLinkingPartOneTask` and
+//! `RendezvousConnection`), and since Threesea D the new device (RID, not the nominator, like
+//! Threema for Desktop's `rendezvous.ts`; docs/protocol-notes.md, "Joining as the new device").
+//! The crypto and framing are libthreema's `RendezvousProtocol`; this is the I/O around it.
 
 use data_encoding::BASE64URL_NOPAD;
 use libthreema::{
@@ -19,6 +20,7 @@ use libthreema::{
 };
 use prost::Message as _;
 use tokio::time::{Duration, timeout};
+use zeroize::Zeroizing;
 
 use crate::websocket::{Datagrams, WebSocketError};
 
@@ -33,6 +35,8 @@ const CONNECT_TIMEOUT: Duration = Duration::from_secs(30);
 const WRITE_TIMEOUT: Duration = Duration::from_secs(60);
 /// Time for the goodbye on the relay.
 pub const CLOSE_TIMEOUT: Duration = Duration::from_secs(5);
+/// The new device's only path (Threema for Desktop uses 1 too).
+const JOIN_PATH_ID: u32 = 1;
 
 #[derive(Debug, thiserror::Error)]
 pub enum LinkError {
@@ -101,13 +105,79 @@ pub fn parse_join_code(text: &str) -> Result<DeviceGroupJoinRequestOrOffer, Link
     Ok(offer)
 }
 
-/// The nominated rendezvous path to the new device: end-to-end encrypted user data (ULP).
+/// What the new device offers in its QR code: a relay path on Threema's rendezvous server and the
+/// authentication key, as a `request to join` (Threema for Desktop's `getJoinUri`).
+pub struct JoinRequest {
+    /// The `threema://device-group/join#…` URL the QR code shows.
+    pub code: String,
+    url: String,
+    ak: Zeroizing<[u8; 32]>,
+}
+
+impl JoinRequest {
+    /// A fresh path (32 random bytes, hex) and key.
+    #[must_use]
+    pub fn new() -> Self {
+        let path = data_encoding::HEXLOWER.encode(&rand::random::<[u8; 32]>());
+        // libthreema's `RendezvousServerBaseUrl`: the path's first hex digit and first two.
+        let url = format!(
+            "wss://rendezvous-{}.threema.ch/{}/{path}",
+            &path[..1],
+            &path[..2]
+        );
+        Self::with_url(url)
+    }
+
+    fn with_url(url: String) -> Self {
+        use libthreema::protobuf::{
+            common::Unit,
+            d2d_rendezvous::{
+                RendezvousInit,
+                rendezvous_init::{NetworkCost, RelayedWebSocket},
+            },
+            url::device_group_join_request_or_offer::Variant,
+        };
+        let ak = Zeroizing::new(rand::random::<[u8; 32]>());
+        let offer = DeviceGroupJoinRequestOrOffer {
+            version: 0,
+            d2d_protocol_version: ProtocolVersion::V02 as u32,
+            variant: Some(Variant {
+                r#type: Some(Type::RequestToJoin(Unit {})),
+            }),
+            rendezvous_init: Some(RendezvousInit {
+                version: 0,
+                ak: ak.to_vec(),
+                relayed_web_socket: Some(RelayedWebSocket {
+                    path_id: JOIN_PATH_ID,
+                    network_cost: NetworkCost::Unknown as i32,
+                    url: url.clone(),
+                }),
+                direct_tcp_server: None,
+            }),
+        };
+        let code = format!(
+            "{JOIN_PREFIX}{}",
+            BASE64URL_NOPAD.encode(&offer.encode_to_vec())
+        );
+        Self { code, url, ak }
+    }
+}
+
+impl Default for JoinRequest {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+/// The nominated rendezvous path between the two devices: end-to-end encrypted user data (ULP).
 pub struct RendezvousLink {
     socket: Datagrams,
     protocol: RendezvousProtocol,
     pid: u32,
     /// The Rendezvous Path Hash: both devices show emojis derived from it.
     pub rph: [u8; 32],
+    /// We nominate the path (the existing device); the new device waits for it.
+    nominator: bool,
 }
 
 impl RendezvousLink {
@@ -133,8 +203,37 @@ impl RendezvousLink {
         Self::over(socket, ak, pid).await
     }
 
+    /// As the new device: open the relay path of `request` and wait there until the existing
+    /// device has scanned the code and nominated the path. No time limit: the user has the QR
+    /// code to scan first; drop the future to give up.
+    pub async fn initiate(request: &JoinRequest) -> Result<Self, LinkError> {
+        let socket = timeout(CONNECT_TIMEOUT, Datagrams::connect(&request.url))
+            .await
+            .map_err(|_| LinkError::Timeout)??;
+        Self::over_as_rid(socket, &request.ak, JOIN_PATH_ID).await
+    }
+
+    /// The new device's handshake: it answers and leaves the nomination to the existing device.
+    pub(crate) async fn over_as_rid(
+        socket: Datagrams,
+        ak: &[u8; 32],
+        pid: u32,
+    ) -> Result<Self, LinkError> {
+        let protocol =
+            RendezvousProtocol::new_as_rid(false, RendezvousAuthenticationKey(*ak), &[pid]);
+        let mut link = Self {
+            socket,
+            protocol,
+            pid,
+            rph: [0; 32],
+            nominator: false,
+        };
+        link.nominate().await?;
+        Ok(link)
+    }
+
     /// The handshake up to nomination over a connected relay.
-    async fn over(socket: Datagrams, ak: [u8; 32], pid: u32) -> Result<Self, LinkError> {
+    pub(crate) async fn over(socket: Datagrams, ak: [u8; 32], pid: u32) -> Result<Self, LinkError> {
         let (protocol, initial) =
             RendezvousProtocol::new_as_rrd(true, RendezvousAuthenticationKey(ak), &[pid]);
         let mut link = Self {
@@ -142,6 +241,7 @@ impl RendezvousLink {
             protocol,
             pid,
             rph: [0; 32],
+            nominator: true,
         };
         for (_, frame) in initial {
             link.write_frame(&frame).await?;
@@ -165,34 +265,39 @@ impl RendezvousLink {
         Ok(())
     }
 
-    /// The nomination loop (Android's `runNominationLoop`).
+    /// The nomination loop (Android's `runNominationLoop`); as the new device it only waits for
+    /// the existing device's nomination. Every frame a chunk completes is handled.
     async fn nominate(&mut self) -> Result<(), LinkError> {
         loop {
             let chunk = self.socket.receive().await?;
             self.protocol
                 .add_chunks(self.pid, &[&chunk])
                 .map_err(protocol)?;
-            let mut result = self.protocol.process_frame(self.pid).map_err(protocol)?;
-            while let Some(current) = result.take() {
-                if let Some(frame) = &current.outgoing_frame {
-                    self.write_frame(frame).await?;
-                }
-                match current.state_update {
-                    Some(RendezvousPathStateUpdate::AwaitingNominate { .. }) => {
-                        // One path only: nominate it at once.
-                        result = Some(self.protocol.nominate_path(self.pid).map_err(protocol)?);
+            while let Some(mut current) = self.protocol.process_frame(self.pid).map_err(protocol)? {
+                loop {
+                    if let Some(frame) = &current.outgoing_frame {
+                        self.write_frame(frame).await?;
                     }
-                    Some(RendezvousPathStateUpdate::Nominated { rph }) => {
-                        self.rph = rph.0;
-                        return Ok(());
+                    match current.state_update {
+                        Some(RendezvousPathStateUpdate::AwaitingNominate { .. })
+                            if self.nominator =>
+                        {
+                            // One path only: nominate it at once.
+                            current = self.protocol.nominate_path(self.pid).map_err(protocol)?;
+                        }
+                        Some(RendezvousPathStateUpdate::Nominated { rph }) => {
+                            self.rph = rph.0;
+                            return Ok(());
+                        }
+                        // Not the nominator: the existing device's nomination comes next.
+                        Some(RendezvousPathStateUpdate::AwaitingNominate { .. }) | None => break,
                     }
-                    None => {}
                 }
             }
         }
     }
 
-    /// Send user data (a `d2d_join.EdToNd`).
+    /// Send user data (a `d2d_join.EdToNd`, or as the new device a `d2d_join.NdToEd`).
     pub async fn send(&mut self, data: Vec<u8>) -> Result<(), LinkError> {
         let result = self.protocol.create_ulp_frame(data).map_err(protocol)?;
         let frame = result
@@ -201,23 +306,28 @@ impl RendezvousLink {
         self.write_frame(&frame).await
     }
 
-    /// The next user data from the new device (a `d2d_join.NdToEd`). Cancel-safe between
-    /// WebSocket messages.
+    /// The next user data from the other device (a `d2d_join.NdToEd`, or as the new device a
+    /// `d2d_join.EdToNd`). Frames that arrived in one chunk wait here for the next call.
     pub async fn receive(&mut self) -> Result<Vec<u8>, LinkError> {
         loop {
+            if let Some(data) = self.next_ulp()? {
+                return Ok(data);
+            }
             let chunk = self.socket.receive().await?;
             self.protocol
                 .add_chunks(self.pid, &[&chunk])
                 .map_err(protocol)?;
-            if let Some(data) = self
-                .protocol
-                .process_frame(self.pid)
-                .map_err(protocol)?
-                .and_then(|result| result.incoming_ulp_data)
-            {
-                return Ok(data);
+        }
+    }
+
+    /// User data from a frame already received, if there is one.
+    fn next_ulp(&mut self) -> Result<Option<Vec<u8>>, LinkError> {
+        while let Some(result) = self.protocol.process_frame(self.pid).map_err(protocol)? {
+            if let Some(data) = result.incoming_ulp_data {
+                return Ok(Some(data));
             }
         }
+        Ok(None)
     }
 
     /// The three emoji indices both devices show (Android: `rph[0..2] % 128`).
@@ -432,6 +542,78 @@ mod tests {
 
         device.send(b"registered".to_vec()).await;
         assert_eq!(link.receive().await.unwrap(), b"registered");
+    }
+
+    /// Our own code passes the checks Android makes on it, and its relay URL is Threema's
+    /// rendezvous server with the path's prefixes (docs/protocol-notes.md).
+    #[test]
+    fn our_join_code_is_one_android_takes() {
+        let request = JoinRequest::new();
+        let offer = parse_join_code(&request.code).expect("Android would refuse our code");
+        let init = offer.rendezvous_init.unwrap();
+        assert_eq!(init.ak, request.ak.to_vec());
+        let path = init.relayed_web_socket.unwrap();
+        assert_eq!(path.path_id, JOIN_PATH_ID);
+        assert_eq!(path.url, request.url);
+        let hex = path.url.rsplit('/').next().unwrap().to_owned();
+        assert_eq!(hex.len(), 64);
+        assert_eq!(
+            path.url,
+            format!(
+                "wss://rendezvous-{}.threema.ch/{}/{hex}",
+                &hex[..1],
+                &hex[..2]
+            )
+        );
+        assert!(crate::https::is_threema_url(&path.url));
+        assert_ne!(
+            JoinRequest::new().code,
+            request.code,
+            "a fresh path and key each time"
+        );
+    }
+
+    /// Our new device and our existing device find each other on the relay: the existing one
+    /// nominates, both show the same emojis, and data goes both ways.
+    #[tokio::test(flavor = "current_thread")]
+    async fn our_new_device_joins_our_existing_device() {
+        let (ours, theirs) = crate::websocket::loopback().await;
+        let request = JoinRequest::with_url("wss://rendezvous-a.threema.ch/ab/ab00".into());
+        let (existing, new) = tokio::join!(
+            RendezvousLink::over(ours, *request.ak, JOIN_PATH_ID),
+            RendezvousLink::over_as_rid(theirs, &request.ak, JOIN_PATH_ID)
+        );
+        let (mut existing, mut new) = (existing.unwrap(), new.unwrap());
+        assert_eq!(existing.rph, new.rph);
+        assert_eq!(existing.emoji_indices(), new.emoji_indices());
+
+        // Several messages in a row, as `Begin`, the blobs and the essential data come.
+        let big: Vec<u8> = (0..CHUNK * 3 / 2).map(|i| (i % 253) as u8).collect();
+        let ((), (first, second, third)) = timeout(
+            Duration::from_secs(120),
+            futures_util::future::join(
+                async {
+                    existing.send(b"begin".to_vec()).await.unwrap();
+                    existing.send(big.clone()).await.unwrap();
+                    existing.send(b"essential".to_vec()).await.unwrap();
+                },
+                async {
+                    (
+                        new.receive().await.unwrap(),
+                        new.receive().await.unwrap(),
+                        new.receive().await.unwrap(),
+                    )
+                },
+            ),
+        )
+        .await
+        .expect("the messages never arrived");
+        assert_eq!(first, b"begin");
+        assert!(second == big, "the big one, whole");
+        assert_eq!(third, b"essential");
+
+        new.send(b"registered".to_vec()).await.unwrap();
+        assert_eq!(existing.receive().await.unwrap(), b"registered");
     }
 
     /// A new device with another key (a code from somewhere else) gets nowhere.

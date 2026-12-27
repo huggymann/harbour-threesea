@@ -761,6 +761,7 @@ async fn run_loop(
                         // Online again: finish a restored backup's pending import right away
                         // (maintenance alone would retry only hourly).
                         if matches!(state, crate::connection::ConnectionState::Connected) {
+                            app.joined_online();
                             if app.on_connected_here() {
                                 app.detached_quietly(
                                     Lane::InTurn,

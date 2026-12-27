@@ -90,6 +90,8 @@ pub const SETTING_FS_TERMINATE: &str = "md_fs_terminate";
 /// Our label in other devices' lists (Android: "Android Client"), the default of the setting
 /// [`SETTING_DEVICE_LABEL`] the user can change (Settings → Linked devices).
 pub const DEVICE_LABEL: &str = "Sailfish OS";
+/// Threesea D's label (ADR 0042), set when it joins: the main app's list then tells the two apart.
+pub const JOINED_DEVICE_LABEL: &str = "Threesea D (Sailfish OS)";
 
 /// Settings key: this device's label, as other devices show it. It travels in the D2M
 /// client-hello, so a change needs a reconnect.
@@ -125,6 +127,18 @@ impl Properties {
         let dgk = Zeroizing::new(rand::random::<[u8; 32]>());
         Self {
             dgk: HEXLOWER.encode(dgk.as_slice()),
+            mediator_device_id: rand::random(),
+            csp_device_id: rand::random(),
+            registered: false,
+        }
+    }
+
+    /// As a new device that joined a group (ADR 0042): the existing device's key, our own random
+    /// ids (Threema for Desktop's `join.ts` draws them so too), not registered yet.
+    #[must_use]
+    pub fn joined(dgk: &[u8; 32]) -> Self {
+        Self {
+            dgk: HEXLOWER.encode(dgk),
             mediator_device_id: rand::random(),
             csp_device_id: rand::random(),
             registered: false,

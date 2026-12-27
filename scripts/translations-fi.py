@@ -2688,6 +2688,24 @@ FI = {
     "threesea-la-error-group-not-found":
         ("This group is no longer on this device.",
          "Tätä ryhmää ei ole enää tällä laitteella."),
+    "threesea-he-link-setup":
+        ("Link to your Threema app",
+         "Yhdistä Threema-sovellukseesi"),
+    "threesea-la-link-setup-intro":
+        ("Threesea D works beside the Threema app you already use, with the same ID and chats, like Threema for Desktop. In that app, open Settings → Linked devices, tap Link device and scan this code.",
+         "Threesea D toimii jo käyttämäsi Threema-sovelluksen rinnalla samalla ID:llä ja samoilla keskusteluilla, kuten Threema Desktop. Avaa siinä sovelluksessa Asetukset → Yhdistetyt laitteet, napauta Yhdistä laite ja skannaa tämä koodi."),
+    "threesea-la-link-setup-verify":
+        ("Check that your Threema app shows these emojis and confirm them there. Keep Threesea D open until your chats are here.",
+         "Tarkista, että Threema-sovelluksesi näyttää nämä emojit, ja vahvista ne siellä. Pidä Threesea D auki, kunnes keskustelusi ovat täällä."),
+    "threesea-bt-link-setup-again":
+        ("Try again",
+         "Yritä uudelleen"),
+    "threesea-la-error-main-app-only":
+        ("Threesea D is a linked device: do this in your Threema app.",
+         "Threesea D on yhdistetty laite: tee tämä Threema-sovelluksessasi."),
+    "threesea-la-error-linked-device-only":
+        ("This is done only on a linked device.",
+         "Tämä onnistuu vain yhdistetyllä laitteella."),
     "threesea-la-error-no-identity":
         ("Create or restore your Threema ID first.",
          "Luo tai palauta ensin Threema-tunnuksesi."),

@@ -63,6 +63,11 @@ pub enum Role {
 }
 
 impl Role {
+    /// A linked device, whose main app runs elsewhere.
+    pub(crate) const fn linked(self) -> bool {
+        matches!(self, Self::LinkedDevice)
+    }
+
     /// The folder in the user's Pictures that received media are saved to, if the user wants.
     pub(crate) const fn gallery_folder(self) -> &'static str {
         match self {
@@ -790,6 +795,14 @@ pub enum Command {
     /// the linked devices once the new device has registered.
     ConfirmLinking,
     CancelLinking,
+    /// Threesea D's setup (ADR 0042, app_joining.rs): a new code to show as a QR code
+    /// (`{text, size, bits}`).
+    JoinStart,
+    /// Until the main app scanned the code: `{emojis: [3]}` to compare.
+    JoinWait,
+    /// Until the main app sent its data: `{identity}`; the app is ready then.
+    JoinReceive,
+    JoinCancel,
     /// Calls (ADR 0012, see app_calls.rs and docs/ffi.md).
     CallTurnServers {
         identity: String,
@@ -1073,6 +1086,63 @@ pub enum Command {
     Wake,
 }
 
+impl Command {
+    /// What only the main app of an ID does: a linked device (Threesea D) offers none of it
+    /// (ADR 0042): the license, a new or restored ID, Threema Safe, the ID export, the Android
+    /// data backup, the revocation password, linking the own e-mail and phone number, linking
+    /// and removing other devices, Threema Web, forward secrecy (off on every linked device).
+    const fn main_app_only(&self) -> bool {
+        matches!(
+            self,
+            Self::CheckLicense { .. }
+                | Self::ForgetLicense
+                | Self::CreateIdentity
+                | Self::RestoreIdentityBackup { .. }
+                | Self::ExportIdentityBackup { .. }
+                | Self::SafeEnable { .. }
+                | Self::SafeBackupNow
+                | Self::SafeDisable { .. }
+                | Self::SafeRestore { .. }
+                | Self::SafeRetryImport
+                | Self::SafeSearchId { .. }
+                | Self::AndroidBackupInspect { .. }
+                | Self::AndroidBackupRestore { .. }
+                | Self::AndroidBackupImport { .. }
+                | Self::AndroidBackupExport { .. }
+                | Self::AndroidBackupSchedule { .. }
+                | Self::LinkEmail { .. }
+                | Self::LinkMobile { .. }
+                | Self::VerifyMobile { .. }
+                | Self::CallMobile
+                | Self::SetRevocationPassword { .. }
+                | Self::DropDevices { .. }
+                | Self::DeactivateMultiDevice { .. }
+                | Self::StartLinking { .. }
+                | Self::ConfirmLinking
+                | Self::WebSetEnabled { .. }
+                | Self::WebPair { .. }
+                | Self::WebStart { .. }
+                | Self::SetForwardSecurity { .. }
+                | Self::AndroidBackupExportStatus
+                | Self::CancelLinking
+                | Self::DismissDataImportHint
+                | Self::ForwardSecurity
+                | Self::LicenseStatus
+                | Self::NormalizeMobile { .. }
+                | Self::RevocationStatus { .. }
+                | Self::SafeDeclineSetup
+        )
+    }
+
+    /// Setting a linked device up by joining a group (ADR 0042): Threesea D's alone.
+    const fn linked_device_only(&self) -> bool {
+        matches!(
+            self,
+            Self::JoinStart | Self::JoinWait | Self::JoinReceive | Self::JoinCancel
+        )
+    }
+}
+
 #[derive(Deserialize)]
 struct Request {
     /// The UI's request number; the reply carries it back. The command's own fields sit in the
@@ -1091,6 +1161,12 @@ pub enum ApiError {
     /// No identity yet.
     #[error("no identity")]
     NoIdentity,
+    /// What only the main app of the ID does, asked of a linked device (ADR 0042).
+    #[error("only the main app does this")]
+    MainAppOnly,
+    /// Joining a device group as a new device, asked of the main app (ADR 0042).
+    #[error("only a linked device does this")]
+    LinkedDeviceOnly,
     /// License key has the wrong format.
     #[error("license key format")]
     LicenseFormat,
@@ -1320,6 +1396,8 @@ impl ApiError {
         match self {
             Self::NoLicense => "noLicense",
             Self::NoIdentity => "noIdentity",
+            Self::MainAppOnly => "mainAppOnly",
+            Self::LinkedDeviceOnly => "linkedDeviceOnly",
             Self::LicenseFormat => "licenseFormat",
             Self::Server(_) => "server",
             Self::Network(_) => "network",
@@ -1500,6 +1578,8 @@ fn random_device_id() -> String {
 /// comes back to the loop (`crate::detached`). Everything in it is good for use at any `.await`,
 /// as no borrow of its cells is held across one (clippy's `await_holding_refcell_ref`).
 pub struct Shared {
+    /// The main app or a linked device (ADR 0042).
+    pub(crate) role: Role,
     pub(crate) store: std::rc::Rc<Store>,
     pub(crate) https: HttpsClient,
     pub(crate) version: ClientVersion,
@@ -1540,6 +1620,13 @@ pub struct Shared {
     pub(crate) last_import_attempt: std::cell::Cell<Option<tokio::time::Instant>>,
     /// When this device last looked whether it is alone in its device group.
     pub(crate) last_group_check: std::cell::Cell<Option<tokio::time::Instant>>,
+    /// Threesea D's setup: the code shown, until the main app scanned it.
+    pub(crate) pending_join: std::cell::RefCell<Option<crate::rendezvous::JoinRequest>>,
+    /// Threesea D's setup: the link to the main app after the data came, until the mediator
+    /// took us (`App::joined_online`).
+    pub(crate) join_registering: std::cell::RefCell<Option<crate::rendezvous::RendezvousLink>>,
+    /// Ends the setup step that waits (`joinCancel`).
+    pub(crate) join_cancel: tokio::sync::Notify,
     /// Private chats readable (ADR 0009); memory only, starts locked.
     pub(crate) unlocked: std::cell::Cell<bool>,
     /// Counts locks, chats marked private and deletions of all data: a share asked for before one
@@ -1612,8 +1699,6 @@ pub struct App {
         tokio::sync::mpsc::UnboundedSender<crate::app_media::FinishedFileWork>,
     file_work_done_rx:
         Option<tokio::sync::mpsc::UnboundedReceiver<crate::app_media::FinishedFileWork>>,
-    /// The main app or a linked device (ADR 0042).
-    pub(crate) role: Role,
     /// The build may check for updates (ADR 0014); a check is under way.
     pub(crate) update_check_built: bool,
     pub(crate) update_check_running: std::rc::Rc<std::cell::Cell<bool>>,
@@ -1673,6 +1758,7 @@ impl App {
         crate::export_file::recover(&store)?;
         forget_false_refusal(&store).map_err(|error| ApiError::store_failed(&error))?;
         let shared = Shared {
+            role: start.role,
             store,
             https: HttpsClient::new().map_err(|e| ApiError::Internal(e.to_string()))?,
             version: ClientVersion {
@@ -1700,6 +1786,9 @@ impl App {
             pending_ui_events: std::cell::RefCell::default(),
             last_import_attempt: std::cell::Cell::default(),
             last_group_check: std::cell::Cell::default(),
+            pending_join: std::cell::RefCell::default(),
+            join_registering: std::cell::RefCell::default(),
+            join_cancel: tokio::sync::Notify::new(),
             unlocked: std::cell::Cell::default(),
             shares_voided: std::rc::Rc::default(),
             shares_closed: Arc::default(),
@@ -1732,7 +1821,6 @@ impl App {
             file_work_done,
             file_work_done_rx: Some(file_work_done_rx),
             // A store's build has no update check, whatever the bridge says (ADR 0014).
-            role: start.role,
             update_check_built: start.update_check && cfg!(not(feature = "store")),
             update_check_running: std::rc::Rc::default(),
             update_check_manual: std::rc::Rc::default(),
@@ -1982,6 +2070,12 @@ impl App {
     }
 
     async fn execute(&mut self, command: Command) -> Result<Value, ApiError> {
+        if self.role.linked() && command.main_app_only() {
+            return Err(ApiError::MainAppOnly);
+        }
+        if !self.role.linked() && command.linked_device_only() {
+            return Err(ApiError::LinkedDeviceOnly);
+        }
         match command {
             Command::Status => self.status(),
             Command::CheckLicense { license_key } => {
@@ -2668,6 +2762,22 @@ impl App {
                 )
                 .await
             }
+            Command::JoinStart => {
+                self.detached(Lane::Free, |app| async move { app.join_start().await })
+                    .await
+            }
+            Command::JoinWait => {
+                self.detached(Lane::Free, |app| async move { app.join_wait().await })
+                    .await
+            }
+            Command::JoinReceive => {
+                self.detached(Lane::InTurn, |app| async move { app.join_receive().await })
+                    .await
+            }
+            Command::JoinCancel => {
+                self.detached(Lane::Free, |app| async move { app.join_cancel().await })
+                    .await
+            }
             Command::CancelLinking => {
                 // In turn: a page closing while the connection comes up asks this before there is
                 // anything to cancel.
@@ -2911,10 +3021,20 @@ impl App {
 
     fn status(&self) -> Result<Value, ApiError> {
         let identity = self.store.identity()?;
-        let state = match (&identity, self.license_valid()?) {
-            (_, false) => "needsLicense",
-            (None, true) => "needsIdentity",
-            (Some(_), true) => "ready",
+        // A linked device has no license and no ID of its own: it is set up by linking to the
+        // main app (ADR 0042).
+        let state = if self.role.linked() {
+            if identity.is_some() {
+                "ready"
+            } else {
+                "needsLink"
+            }
+        } else {
+            match (&identity, self.license_valid()?) {
+                (_, false) => "needsLicense",
+                (None, true) => "needsIdentity",
+                (Some(_), true) => "ready",
+            }
         };
         Ok(json!({
             "state": state,
@@ -3542,6 +3662,10 @@ mod tests {
     }
 
     fn app() -> (tempfile::TempDir, App) {
+        app_as(Role::MainApp)
+    }
+
+    fn app_as(role: Role) -> (tempfile::TempDir, App) {
         let dir = tempfile::tempdir().unwrap();
         let app = App::new(
             &StartConfig {
@@ -3555,7 +3679,7 @@ mod tests {
                 calls: false,
                 log_level: None,
                 update_check: false,
-                role: crate::app::Role::MainApp,
+                role,
             },
             &[3; 32],
         )
@@ -3638,6 +3762,76 @@ mod tests {
 
     fn state(app: &mut App) -> String {
         app.status().unwrap()["state"].as_str().unwrap().to_owned()
+    }
+
+    /// A linked device has no license and no ID of its own (ADR 0042): without an ID it is set
+    /// up by linking; with one it runs and connects, a license key or not, and the directory's
+    /// word on a license doesn't stop it.
+    #[tokio::test(flavor = "current_thread")]
+    async fn a_linked_device_needs_no_license() {
+        let (_dir, mut app) = app_as(Role::LinkedDevice);
+        assert_eq!(state(&mut app), "needsLink");
+        tokio::task::LocalSet::new()
+            .run_until(async {
+                app.store
+                    .set_identity(&crate::store::StoredIdentity {
+                        threema_id: "ABCD1234".into(),
+                        client_key: Zeroizing::new([7; 32]),
+                        server_group: "30".into(),
+                    })
+                    .unwrap();
+                assert_eq!(state(&mut app), "ready");
+                assert!(app.ensure_connection().is_some(), "connects");
+            })
+            .await;
+        // The main app without a license: as ever.
+        let (_dir, mut main) = self::app();
+        assert_eq!(state(&mut main), "needsLicense");
+    }
+
+    /// The feature mask is the ID's and the main app's to publish (ADR 0042): a linked device
+    /// doesn't even ask the directory.
+    #[tokio::test(flavor = "current_thread")]
+    async fn a_linked_device_publishes_no_feature_mask() {
+        let (_dir, app) = app_as(Role::LinkedDevice);
+        app.store
+            .set_identity(&crate::store::StoredIdentity {
+                threema_id: "ABCD1234".into(),
+                client_key: Zeroizing::new([7; 32]),
+                server_group: "30".into(),
+            })
+            .unwrap();
+        app.publish_feature_mask().await.unwrap();
+        assert_eq!(
+            app.store.setting(keys::PUBLISHED_FEATURE_MASK).unwrap(),
+            None
+        );
+    }
+
+    /// Each role refuses what is the other's (ADR 0042), whatever the UI shows.
+    #[test]
+    fn each_role_refuses_the_others_commands() {
+        let rt = rt();
+        let ask = |app: &mut App, command: &str| -> Value {
+            let reply: Value = serde_json::from_str(
+                &rt.block_on(app.handle(&format!(r#"{{"id":1,"cmd":"{command}"}}"#))),
+            )
+            .unwrap();
+            reply["error"]["kind"].clone()
+        };
+        let (_dir, mut linked) = app_as(Role::LinkedDevice);
+        for command in [
+            "createIdentity",
+            "licenseStatus",
+            "safeBackupNow",
+            "confirmLinking",
+        ] {
+            assert_eq!(ask(&mut linked, command), "mainAppOnly", "{command}");
+        }
+        let (_dir, mut main) = app();
+        for command in ["joinStart", "joinWait", "joinReceive", "joinCancel"] {
+            assert_eq!(ask(&mut main, command), "linkedDeviceOnly", "{command}");
+        }
     }
 
     #[test]

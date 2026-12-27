@@ -258,7 +258,7 @@ fn apply_contact(
     Ok(true)
 }
 
-fn group_key(
+pub(crate) fn group_key(
     identity: Option<&ProtoGroupIdentity>,
 ) -> Option<(String, libthreema::common::GroupIdentity)> {
     let identity = identity?;

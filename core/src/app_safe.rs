@@ -341,7 +341,9 @@ impl Shared {
             .unwrap_or(Value::Null);
         Ok(json!({
             "enabled": key.is_some(),
-            "askSetup": key.is_none()
+            // Threema Safe is the main app's (ADR 0042).
+            "askSetup": !self.role.linked()
+                && key.is_none()
                 && self.store.setting(keys::SAFE_SETUP_UNANSWERED)?.is_some(),
             "server": key.as_ref().map(server::base_url),
             "lastBackup": self.setting_i64(keys::SAFE_LAST_UPLOAD)?,
@@ -1231,6 +1233,9 @@ impl Shared {
             Ok(Some(_)) => {}
             _ => return round,
         }
+        if self.role.linked() {
+            return self.linked_maintenance_away(online).await;
+        }
         // Refused, and nothing goes to Threema's servers until a key is accepted again.
         if !self.license_valid().unwrap_or(false) {
             return round;
@@ -1288,6 +1293,36 @@ impl Shared {
             round.events.push("backupReminder");
         }
         round.licensed = true;
+        round
+    }
+
+    /// The same for a linked device (ADR 0042): no license of its own (the main app's covers the
+    /// ID), no backup of its own (no Safe, no reminder), no e-mail link to check, no feature mask,
+    /// and it stays when it is alone in its group (the main app decides who is in it).
+    async fn linked_maintenance_away(&self, online: bool) -> MaintenanceRound {
+        let mut round = MaintenanceRound {
+            licensed: true,
+            ..MaintenanceRound::default()
+        };
+        if !online {
+            return round;
+        }
+        self.resume_picture_downloads();
+        self.request_restored_pictures(PICTURE_REQUEST_BATCH);
+        self.send_group_reports().await;
+        match self
+            .store
+            .expire_unresolved_outbox(crate::messages::now_ms() - UNRESOLVED_OUTBOX_MAX_AGE_MS)
+        {
+            Ok(0) => {}
+            Ok(receivers) => {
+                tracing::warn!(receivers, "gave up on group receivers with no contact")
+            }
+            Err(error) => tracing::warn!(%error, "expiring the group outbox failed"),
+        }
+        if self.refresh_contacts(false).await.unwrap_or(false) {
+            round.events.push("contactsChanged");
+        }
         round
     }
 }

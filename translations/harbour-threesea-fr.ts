@@ -5197,5 +5197,29 @@
             <source>The caller's name and picture show on the lock screen, except with the app lock on and for private chats. Otherwise it only says that a call is coming in.</source>
             <translation>Le nom et la photo de l’appelant s’affichent sur l’écran de verrouillage, sauf si le verrouillage de l’application est actif et pour les discussions privées. Sinon, il est seulement indiqué qu’un appel arrive.</translation>
         </message>
+        <message id="threesea-la-error-main-app-only">
+            <source>Threesea D is a linked device: do this in your Threema app.</source>
+            <translation>Threesea D est un appareil associé : faites-le dans votre app Threema.</translation>
+        </message>
+        <message id="threesea-la-error-linked-device-only">
+            <source>This is done only on a linked device.</source>
+            <translation>Cela ne se fait que sur un appareil associé.</translation>
+        </message>
+        <message id="threesea-he-link-setup">
+            <source>Link to your Threema app</source>
+            <translation>Associer à votre app Threema</translation>
+        </message>
+        <message id="threesea-la-link-setup-intro">
+            <source>Threesea D works beside the Threema app you already use, with the same ID and chats, like Threema for Desktop. In that app, open Settings → Linked devices, tap Link device and scan this code.</source>
+            <translation>Threesea D fonctionne à côté de l’app Threema que vous utilisez déjà, avec le même ID et les mêmes discussions, comme Threema for Desktop. Dans cette app, ouvrez Paramètres → Appareils associés, touchez Associer un appareil et scannez ce code.</translation>
+        </message>
+        <message id="threesea-la-link-setup-verify">
+            <source>Check that your Threema app shows these emojis and confirm them there. Keep Threesea D open until your chats are here.</source>
+            <translation>Vérifiez que votre app Threema affiche ces emojis et confirmez-les là-bas. Gardez Threesea D ouvert jusqu’à ce que vos discussions soient là.</translation>
+        </message>
+        <message id="threesea-bt-link-setup-again">
+            <source>Try again</source>
+            <translation>Réessayer</translation>
+        </message>
     </context>
 </TS>

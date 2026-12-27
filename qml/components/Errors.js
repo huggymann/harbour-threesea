@@ -191,6 +191,12 @@ function text(kind, message) {
     case "groupNotFound":
         //% "This group is no longer on this device."
         return qsTrId("threesea-la-error-group-not-found")
+    case "mainAppOnly":
+        //% "Threesea D is a linked device: do this in your Threema app."
+        return qsTrId("threesea-la-error-main-app-only")
+    case "linkedDeviceOnly":
+        //% "This is done only on a linked device."
+        return qsTrId("threesea-la-error-linked-device-only")
     case "noIdentity":
         //% "Create or restore your Threema ID first."
         return qsTrId("threesea-la-error-no-identity")

@@ -5197,5 +5197,29 @@
             <source>The caller's name and picture show on the lock screen, except with the app lock on and for private chats. Otherwise it only says that a call is coming in.</source>
             <translation>Name und Bild des Anrufers erscheinen auf dem Sperrbildschirm, außer bei aktiver App-Sperre und bei privaten Chats. Sonst steht dort nur, dass ein Anruf eingeht.</translation>
         </message>
+        <message id="threesea-la-error-main-app-only">
+            <source>Threesea D is a linked device: do this in your Threema app.</source>
+            <translation>Threesea D ist ein verknüpftes Gerät: Das machst du in deiner Threema-App.</translation>
+        </message>
+        <message id="threesea-la-error-linked-device-only">
+            <source>This is done only on a linked device.</source>
+            <translation>Das geht nur auf einem verknüpften Gerät.</translation>
+        </message>
+        <message id="threesea-he-link-setup">
+            <source>Link to your Threema app</source>
+            <translation>Mit deiner Threema-App verknüpfen</translation>
+        </message>
+        <message id="threesea-la-link-setup-intro">
+            <source>Threesea D works beside the Threema app you already use, with the same ID and chats, like Threema for Desktop. In that app, open Settings → Linked devices, tap Link device and scan this code.</source>
+            <translation>Threesea D läuft neben der Threema-App, die du schon nutzt, mit derselben ID und denselben Chats, wie Threema für Desktop. Öffne in dieser App Einstellungen → Verknüpfte Geräte, tippe auf „Gerät verknüpfen“ und scanne diesen Code.</translation>
+        </message>
+        <message id="threesea-la-link-setup-verify">
+            <source>Check that your Threema app shows these emojis and confirm them there. Keep Threesea D open until your chats are here.</source>
+            <translation>Prüfe, ob deine Threema-App diese Emojis zeigt, und bestätige sie dort. Lass Threesea D geöffnet, bis deine Chats da sind.</translation>
+        </message>
+        <message id="threesea-bt-link-setup-again">
+            <source>Try again</source>
+            <translation>Noch einmal versuchen</translation>
+        </message>
     </context>
 </TS>

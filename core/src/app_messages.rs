@@ -604,7 +604,8 @@ impl App {
         if self.identity_removed || self.network_offline {
             return None;
         }
-        if !self.license_valid().ok()? {
+        // A linked device has no license of its own: the main app's covers the ID (ADR 0042).
+        if !self.role.linked() && !self.license_valid().ok()? {
             return None;
         }
         let identity = self.store.identity().ok().flatten()?;

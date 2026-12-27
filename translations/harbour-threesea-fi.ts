@@ -5197,5 +5197,29 @@
             <source>The caller's name and picture show on the lock screen, except with the app lock on and for private chats. Otherwise it only says that a call is coming in.</source>
             <translation>Soittajan nimi ja kuva näkyvät lukitusnäytöllä, paitsi kun sovelluslukko on päällä ja yksityisissä keskusteluissa. Muuten näytetään vain, että puhelu on tulossa.</translation>
         </message>
+        <message id="threesea-la-error-main-app-only">
+            <source>Threesea D is a linked device: do this in your Threema app.</source>
+            <translation>Threesea D on yhdistetty laite: tee tämä Threema-sovelluksessasi.</translation>
+        </message>
+        <message id="threesea-la-error-linked-device-only">
+            <source>This is done only on a linked device.</source>
+            <translation>Tämä onnistuu vain yhdistetyllä laitteella.</translation>
+        </message>
+        <message id="threesea-he-link-setup">
+            <source>Link to your Threema app</source>
+            <translation>Yhdistä Threema-sovellukseesi</translation>
+        </message>
+        <message id="threesea-la-link-setup-intro">
+            <source>Threesea D works beside the Threema app you already use, with the same ID and chats, like Threema for Desktop. In that app, open Settings → Linked devices, tap Link device and scan this code.</source>
+            <translation>Threesea D toimii jo käyttämäsi Threema-sovelluksen rinnalla samalla ID:llä ja samoilla keskusteluilla, kuten Threema Desktop. Avaa siinä sovelluksessa Asetukset → Yhdistetyt laitteet, napauta Yhdistä laite ja skannaa tämä koodi.</translation>
+        </message>
+        <message id="threesea-la-link-setup-verify">
+            <source>Check that your Threema app shows these emojis and confirm them there. Keep Threesea D open until your chats are here.</source>
+            <translation>Tarkista, että Threema-sovelluksesi näyttää nämä emojit, ja vahvista ne siellä. Pidä Threesea D auki, kunnes keskustelusi ovat täällä.</translation>
+        </message>
+        <message id="threesea-bt-link-setup-again">
+            <source>Try again</source>
+            <translation>Yritä uudelleen</translation>
+        </message>
     </context>
 </TS>

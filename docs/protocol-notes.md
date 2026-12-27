@@ -988,3 +988,34 @@ Building all receivers takes a look at every contact, so a refresh does it only 
 `receiver_generation` moved: triggers count every change to contacts, groups, lists, the private
 chats, the blocked contacts and whether pictures are shown. Picture writes, the lock state and a new
 subscription count as well.
+
+## Joining as the new device (Threesea D, ADR 0042)
+
+Read in Threema for Desktop (`threema-ch/threema-desktop`, branch `stable`, commit `d139e7a5`,
+AGPL), which is the new device (ND) of the Device Join Protocol, and in
+`md-d2d-join.proto`:
+
+- **The code** (`apps/desktop/src/common/dom/network/protocol/rendezvous.ts`, `getJoinUri`):
+  `DeviceGroupJoinRequestOrOffer { version: V1_0, d2d_protocol_version: V0_2, variant:
+  request_to_join, rendezvous_init: { version: V1_0, ak: 32 random bytes, relayed_web_socket:
+  { path_id: 1, network_cost: UNKNOWN, url } } }`, protobuf, URL-safe base64, behind
+  `threema://device-group/join#`. Android accepts only `request_to_join` and a `wss://` relayed
+  path (our `rendezvous::parse_join_code` checks the same).
+- **The relay URL** (`apps/desktop/src/common/dom/backend/index.ts`, `config.ts`): the path is
+  the hex of 32 random bytes; the base URL `wss://rendezvous-{rendezvousPathPrefix4}.threema.ch/
+  {rendezvousPathPrefix8}/` gets the path's first hex digit and first two hex digits, and the
+  path is appended (libthreema's `RendezvousServerBaseUrl::path` does the same from the first
+  byte).
+- **Roles**: ND is RID and *not* the nominator; ED (RRD) nominates. libthreema:
+  `RendezvousProtocol::new_as_rid(false, ak, &[1])` (our test's `NewDevice` in `rendezvous.rs`).
+- **After nomination** both show the emojis from the rendezvous path hash; ED asks the user,
+  then sends `Begin`, `common.BlobData` messages (cached by blob id), and `EssentialData`.
+- **Device ids** (`apps/desktop/src/common/dom/backend/join.ts`): ND draws its D2M and CSP device
+  ids itself, random u64 each.
+- **Registration** (`index.ts`, `connection.ts`): ND connects to the mediator with expected
+  device slot state `NEW` and expiration policy `PERSISTENT` (our `transport.rs` does both, by
+  `login.registered`), stores the keys once connected, and only then sends `Registered` and
+  closes the rendezvous connection. Desktop names itself `DeviceInfo.platform = DESKTOP`;
+  Threesea D uses `UNSPECIFIED` (ADR 0042).
+- **No history**: messages from before linking stay on the existing device (Android 6.6.1 has no
+  history exchange; Desktop's "old messages" step only restores its own earlier profile).
