@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 #include "callwindow.h"
 
+#include "appidentity.h"
+
 #include <QDBusConnection>
 #include <QDBusMessage>
 #include <QDBusPendingCallWatcher>
@@ -159,7 +161,7 @@ void CallWindow::show()
         return;
     }
     auto *view = new QQuickView(m_engine, nullptr);
-    view->setTitle(QStringLiteral("Threesea"));
+    view->setTitle(QStringLiteral(THREESEA_APP_NAME));
     view->setColor(Qt::black);
     view->setResizeMode(QQuickView::SizeRootObjectToView);
     view->setSource(SailfishApp::pathTo(QStringLiteral("qml/components/CallOverLock.qml")));

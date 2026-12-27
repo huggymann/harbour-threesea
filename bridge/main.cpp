@@ -23,6 +23,7 @@
 #include <sailfishapp.h>
 
 #include "animatedimage.h"
+#include "appidentity.h"
 #include "applifecycle.h"
 #include "callmanager.h"
 #include "callroute.h"
@@ -177,7 +178,7 @@ int main(int argc, char *argv[])
     QScopedPointer<QGuiApplication> app(SailfishApp::application(argc, argv));
     previousMessageHandler = qInstallMessageHandler(forwardMessageToLog);
     app->setOrganizationName(QStringLiteral("org.threesea"));
-    app->setApplicationName(QStringLiteral("harbour-threesea"));
+    app->setApplicationName(QStringLiteral(THREESEA_APP_ID));
     app->setApplicationVersion(QStringLiteral(APP_VERSION));
     // Sailjail only lets us write in ~/.config/<org>/<app>/, but QSettings() files go to
     // ~/.config/<org>/<app>.conf: device-local settings (background running, notifications)
@@ -378,13 +379,13 @@ int main(int argc, char *argv[])
     QObject::connect(&showUnlessCalled, &QTimer::timeout, view.data(), [&view]() { view->show(); });
     QObject::connect(dbus, &DBusInterface::called, &showUnlessCalled, &QTimer::stop);
     AppLifecycle *lifecycle = new AppLifecycle(view.data(), [backend]() { return backend->keepRunning(); },
-                                               InstallCheck(SailfishApp::pathToMainQml().toLocalFile().toLocal8Bit()),
+                                               InstallCheck(SailfishApp::pathTo(QStringLiteral(THREESEA_MAIN_QML)).toLocalFile().toLocal8Bit()),
                                                view->engine());
     view->rootContext()->setContextProperty(QStringLiteral("lifecycle"), lifecycle);
     dbus->setWindowGuard([lifecycle]() { return lifecycle->refuseWindow(); });
     QObject::connect(dbus, &DBusInterface::backgroundRequested, lifecycle, &AppLifecycle::leaveIfUnwanted);
 
-    view->setSource(SailfishApp::pathToMainQml());
+    view->setSource(SailfishApp::pathTo(QStringLiteral(THREESEA_MAIN_QML)));
     showUnlessCalled.start(2000);
     // Own the D-Bus name only now: when the launcher started us via D-Bus activation, its
     // activate()/openChat() call is queued by the bus until then and must reach the loaded UI.

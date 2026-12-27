@@ -18,6 +18,13 @@ home among Jolla's apps. No custom or flashy UI elements; when Silica or a Jolla
 The app is called **harbour-threesea** ("Threesea" in the launcher) — we do not use Threema's
 name or logo as our own, and we state that we are unofficial.
 
+**Threesea D** (package `harbour-threesea-d`, "Threesea D" in the launcher) is a second build of
+this repository (ADR 0042; user decisions 2026-12-27): a *linked device* of an ID whose licensed
+main app runs elsewhere, like Threema for Desktop. No license and no ID of its own, set up only by
+linking; Full flavour only, released on GitHub only. One role value (`linkedDevice`) decides every
+difference; whatever is the main app's alone is refused by the core and left out of its package.
+Where this file speaks of the license, the ID's setup or the existing device, that is Threesea's.
+
 Build a **native** Sailfish OS client that is compatible with Threema:
 
 - Native UI built with QML + Sailfish Silica (cover page, pulley menus, remorse timers, Ambience-aware).
@@ -114,9 +121,12 @@ harbour-threesea/
   rpm/
     harbour-threesea.spec   %bcond_with full selects the Full flavour (ADR 0010, 0014),
                             %bcond_with store a store's build without the GitHub update check
-                            (STORE=1), %bcond_with demo the emulator's demo data
-  systemd/                  Full only: user service starting the app at login
+                            (STORE=1), %bcond_with demo the emulator's demo data, %bcond_with
+                            linked Threesea D (package harbour-threesea-d, always Full, ADR 0042;
+                            FLAVOUR=linked)
+  systemd/                  Full only: user service starting the app at login (one per app)
   notifications/            Full only: lipstick's category of the incoming call's notification
+                            (x-threesea.call, x-threesea-d.call)
   scripts/                  sdk-build.sh = full Docker build (sdk/Dockerfile), docker-check.sh =
                             check.sh with Docker only (check-image/Dockerfile), build-core.sh,
                             maplibre/ (the bundled map renderer: pins, build, our patch),
@@ -130,7 +140,9 @@ harbour-threesea/
                             the actions, releases from the `release` branch (docs/release.md),
                             issue templates
   harbour-threesea.desktop
-  harbour-threesea.pro
+  harbour-threesea-d.desktop  Threesea D's launcher entry (ADR 0042)
+  harbour-threesea.pro      `CONFIG+=linked` builds Threesea D (target harbour-threesea-d,
+                            THREESEA_LINKED; the names in bridge/appidentity.h)
   Cargo.toml                Rust workspace (excludes third_party), rust-toolchain.toml
   README.md, CHANGELOG.md, SECURITY.md
 ```
@@ -337,6 +349,33 @@ Rules:
 Work phase by phase. Each phase ends with: it builds in the SDK, tests pass, `README.md` and
 `docs/` updated, a short status note in `docs/STATUS.md`. Do not start the next phase while the
 current one has known-broken core functionality.
+
+### Phase D — Threesea D, the linked device (from 2026-12-27; ADR 0042)
+
+Started as a separate copy (`huggymann/threesea-d`, D0–D2 in part), then moved here as a build
+of this repository (user decision 2026-12-27). Steps:
+
+- DB1: the build: `--with linked` (spec, `FLAVOUR=linked`, `CONFIG+=linked`, always Full), its
+  names (package, launcher name, D-Bus, Secrets, systemd unit, call notification category, data
+  folder, Pictures folder, notifications' app name), the role passed to the core at open.
+- DB2: joining as the new device in the core (carried over from threesea-d's D1): the
+  `request to join` code, the rendezvous as RID, `Begin`, the blobs, `EssentialData` into an
+  empty store, random device ids with the slot expected `NEW`, the label "Threesea D (Sailfish
+  OS)", `Registered`; tested against our existing-device code in one process.
+- DB3: the role in the core: state `needsLink` instead of the license and ID setup, the join
+  commands, the main app's commands refused, no license needed to connect or for maintenance, no
+  Safe, backup reminder or e-mail link check, no feature mask, a device alone in its group stays,
+  "Remove this device" takes this device alone out of the group. Tests for both roles.
+- DB4: the UI by role: the setup page (QR code, emojis, progress), the main app's entries gone
+  (Backup, Threema Web, revocation, e-mail and phone links, linking and removing devices, PFS,
+  Data backup, the Safe question), the Threesea D package without the main app's pages.
+- DB5: CI builds Threesea D for all three architectures and runs its SDK tests; releases carry
+  its RPMs beside Threesea's (same version).
+- DB6: being dropped from the group (by the main app or the mediator) wipes the data and returns
+  to linking; device slot expiry as the mediator says.
+- DB7: live tests with Threema for Android and with Threesea as the existing device: only after
+  Threema has answered the user's question about a linked device on a phone (2026-12-27).
+- DB8: calls on a linked device: research first (Threema for Desktop has group calls).
 
 Status 2026-12-05: Phases 0–4.5 done (phone tests collected for the end), Phase 5 in progress:
 0.5.0 is prepared (2026-12-05: the fixes of the audit of 2026-11-20, voice messages as AAC

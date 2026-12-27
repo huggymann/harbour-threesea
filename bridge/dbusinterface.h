@@ -2,6 +2,8 @@
 #ifndef DBUSINTERFACE_H
 #define DBUSINTERFACE_H
 
+#include "appidentity.h"
+
 #include <QObject>
 #include <QString>
 #include <QStringList>
@@ -31,7 +33,7 @@
 class DBusInterface : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "org.threesea.harbourthreesea")
+    Q_CLASSINFO("D-Bus Interface", THREESEA_DBUS_INTERFACE)
 
 public:
     static const char *serviceName();

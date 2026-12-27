@@ -33,6 +33,7 @@
 #include <notification.h>
 #include <threesea_core.h>
 
+#include "appidentity.h"
 #include "contactlistmodel.h"
 #include "coreresult.h"
 #include "endofprocess.h"
@@ -222,7 +223,7 @@ void ThreeseBackend::tellWhatIsLost()
     QVariantMap hints;
     hints.insert(QStringLiteral("x-nemo-preview-summary"), summary);
     hints.insert(QStringLiteral("x-nemo-preview-body"), body);
-    notify << QStringLiteral("Threesea") << 0u << QStringLiteral("harbour-threesea") << summary << body
+    notify << QStringLiteral(THREESEA_APP_NAME) << 0u << QStringLiteral(THREESEA_APP_ID) << summary << body
            << QStringList() << hints << -1;
     QDBusConnection::sessionBus().call(notify, QDBus::Block, 1000);
 }
@@ -263,6 +264,31 @@ QString ThreeseBackend::coreVersion() const
     return takeCoreString(threesea_core_version());
 }
 
+QString ThreeseBackend::appId() const
+{
+    return QStringLiteral(THREESEA_APP_ID);
+}
+
+QString ThreeseBackend::appName() const
+{
+    return QStringLiteral(THREESEA_APP_NAME);
+}
+
+QString ThreeseBackend::dbusService() const
+{
+    return QStringLiteral(THREESEA_DBUS_SERVICE);
+}
+
+QString ThreeseBackend::dbusInterface() const
+{
+    return QStringLiteral(THREESEA_DBUS_INTERFACE);
+}
+
+QString ThreeseBackend::callCategory() const
+{
+    return QStringLiteral(THREESEA_CALL_CATEGORY);
+}
+
 QString ThreeseBackend::startConfigJson() const
 {
     const QLocale locale = QLocale::system();
@@ -282,6 +308,8 @@ QString ThreeseBackend::startConfigJson() const
 #ifdef THREESEA_UPDATE_CHECK
     config.insert(QStringLiteral("updateCheck"), true);
 #endif
+    // The core's role (ADR 0042): what a linked device may do and what only the main app does.
+    config.insert(QStringLiteral("role"), linked() ? QStringLiteral("linkedDevice") : QStringLiteral("mainApp"));
     return QString::fromUtf8(QJsonDocument(config).toJson(QJsonDocument::Compact));
 }
 

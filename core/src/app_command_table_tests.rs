@@ -356,6 +356,7 @@ fn fixture() -> Fixture {
             calls: true,
             log_level: None,
             update_check: false,
+            role: crate::app::Role::MainApp,
         },
         &[3; 32],
     )

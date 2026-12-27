@@ -8,6 +8,12 @@ import QtQuick 2.6
 QtObject {
     property QtObject backend: QtObject {
         property string state: "starting"
+        readonly property bool linked: false
+        readonly property string appId: "harbour-threesea"
+        readonly property string appName: "Threesea"
+        readonly property string dbusService: "org.threesea.harbour-threesea"
+        readonly property string dbusInterface: "org.threesea.harbourthreesea"
+        readonly property string callCategory: "x-threesea.call"
         property bool upgrading: false
         property bool awaitingKeyConfirmation: false
         property string errorKind

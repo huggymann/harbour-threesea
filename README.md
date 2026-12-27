@@ -83,6 +83,15 @@ Actions from the tagged source, with checksums and [build attestations](SECURITY
 
 Install one of the two ([why](docs/decisions/0014-lite-full-github-updates.md)).
 
+### Threesea D (in development)
+
+**Threesea D** (`harbour-threesea-d`) is being built from this repository as a second app: a
+*linked device* of a Threema ID whose licensed main app (Threema, or Threesea) runs on another
+phone, like Threema for Desktop. It needs no license and no ID of its own; it is set up by
+linking it to the main app. Full flavour only, on GitHub only. It is not released yet, and it
+won't be connected to Threema's servers before Threema has answered our question about it
+([ADR 0042](docs/decisions/0042-threesea-d-a-linked-device-build.md)).
+
 ## Features
 
 - **Chats**: 1:1 with Perfect Forward Secrecy, groups, distribution lists, mentions, receipts,

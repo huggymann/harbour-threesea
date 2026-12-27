@@ -141,6 +141,14 @@ class ThreeseBackend : public QObject
     // empties. Tiles, glyphs and the style only.
     Q_PROPERTY(QString mapCache READ mapCache CONSTANT)
     Q_PROPERTY(bool full READ full CONSTANT)
+    // Threesea D, a linked device of an ID whose main app runs elsewhere (ADR 0042), and the names
+    // that differ with it (bridge/appidentity.h).
+    Q_PROPERTY(bool linked READ linked CONSTANT)
+    Q_PROPERTY(QString appId READ appId CONSTANT)
+    Q_PROPERTY(QString appName READ appName CONSTANT)
+    Q_PROPERTY(QString dbusService READ dbusService CONSTANT)
+    Q_PROPERTY(QString dbusInterface READ dbusInterface CONSTANT)
+    Q_PROPERTY(QString callCategory READ callCategory CONSTANT)
     // State "locked": whether the passphrase is typed on the keyboard (else digits).
     Q_PROPERTY(bool passphraseKeyboard READ passphraseKeyboard NOTIFY dataEncryptionChanged)
     // The stored data's key is encrypted with a passphrase (Settings → Security).
@@ -344,6 +352,16 @@ public:
 #else
     bool full() const { return false; }
 #endif
+#ifdef THREESEA_LINKED
+    bool linked() const { return true; }
+#else
+    bool linked() const { return false; }
+#endif
+    QString appId() const;
+    QString appName() const;
+    QString dbusService() const;
+    QString dbusInterface() const;
+    QString callCategory() const;
 #ifdef Q_PROCESSOR_X86_32
     bool emulator() const { return true; }
 #else

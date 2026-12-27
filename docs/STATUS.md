@@ -1,5 +1,19 @@
 # Status
 
+## Phase D — Threesea D, the linked device (from 2026-12-27)
+
+Threesea D is a second build of this repository (ADR 0042; CLAUDE.md §9 "Phase D"). It began as
+a separate copy (`huggymann/threesea-d`, local folder `harbour-threesea-d`), which is superseded:
+what was done there (the names, joining as the new device, the role's first part in the core and
+the UI) is carried over here step by step, and no new work goes there.
+
+- DB1 (in progress): `--with linked` / `FLAVOUR=linked` / `CONFIG+=linked`, always Full; its own
+  package, launcher entry, data folder, D-Bus service, Secrets collection, systemd unit, call
+  notification category, notifications' app name and Pictures folder (`Threesea D`); the role
+  (`mainApp` / `linkedDevice`) passed to the core at start. The icon is Threesea's for now.
+- DB2–DB8: open. No connection to Threema's servers with Threesea D before Threema has answered
+  the maintainer's question about a linked device on a phone (asked 2026-12-27).
+
 ## Phase 0 — Toolchain and skeleton (2026-10-21)
 
 Done:

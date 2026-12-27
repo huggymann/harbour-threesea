@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-only
-"""Render the launcher icon as PNGs for the sizes Sailfish needs (icons/<size>/harbour-threesea.png).
+"""Render the launcher icon as PNGs for the sizes Sailfish needs (icons/<size>/harbour-threesea.png,
+and the same picture for Threesea D as harbour-threesea-d.png until it has one of its own, ADR 0042).
 
 The shape of Jolla's launcher icons (a disc with one nearly square corner, here the bottom left),
 filling the canvas like theirs: a speech bubble with three dots, leaning, afloat in a sea of
@@ -103,4 +104,5 @@ out = Path(sys.argv[1] if len(sys.argv) > 1 else "icons")
 for s in SIZES:
     d = out / f"{s}x{s}"
     d.mkdir(parents=True, exist_ok=True)
-    render(s).write_to_png(str(d / "harbour-threesea.png"))
+    for name in ("harbour-threesea", "harbour-threesea-d"):
+        render(s).write_to_png(str(d / f"{name}.png"))

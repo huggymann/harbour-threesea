@@ -1,8 +1,16 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # Flavours (ADR 0004): Lite (Jolla Store rules) by default; `--with full` adds the background
 # service at login and calls. `--with store` leaves out the GitHub update check (ADR 0014) for a
-# store's build, which brings its own updates.
+# store's build, which brings its own updates. `--with linked` builds Threesea D instead, a linked
+# device of an ID whose main app runs elsewhere (ADR 0042): always the Full flavour, for GitHub only.
+%bcond_with linked
 %bcond_with full
+%if %{with linked}
+%global with_full 1
+%define linked_config CONFIG+=linked
+%else
+%define linked_config %{nil}
+%endif
 %bcond_with store
 # Emulator builds only (scripts/sdk-build.sh sets it for i486): the demo chats.
 %bcond_with demo
@@ -16,8 +24,13 @@
 %else
 %define demo_config %{nil}
 %endif
+%if %{with linked}
+Name:       harbour-threesea-d
+Summary:    Unofficial Threema client for Sailfish OS, a linked device
+%else
 Name:       harbour-threesea
 Summary:    Unofficial Threema client for Sailfish OS
+%endif
 Version:    0.5.4
 Release:    1
 License:    AGPLv3
@@ -67,9 +80,16 @@ Requires:   libnice
 %define __requires_exclude ^libQMapLibre.*$
 
 %description
+%if %{with linked}
+Threesea D: a linked device of a Threema ID, like Threema for Desktop,
+built on Threema's libthreema. Needs the ID's licensed main app
+(Threema, or Threesea) on another device; it is set up by linking to it.
+Not affiliated with or supported by Threema AG.
+%else
 Native Sailfish OS client for the Threema messenger, built on
 Threema's libthreema. Requires a Threema Libre license from the
 Threema Shop. Not affiliated with or supported by Threema AG.
+%endif
 
 %prep
 %setup -q -n %{name}-%{version}
@@ -95,7 +115,7 @@ CXXFLAGS="$CXXFLAGS -fstack-protector-strong -D_FORTIFY_SOURCE=2" \
 meson setup target/wap-build third_party/webrtc-audio-processing --prefix=$PWD/target/wap \
     --libdir=lib --default-library=static --buildtype=release
 meson install -C target/wap-build
-%qmake5 RUST_TRIPLE=%{rust_triple} CONFIG+=full %{store_config} %{demo_config} WAP_PREFIX=$PWD/target/wap
+%qmake5 RUST_TRIPLE=%{rust_triple} CONFIG+=full %{linked_config} %{store_config} %{demo_config} WAP_PREFIX=$PWD/target/wap
 %else
 %qmake5 RUST_TRIPLE=%{rust_triple} %{store_config} %{demo_config}
 %endif
@@ -120,6 +140,14 @@ chmod 0644 %{buildroot}%{_datadir}/%{name}/lib/*.so* %{buildroot}%{_datadir}/%{n
 # Asked once in builds for GitHub only; nothing opens it here (the core offers no update check).
 rm %{buildroot}%{_datadir}/%{name}/qml/pages/UpdateCheckDialog.qml
 %endif
+%if %{with linked}
+# The translations are named after the binary (SailfishApp loads <binary>-<language>.qm); the
+# .ts files keep Threesea's names.
+for f in %{buildroot}%{_datadir}/%{name}/translations/harbour-threesea*.qm; do
+    b=${f##*/}
+    mv "$f" "${f%%/*}/harbour-threesea-d${b#harbour-threesea}"
+done
+%endif
 desktop-file-install --delete-original --dir %{buildroot}%{_datadir}/applications \
     %{buildroot}%{_datadir}/applications/*.desktop
 %if %{with full}
@@ -130,8 +158,8 @@ sed -i 's/^Permissions=.*/&;Sensors/' \
 # Enabled for every user's session (the app itself does nothing if the user switched
 # background running off).
 mkdir -p %{buildroot}/usr/lib/systemd/user/post-user-session.target.wants
-ln -s ../harbour-threesea.service \
-    %{buildroot}/usr/lib/systemd/user/post-user-session.target.wants/harbour-threesea.service
+ln -s ../%{name}.service \
+    %{buildroot}/usr/lib/systemd/user/post-user-session.target.wants/%{name}.service
 %endif
 
 %if %{with full}
@@ -145,7 +173,7 @@ pids=""
 uids=""
 for proc in /proc/[0-9]*; do
     case "$(readlink "$proc/exe" 2>/dev/null)" in
-        /usr/bin/harbour-threesea|"/usr/bin/harbour-threesea (deleted)")
+        /usr/bin/%{name}|"/usr/bin/%{name} (deleted)")
             pids="$pids ${proc#/proc/}"
             uid=$(stat -c %u "$proc" 2>/dev/null) || continue
             case " $uids " in *" $uid "*) ;; *) uids="$uids $uid" ;; esac
@@ -167,7 +195,7 @@ if [ -n "$pids" ]; then
         [ -S "$bus" ] || continue
         (runuser -u "$user" -- env XDG_RUNTIME_DIR=/run/user/$uid \
             DBUS_SESSION_BUS_ADDRESS=unix:path=$bus \
-            /usr/bin/gdbus call --session --timeout 60 --dest org.threesea.harbour-threesea \
+            /usr/bin/gdbus call --session --timeout 60 --dest org.threesea.%{name} \
             --object-path / --method org.threesea.harbourthreesea.background \
             >/dev/null 2>&1 &) || :
     done
@@ -179,7 +207,7 @@ exit 0
 if [ "$1" = 0 ]; then
     for proc in /proc/[0-9]*; do
         case "$(readlink "$proc/exe" 2>/dev/null)" in
-            /usr/bin/harbour-threesea|"/usr/bin/harbour-threesea (deleted)")
+            /usr/bin/%{name}|"/usr/bin/%{name} (deleted)")
                 kill -TERM "${proc#/proc/}" 2>/dev/null || : ;;
         esac
     done
@@ -194,7 +222,11 @@ exit 0
 %{_datadir}/applications/%{name}.desktop
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 %if %{with full}
-/usr/lib/systemd/user/harbour-threesea.service
+/usr/lib/systemd/user/%{name}.service
+%if %{with linked}
+/usr/share/lipstick/notificationcategories/x-threesea-d.call.conf
+%else
 /usr/share/lipstick/notificationcategories/x-threesea.call.conf
-/usr/lib/systemd/user/post-user-session.target.wants/harbour-threesea.service
+%endif
+/usr/lib/systemd/user/post-user-session.target.wants/%{name}.service
 %endif

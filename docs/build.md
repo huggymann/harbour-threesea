@@ -76,6 +76,8 @@ scripts/sdk-build.sh                # aarch64 armv7hl i486
 scripts/sdk-build.sh aarch64        # just one
 scripts/sdk-build.sh                # Full flavour (default; background service, calls) into RPMS/full
 FLAVOUR=lite scripts/sdk-build.sh   # Lite flavour (Jolla Store rules) into RPMS/lite
+FLAVOUR=linked scripts/sdk-build.sh # Threesea D (harbour-threesea-d, the linked device, ADR 0042;
+                                    # always Full) into RPMS/linked
                                     # FLAVOUR=lite|full scripts/emulator-deploy.sh installs one
 ls RPMS/
 ```

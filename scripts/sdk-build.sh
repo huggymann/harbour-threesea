@@ -6,21 +6,26 @@
 #    renderer once per arch (scripts/maplibre/build.sh, kept in target/maplibre),
 # 3. packages with mb2 inside the SDK (as the SDK user, on a private copy of the tree),
 # and drops the RPMs into ./RPMS/<flavour>, named harbour-threesea-<flavour>-<version>…rpm (the
-# package itself is harbour-threesea in both: one or the other is installed).
+# package itself is harbour-threesea in both: one or the other is installed; Threesea D's is
+# harbour-threesea-d, which can sit beside either).
 #
 # Usage: scripts/sdk-build.sh [aarch64|armv7hl|i486 ...]   (default: all three)
 # FLAVOUR_SUFFIX=0 keeps the plain RPM name (for a Jolla Store submission).
 # STORE=1: a store's build, without the GitHub update check (ADR 0014; the spec's `store` bcond and
 # the core's `store` feature). scripts/check-package.sh --store checks one.
 # FLAVOUR=full (default): background service and calls; FLAVOUR=lite: Jolla Store rules
-# (ADR 0004).
+# (ADR 0004); FLAVOUR=linked: Threesea D, the linked device (ADR 0042), Full, package
+# harbour-threesea-d, its RPMs in ./RPMS/linked.
 set -eu
 SFOS=${SFOS_VERSION:-5.1.0.11}
 IMAGE=harbour-threesea-sdk:$SFOS
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 ARCHES=${*:-aarch64 armv7hl i486}
 FLAVOUR=${FLAVOUR:-full}
-case $FLAVOUR in lite|full) OUT=$ROOT/RPMS/$FLAVOUR ;; *) echo "FLAVOUR: lite|full" >&2; exit 1 ;; esac
+# linked: Threesea D, the linked device (ADR 0042), always Full; package harbour-threesea-d.
+case $FLAVOUR in lite|full|linked) OUT=$ROOT/RPMS/$FLAVOUR ;; *) echo "FLAVOUR: lite|full|linked" >&2; exit 1 ;; esac
+PACKAGE=harbour-threesea
+[ "$FLAVOUR" = linked ] && PACKAGE=harbour-threesea-d
 STORE=${STORE:-0}
 case $STORE in 0|1) ;; *) echo "STORE: 0|1" >&2; exit 1 ;; esac
 
@@ -36,7 +41,7 @@ for ARCH in $ARCHES; do
 
   # Runs as the SDK user (sb2 targets are set up for it); the RPMs come back as a tar on stdout
   # so nothing in the source tree is written with the container's uid.
-  docker run --rm -i -e ARCH="$ARCH" -e SFOS="$SFOS" -e FLAVOUR="$FLAVOUR" -e STORE="$STORE" -v "$ROOT:/src:ro" "$IMAGE" sh -euc '
+  docker run --rm -i -e ARCH="$ARCH" -e SFOS="$SFOS" -e FLAVOUR="$FLAVOUR" -e STORE="$STORE" -e PACKAGE="$PACKAGE" -v "$ROOT:/src:ro" "$IMAGE" sh -euc '
       B=$HOME/build
       mkdir -p $B/target
       # third_party: only webrtc-audio-processing is built here (Full); the rest is Rust.
@@ -52,6 +57,9 @@ for ARCH in $ARCHES; do
       if [ "$FLAVOUR" = full ]; then
         sed -i "s/^%bcond_with full$/%bcond_without full/" $B/rpm/harbour-threesea.spec
       fi
+      if [ "$FLAVOUR" = linked ]; then
+        sed -i "s/^%bcond_with linked$/%bcond_without linked/" $B/rpm/harbour-threesea.spec
+      fi
       if [ "$STORE" = 1 ]; then
         sed -i "s/^%bcond_with store$/%bcond_without store/" $B/rpm/harbour-threesea.spec
       fi
@@ -61,9 +69,9 @@ for ARCH in $ARCHES; do
       fi
       # The known rpmlint noise (rpm/harbour-threesea-rpmlintrc): mb2 runs rpmlint without -f,
       # which then reads the one rpmlintrc beside the package.
-      mkdir -p $B/RPMS && cp $B/rpm/harbour-threesea-rpmlintrc $B/RPMS/
+      mkdir -p $B/RPMS && cp $B/rpm/harbour-threesea-rpmlintrc $B/RPMS/$PACKAGE-rpmlintrc
       cd $B && mb2 -t SailfishOS-$SFOS-$ARCH build >&2
-      tar cf - -C $B/RPMS --exclude=harbour-threesea-rpmlintrc .' | tar xf - -C "$OUT"
+      tar cf - -C $B/RPMS --exclude=$PACKAGE-rpmlintrc .' | tar xf - -C "$OUT"
 done
 # The flavour into the file names, after the architecture (harbour-threesea-0.1.0-1.aarch64.rpm →
 # harbour-threesea-0.1.0-1.aarch64-full.rpm), so both can sit side by side in a release. Not before
@@ -71,11 +79,12 @@ done
 # for its name, and the package is harbour-threesea in both flavours.
 # FLAVOUR_SUFFIX=0 keeps the plain name: the Jolla Store requires the file to be called
 # <package>-<version>-<release>.<arch>.rpm (scripts/validate-rpm.sh says so too).
-if [ "${FLAVOUR_SUFFIX:-1}" = 0 ]; then
+# Threesea D's package has a name of its own and one flavour: no suffix either.
+if [ "${FLAVOUR_SUFFIX:-1}" = 0 ] || [ "$FLAVOUR" = linked ]; then
   ls -1 "$OUT"/*.rpm
   exit 0
 fi
-for f in "$OUT"/harbour-threesea-[0-9]*.rpm "$OUT"/harbour-threesea-debug*-[0-9]*.rpm; do
+for f in "$OUT"/$PACKAGE-[0-9]*.rpm "$OUT"/$PACKAGE-debug*-[0-9]*.rpm; do
   [ -e "$f" ] || continue
   case "$f" in *-"$FLAVOUR".rpm) continue ;; esac
   mv -f "$f" "${f%.rpm}-$FLAVOUR.rpm"

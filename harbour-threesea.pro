@@ -1,5 +1,15 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 TARGET = harbour-threesea
+# Threesea D (ADR 0042): `qmake CONFIG+=linked`, a linked device of an ID whose main app runs
+# elsewhere. Always the Full flavour; its own package, launcher entry, data folder and D-Bus name
+# (bridge/appidentity.h), so it can sit beside Threesea.
+linked {
+    CONFIG += full
+    TARGET = harbour-threesea-d
+    DEFINES += THREESEA_LINKED
+}
+CALL_CATEGORY = x-threesea
+linked: CALL_CATEGORY = x-threesea-d
 
 VERSION = 0.5.4
 DEFINES += APP_VERSION=\\\"$$VERSION\\\"
@@ -64,6 +74,7 @@ SOURCES += \
 HEADERS += \
     bridge/animatedimage.h \
     bridge/applifecycle.h \
+    bridge/appidentity.h \
     bridge/endofprocess.h \
     bridge/gifdecoder.h \
     bridge/callmanager.h \
@@ -98,6 +109,7 @@ HEADERS += \
 
 DISTFILES += \
     notifications/x-threesea.call.conf \
+    notifications/x-threesea-d.call.conf \
     qml/harbour-threesea.qml \
     qml/cover/CoverPage.qml \
     qml/pages/*.qml \
@@ -105,7 +117,10 @@ DISTFILES += \
     qml/components/*.qml \
     qml/components/*.js \
     rpm/harbour-threesea.spec \
-    harbour-threesea.desktop
+    harbour-threesea.desktop \
+    harbour-threesea-d.desktop \
+    systemd/harbour-threesea.service \
+    systemd/harbour-threesea-d.service
 
 SAILFISHAPP_ICONS = 86x86 108x108 128x128 172x172
 
@@ -138,11 +153,11 @@ demo: DEFINES += THREESEA_DEMO
 # them.
 full {
     DEFINES += THREESEA_FULL
-    service.files = systemd/harbour-threesea.service
+    service.files = systemd/$${TARGET}.service
     service.path = /usr/lib/systemd/user
     INSTALLS += service
     # An incoming call's notification (priority, display on); lipstick reads these by category.
-    callnotification.files = notifications/x-threesea.call.conf
+    callnotification.files = notifications/$${CALL_CATEGORY}.call.conf
     callnotification.path = /usr/share/lipstick/notificationcategories
     INSTALLS += callnotification
     # Calls (ADR 0012): the media engine on the system's GStreamer webrtcbin.

@@ -49,6 +49,29 @@ fn license_check_due(checked_at: Option<i64>, now: i64) -> bool {
     checked_at.is_none_or(|at| now < at || now - at >= LICENSE_CHECK_INTERVAL_MS)
 }
 
+/// What this app is to its ID (ADR 0042): the main app (Threesea), or a linked device whose main
+/// app runs elsewhere (Threesea D, like Threema for Desktop). Passed by the bridge at start, so
+/// the tests can run either.
+#[derive(Deserialize, Default, Clone, Copy, PartialEq, Eq, Debug)]
+#[serde(rename_all = "camelCase")]
+pub enum Role {
+    /// Threesea: the ID's main app, with its license.
+    #[default]
+    MainApp,
+    /// Threesea D: a linked device, set up by joining the ID's device group.
+    LinkedDevice,
+}
+
+impl Role {
+    /// The folder in the user's Pictures that received media are saved to, if the user wants.
+    pub(crate) const fn gallery_folder(self) -> &'static str {
+        match self {
+            Self::MainApp => "Threesea",
+            Self::LinkedDevice => "Threesea D",
+        }
+    }
+}
+
 /// Static configuration passed by the bridge at start.
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -78,6 +101,9 @@ pub struct StartConfig {
     /// 0014). Whether it does is the user's choice.
     #[serde(default)]
     pub update_check: bool,
+    /// The main app or a linked device (ADR 0042).
+    #[serde(default)]
+    pub role: Role,
 }
 
 /// A command from the UI.
@@ -1586,6 +1612,8 @@ pub struct App {
         tokio::sync::mpsc::UnboundedSender<crate::app_media::FinishedFileWork>,
     file_work_done_rx:
         Option<tokio::sync::mpsc::UnboundedReceiver<crate::app_media::FinishedFileWork>>,
+    /// The main app or a linked device (ADR 0042).
+    pub(crate) role: Role,
     /// The build may check for updates (ADR 0014); a check is under way.
     pub(crate) update_check_built: bool,
     pub(crate) update_check_running: std::rc::Rc<std::cell::Cell<bool>>,
@@ -1704,6 +1732,7 @@ impl App {
             file_work_done,
             file_work_done_rx: Some(file_work_done_rx),
             // A store's build has no update check, whatever the bridge says (ADR 0014).
+            role: start.role,
             update_check_built: start.update_check && cfg!(not(feature = "store")),
             update_check_running: std::rc::Rc::default(),
             update_check_manual: std::rc::Rc::default(),
@@ -3304,6 +3333,26 @@ pub(crate) fn qr_kind(text: &str, now_seconds: i64) -> Value {
 
 #[cfg(test)]
 mod tests {
+    /// The bridge says which role (ADR 0042); a bridge that doesn't is Threesea's.
+    #[test]
+    fn the_role_comes_from_the_bridge() {
+        let config = |role: &str| {
+            serde_json::from_str::<super::StartConfig>(&format!(
+                r#"{{"dataDir": "/d", "appVersion": "1", "language": "en", "country": "CH",
+                    "model": "m", "osVersion": "5.1"{role}}}"#
+            ))
+            .unwrap()
+            .role
+        };
+        assert_eq!(config(""), super::Role::MainApp);
+        assert_eq!(config(r#", "role": "mainApp""#), super::Role::MainApp);
+        assert_eq!(
+            config(r#", "role": "linkedDevice""#),
+            super::Role::LinkedDevice
+        );
+        assert_eq!(super::Role::LinkedDevice.gallery_folder(), "Threesea D");
+    }
+
     fn web_code(version: u16, options: u8, host: &str) -> String {
         let mut bytes = version.to_be_bytes().to_vec();
         bytes.push(options);
@@ -3506,6 +3555,7 @@ mod tests {
                 calls: false,
                 log_level: None,
                 update_check: false,
+                role: crate::app::Role::MainApp,
             },
             &[3; 32],
         )
@@ -4197,6 +4247,7 @@ mod tests {
             calls: false,
             log_level: None,
             update_check: false,
+            role: Role::MainApp,
         };
         let time = |name: &str, f: &dyn Fn()| {
             let mut runs: Vec<f64> = (0..5)

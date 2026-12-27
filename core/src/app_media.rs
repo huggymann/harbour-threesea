@@ -907,7 +907,8 @@ async fn download(
     }
 }
 
-/// A received photo or video on its way to `<Pictures>/Threesea` (Android's "Auto-save to gallery"),
+/// A received photo or video on its way to `<Pictures>/Threesea` (`Threesea D` on a linked device;
+/// Android's "Auto-save to gallery"),
 /// unencrypted, as the user asked. Voice messages and other files stay in the app, and so does
 /// everything of a private chat (ADR 0009): [`Self::of`] checks that on the core thread, after the
 /// download, and if the mark can't be read, nothing is written. [`Self::write`] is for a blocking
@@ -918,7 +919,7 @@ struct GallerySave {
 }
 
 impl GallerySave {
-    fn of(store: &Store, message: i64, pictures: &std::path::Path) -> Option<Self> {
+    fn of(store: &Store, message: i64, directory: &std::path::Path) -> Option<Self> {
         let message = store.message(message).ok()??;
         if !matches!(store.is_private(&message.conversation), Ok(false))
             || message.outgoing
@@ -936,7 +937,7 @@ impl GallerySave {
         )?;
         Some(Self {
             name,
-            directory: pictures.join("Threesea"),
+            directory: directory.to_owned(),
         })
     }
 
@@ -2440,7 +2441,11 @@ impl App {
                 .flatten()
                 .as_deref()
                 == Some("1"))
-        .then(|| self.pictures_dir.clone())
+        .then(|| {
+            self.pictures_dir
+                .as_ref()
+                .map(|pictures| pictures.join(self.role.gallery_folder()))
+        })
         .flatten();
         Some(Download {
             message,
@@ -3113,6 +3118,7 @@ mod tests {
                 calls: false,
                 log_level: None,
                 update_check: false,
+                role: crate::app::Role::MainApp,
             },
             &[3; 32],
         )
@@ -5320,10 +5326,20 @@ mod tests {
                 .unwrap_or(0)
         };
 
-        auto_save(&store, private.id, b"\xff\xd8\xffprivate", &pictures);
+        auto_save(
+            &store,
+            private.id,
+            b"\xff\xd8\xffprivate",
+            &pictures.join("Threesea"),
+        );
         assert_eq!(saved(), 0);
 
-        auto_save(&store, open.id, b"\xff\xd8\xffopen", &pictures);
+        auto_save(
+            &store,
+            open.id,
+            b"\xff\xd8\xffopen",
+            &pictures.join("Threesea"),
+        );
         assert_eq!(saved(), 1);
     }
 
@@ -5354,14 +5370,29 @@ mod tests {
         };
 
         let renamed = insert(1, json!({"mediaType": "image/jpeg", "name": "x.desktop"}));
-        auto_save(&store, renamed, b"\xff\xd8\xffphoto", &pictures);
+        auto_save(
+            &store,
+            renamed,
+            b"\xff\xd8\xffphoto",
+            &pictures.join("Threesea"),
+        );
         assert_eq!(saved(), ["x.desktop.jpg"]);
 
         // Bytes that aren't what the type says, and a type outside the list.
         let mislabelled = insert(2, json!({"mediaType": "image/jpeg", "name": "y.jpg"}));
-        auto_save(&store, mislabelled, b"II*\0tiff", &pictures);
+        auto_save(
+            &store,
+            mislabelled,
+            b"II*\0tiff",
+            &pictures.join("Threesea"),
+        );
         let unknown = insert(3, json!({"mediaType": "image/tiff", "name": "z.tiff"}));
-        auto_save(&store, unknown, b"\xff\xd8\xffphoto", &pictures);
+        auto_save(
+            &store,
+            unknown,
+            b"\xff\xd8\xffphoto",
+            &pictures.join("Threesea"),
+        );
         assert_eq!(saved(), ["x.desktop.jpg"]);
     }
 

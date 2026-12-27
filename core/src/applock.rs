@@ -365,6 +365,7 @@ mod app_tests {
                 calls: false,
                 log_level: None,
                 update_check: false,
+                role: crate::app::Role::MainApp,
             },
             &[1; 32],
         )
@@ -421,6 +422,7 @@ mod app_tests {
                 calls: false,
                 log_level: None,
                 update_check: false,
+                role: crate::app::Role::MainApp,
             },
             &[3; 32],
         )

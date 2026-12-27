@@ -65,6 +65,11 @@ def values(flavour):
             "contacts": "contactsModel",
             "full": full,
             "emulator": "true",
+            "appId": '"harbour-threesea"',
+            "appName": '"Threesea"',
+            "dbusService": '"org.threesea.harbour-threesea"',
+            "dbusInterface": '"org.threesea.harbourthreesea"',
+            "callCategory": '"x-threesea.call"',
         },
         "calls": {"supported": full, "state": '"idle"'},
         "groupCalls": {"supported": full, "state": '"idle"'},
@@ -124,6 +129,8 @@ def preprocess(text, flavour):
                 on = True
                 if name == "THREESEA_FULL":
                     on = (flavour == "full") == (kind == "ifdef")
+                elif name == "THREESEA_LINKED":
+                    on = kind == "ifndef"
                 elif name == "THREESEA_DEMO":
                     on = kind == "ifndef"
                 elif name == "Q_PROCESSOR_X86_32":

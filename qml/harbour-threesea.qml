@@ -953,9 +953,9 @@ ApplicationWindow {
         var action = {
             "name": name,
             "displayName": displayName,
-            "service": "org.threesea.harbour-threesea",
+            "service": backend.dbusService,
             "path": "/",
-            "iface": "org.threesea.harbourthreesea",
+            "iface": backend.dbusInterface,
             "method": method,
             "arguments": token ? [identity, token] : identity ? [identity] : []
         }
@@ -989,8 +989,8 @@ ApplicationWindow {
                 window.notificationClosed(identity, chatNotification)
                 chatNotification.destroy()
             }
-            appName: "Threesea"
-            appIcon: "harbour-threesea"
+            appName: backend.appName
+            appIcon: backend.appId
             // Lipstick delivers actions via D-Bus only (bridge/dbusinterface.cpp).
             remoteActions: [
                 window.dbusAction("default", "", "openChat", identity),
@@ -1021,8 +1021,8 @@ ApplicationWindow {
                 window.notificationClosed(key, plain)
                 plain.destroy()
             }
-            appName: "Threesea"
-            appIcon: "harbour-threesea"
+            appName: backend.appName
+            appIcon: backend.appId
             remoteActions: [window.dbusAction("default", "", method || (chat ? "openChat" : "activate"), chat || argument)]
         }
     }
@@ -1048,8 +1048,8 @@ ApplicationWindow {
     // a device group shares one cookie, handed over when linking.
     Notification {
         id: deviceCookieNotification
-        appName: "Threesea"
-        appIcon: "harbour-threesea"
+        appName: backend.appName
+        appIcon: backend.appId
         //% "Threema ID used on another device"
         summary: qsTrId("threesea-la-device-cookie-title")
         //% "Threema's server noticed a connection from another device with your Threema ID. If you recently used your ID on another phone, you can ignore this. An ID works on one phone at a time: new messages go only to the phone that connected last. If you didn't, your private key may be compromised: protect this phone and its data, and create a new ID."
@@ -1059,9 +1059,9 @@ ApplicationWindow {
         remoteActions: [{
             "name": "default",
             "displayName": "",
-            "service": "org.threesea.harbour-threesea",
+            "service": backend.dbusService,
             "path": "/",
-            "iface": "org.threesea.harbourthreesea",
+            "iface": backend.dbusInterface,
             "method": "activate",
             "arguments": []
         }]
@@ -1072,8 +1072,8 @@ ApplicationWindow {
     property bool storageProblem: false
     Notification {
         id: storageNotification
-        appName: "Threesea"
-        appIcon: "harbour-threesea"
+        appName: backend.appName
+        appIcon: backend.appId
         //% "Saving messages failed"
         summary: qsTrId("threesea-la-storage-problem-title")
         //% "Threesea can't write to its data, so new messages wait on the server, for a limited time. Check that this device has free storage. The log in Settings, Advanced has the error code."
@@ -1083,9 +1083,9 @@ ApplicationWindow {
         remoteActions: [{
             "name": "default",
             "displayName": "",
-            "service": "org.threesea.harbour-threesea",
+            "service": backend.dbusService,
             "path": "/",
-            "iface": "org.threesea.harbourthreesea",
+            "iface": backend.dbusInterface,
             "method": "activate",
             "arguments": []
         }]
@@ -1095,14 +1095,14 @@ ApplicationWindow {
     // to its page.
     Notification {
         id: updateNotification
-        appName: "Threesea"
-        appIcon: "harbour-threesea"
+        appName: backend.appName
+        appIcon: backend.appId
         remoteActions: [{
             "name": "default",
             "displayName": "",
-            "service": "org.threesea.harbour-threesea",
+            "service": backend.dbusService,
             "path": "/",
-            "iface": "org.threesea.harbourthreesea",
+            "iface": backend.dbusInterface,
             "method": "showUpdate",
             "arguments": []
         }]
@@ -1117,8 +1117,8 @@ ApplicationWindow {
         // How many browsers it tells of.
         property int count: 0
         property bool quitting: false
-        appName: "Threesea"
-        appIcon: "harbour-threesea"
+        appName: backend.appName
+        appIcon: backend.appId
         urgency: Notification.Low
         resident: true
         expireTimeout: 0
@@ -1176,8 +1176,8 @@ ApplicationWindow {
     // while Threema Web's page is closed: that page asks about it.
     Notification {
         id: webCertificateNotification
-        appName: "Threesea"
-        appIcon: "harbour-threesea"
+        appName: backend.appName
+        appIcon: backend.appId
         //% "Threema Web server has a new certificate"
         summary: qsTrId("threesea-la-web-certificate-notification")
         //% "Tap to decide whether to trust it."
@@ -1225,8 +1225,8 @@ ApplicationWindow {
 
     Notification {
         id: previewNotification
-        appName: "Threesea"
-        appIcon: "harbour-threesea"
+        appName: backend.appName
+        appIcon: backend.appId
         category: "x-nemo.messaging.im.preview"
     }
     // The vibration-only notification has nothing to show, but until closed it stays active:
@@ -1472,9 +1472,9 @@ ApplicationWindow {
     readonly property var callNotice: callNotification
     Notification {
         id: callNotification
-        appName: "Threesea"
-        appIcon: "harbour-threesea"
-        category: "x-threesea.call"
+        appName: backend.appName
+        appIcon: backend.appId
+        category: backend.callCategory
         expireTimeout: 70000
     }
 
@@ -1692,8 +1692,8 @@ ApplicationWindow {
                 window.notificationClosed("reaction:" + identity, reactionNotification)
                 reactionNotification.destroy()
             }
-            appName: "Threesea"
-            appIcon: "harbour-threesea"
+            appName: backend.appName
+            appIcon: backend.appId
         }
     }
 
