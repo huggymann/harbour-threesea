@@ -6,4 +6,4 @@ QT = core
 CONFIG += c++14 console
 INCLUDEPATH += include . ../../bridge ../../core/include
 SOURCES += main.cpp fakesecrets.cpp ../../bridge/secretstore.cpp
-HEADERS += fakesecrets.h ../../bridge/secretstore.h
+HEADERS += fakesecrets.h ../../bridge/secretstore.h ../../bridge/appidentity.h

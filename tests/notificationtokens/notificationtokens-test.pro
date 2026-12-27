@@ -7,4 +7,4 @@ CONFIG += c++14 console
 INCLUDEPATH += ../../bridge
 DEFINES += NOTIFICATION_ACTIONS_JS=\\\"$$PWD/../../qml/components/NotificationActions.js\\\"
 SOURCES += main.cpp ../../bridge/dbusinterface.cpp
-HEADERS += ../../bridge/dbusinterface.h
+HEADERS += ../../bridge/dbusinterface.h ../../bridge/appidentity.h
