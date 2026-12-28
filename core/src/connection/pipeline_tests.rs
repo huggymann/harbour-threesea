@@ -459,6 +459,7 @@ fn harness() -> Harness {
         carried_events: RefCell::default(),
         wake_hold: WakeHold::default(),
         picture_uploads: Rc::default(),
+        linked: false,
     };
     let (ui, from_connection) = mpsc::unbounded_channel();
     Harness {

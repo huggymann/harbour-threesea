@@ -25,7 +25,13 @@ joining as the new device, the role's first part in the core and the UI) is carr
   main app's pages (`rpm/main-app-pages.txt`) are not in the Threesea D package, nor
   LinkSetupPage in Threesea's; `scripts/check-qml.py` makes a page that opens one of them ask
   `backend.linked`, and `scripts/test-pages.sh` opens every page of the Threesea D package too.
-- DB5–DB8: open. No connection to Threema's servers with Threesea D before Threema has answered
+- DB5 (done): CI builds Threesea D for all three architectures and looks inside its RPMs;
+  releases carry its three RPMs beside Threesea's six, same version.
+- DB6 (done): dropped from the group (close code 4113 or 4115), Threesea D marks it, never
+  connects again (nor without a group: never straight to the chat server), and its data goes
+  without the PIN, the core allowing that only with its own mark; the window says why, by a
+  notification in the background, and it is set up by linking again.
+- DB7–DB8: open. No connection to Threema's servers with Threesea D before Threema has answered
   the maintainer's question about a linked device on a phone (asked 2026-12-27).
 
 ## Phase 0 — Toolchain and skeleton (2026-10-21)

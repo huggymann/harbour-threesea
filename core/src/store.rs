@@ -233,6 +233,9 @@ const MIGRATIONS: &[&str] = &[
 
 /// Setting keys.
 pub mod keys {
+    /// Threesea D (ADR 0042) was dropped from the ID's device group (the mediator's close code,
+    /// 4113 or 4115): it never connects again, and its data goes without the app lock's PIN.
+    pub const DROPPED_FROM_GROUP: &str = "droppedFromGroup";
     /// Video in calls ("0" off; default on). Android's synced video policy, not in Threema Safe.
     pub const VIDEO_CALLS: &str = "videoCalls";
     /// Video quality in calls: `auto`, `low` or `max` (Android's local video profile setting).

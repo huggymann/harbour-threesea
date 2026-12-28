@@ -2709,6 +2709,12 @@ DE = {
     "threesea-la-error-linked-device-only":
         ("This is done only on a linked device.",
          "Das geht nur auf einem verknüpften Gerät."),
+    "threesea-la-dropped-from-group":
+        ("Threesea D was removed from your ID's linked devices, so its data on this phone was deleted. To use it again, link it in your Threema app.",
+         "Threesea D wurde aus den verknüpften Geräten deiner ID entfernt, daher wurden seine Daten auf diesem Telefon gelöscht. Um es wieder zu nutzen, verknüpfe es in deiner Threema-App."),
+    "threesea-la-dropped-from-group-notification":
+        ("Threesea D is no longer linked",
+         "Threesea D ist nicht mehr verknüpft"),
     "threesea-me-remove-this-device":
         ("Remove this device",
          "Dieses Gerät entfernen"),

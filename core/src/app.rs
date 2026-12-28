@@ -2292,7 +2292,12 @@ impl App {
             Command::Settings => self.settings_json(),
             Command::SetSetting { name, value } => self.set_app_setting(&name, value),
             Command::DeleteAllData { pin } => {
-                self.check_pin(pin)?;
+                // Dropped from the group by another device or the mediator (ADR 0042): the data
+                // belongs to nobody here any more and goes without the app lock's PIN. Only on the
+                // core's own word, never on the UI's.
+                if !self.dropped_from_group() {
+                    self.check_pin(pin)?;
+                }
                 self.delete_all_data().await
             }
             Command::Conversations { archived, private } => {
@@ -3024,7 +3029,10 @@ impl App {
         // A linked device has no license and no ID of its own: it is set up by linking to the
         // main app (ADR 0042).
         let state = if self.role.linked() {
-            if identity.is_some() {
+            if self.dropped_from_group() {
+                // Its data goes next (the bridge, as for "Remove this device"), then linking.
+                "droppedFromGroup"
+            } else if identity.is_some() {
                 "ready"
             } else {
                 "needsLink"
@@ -3044,6 +3052,12 @@ impl App {
 }
 
 impl Shared {
+    /// Threesea D was dropped from the ID's device group (the connection's word, in the store).
+    /// Never on the main app.
+    pub(crate) fn dropped_from_group(&self) -> bool {
+        self.role.linked() && matches!(self.store.setting(keys::DROPPED_FROM_GROUP), Ok(Some(_)))
+    }
+
     fn device_id(&self) -> Result<String, ApiError> {
         if let Some(id) = self.store.setting(keys::DEVICE_ID)? {
             return Ok(id);
@@ -3764,9 +3778,63 @@ mod tests {
         app.status().unwrap()["state"].as_str().unwrap().to_owned()
     }
 
+    /// Threesea D dropped from its device group (ADR 0042): the state says so, it never connects
+    /// again, and its data goes without the app lock's PIN, which is asked for otherwise. The
+    /// main app, whatever stray mark its store has, asks for the PIN as ever.
+    #[tokio::test(flavor = "current_thread")]
+    async fn a_dropped_linked_device_goes_without_the_pin() {
+        for role in [Role::LinkedDevice, Role::MainApp] {
+            let (_dir, mut app) = app_as(role);
+            tokio::task::LocalSet::new()
+                .run_until(async {
+                    app.store
+                        .set_identity(&crate::store::StoredIdentity {
+                            threema_id: "ABCD1234".into(),
+                            client_key: Zeroizing::new([7; 32]),
+                            server_group: "30".into(),
+                        })
+                        .unwrap();
+                    app.store
+                        .set_multi_device(Some(&crate::multidevice::Properties::joined(&[5; 32])))
+                        .unwrap();
+                    app.set_lock(Some(crate::applock::LockOptions {
+                        pin: Some("1234"),
+                        new_pin: true,
+                        keyboard: false,
+                        app_lock: true,
+                        grace_secs: 0,
+                    }))
+                    .unwrap();
+                    let without_pin = r#"{"id":1,"cmd":"deleteAllData"}"#;
+                    if role.linked() {
+                        // Not dropped: the PIN, as for "Remove this device".
+                        let reply = app.handle_from_ui(without_pin, Vec::new()).await.unwrap();
+                        assert!(reply.contains(r#""ok":false"#), "{reply}");
+                    }
+                    app.store
+                        .set_setting(keys::DROPPED_FROM_GROUP, "4113")
+                        .unwrap();
+                    if role.linked() {
+                        assert_eq!(state(&mut app), "droppedFromGroup");
+                        assert!(app.ensure_connection().is_none(), "never again");
+                    } else {
+                        assert_eq!(state(&mut app), "needsLicense");
+                    }
+                    let reply = app.handle_from_ui(without_pin, Vec::new()).await.unwrap();
+                    assert_eq!(reply.contains(r#""ok":true"#), role.linked(), "{reply}");
+                    if role.linked() {
+                        assert!(app.store.identity().unwrap().is_none(), "wiped");
+                        assert!(reply.contains(r#""linkedDevicesRemain":false"#), "{reply}");
+                    }
+                })
+                .await;
+        }
+    }
+
     /// A linked device has no license and no ID of its own (ADR 0042): without an ID it is set
-    /// up by linking; with one it runs and connects, a license key or not, and the directory's
-    /// word on a license doesn't stop it.
+    /// up by linking; with one and its device group it runs and connects, a license key or not,
+    /// and the directory's word on a license doesn't stop it. Without the group it never
+    /// connects: that would be straight to the chat server, as the ID's main app.
     #[tokio::test(flavor = "current_thread")]
     async fn a_linked_device_needs_no_license() {
         let (_dir, mut app) = app_as(Role::LinkedDevice);
@@ -3781,6 +3849,10 @@ mod tests {
                     })
                     .unwrap();
                 assert_eq!(state(&mut app), "ready");
+                assert!(app.ensure_connection().is_none(), "no group: no connection");
+                app.store
+                    .set_multi_device(Some(&crate::multidevice::Properties::joined(&[5; 32])))
+                    .unwrap();
                 assert!(app.ensure_connection().is_some(), "connects");
             })
             .await;

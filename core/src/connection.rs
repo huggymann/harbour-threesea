@@ -391,6 +391,9 @@ pub struct ConnectionSetup {
     pub wake_hold: WakeHold,
     /// The upload of our picture, beside the connection; outlives one.
     pub picture_uploads: Rc<PictureUploads>,
+    /// Threesea D, a linked device (ADR 0042): only ever through the mediator, never straight to
+    /// the chat server as if it were the ID's main app, and never again once dropped.
+    pub linked: bool,
 }
 
 /// After a failed upload of our picture, how long messages go out without another try.
@@ -1404,6 +1407,29 @@ async fn wait_for_next_attempt(
     }
 }
 
+/// Threesea D (ADR 0042) was dropped from the device group (`code`: 4113 or 4115). Unlike the main
+/// app it has no way on without the group: it keeps its multi-device properties (so no connection
+/// can mistake it for the main app), marks the drop and tells the UI, which removes its data.
+fn linked_device_dropped(store: &Store, tx: &mpsc::UnboundedSender<FromConnection>, code: u16) {
+    tracing::warn!(code, "this linked device was dropped from the device group");
+    if let Err(error) = store.set_setting(crate::store::keys::DROPPED_FROM_GROUP, &code.to_string())
+    {
+        tracing::error!(%error, "the drop could not be stored");
+    }
+    let _ = tx.send(FromConnection::Event(Box::new(CoreEvent::DroppedFromGroup)));
+}
+
+/// Whether a linked device (ADR 0042) may connect: with a device group, and not dropped from it.
+/// A store that can't say means no.
+#[must_use]
+pub fn may_connect_linked(store: &Store) -> bool {
+    matches!(store.multi_device(), Ok(Some(_)))
+        && matches!(
+            store.setting(crate::store::keys::DROPPED_FROM_GROUP),
+            Ok(None)
+        )
+}
+
 /// Run the connection until the app goes away (`rx` closed). Reconnects with backoff.
 pub async fn run(
     setup: ConnectionSetup,
@@ -1414,6 +1440,10 @@ pub async fn run(
     let mut refused_logins = RefusedLogins::default();
     let mut another_connection = AnotherConnection::default();
     loop {
+        if setup.linked && !may_connect_linked(&setup.store) {
+            tracing::warn!("linked device without a device group: not connecting");
+            return;
+        }
         let _ = tx.send(FromConnection::State(ConnectionState::Connecting));
         let started = Stopwatch::start();
         let session = Session::connect(&setup, &tx).await;
@@ -1459,6 +1489,14 @@ pub async fn run(
             }
             // Upstream's close codes (md-d2m.struct.yml): this device was dropped from the group
             // or its slot doesn't match: multi-device is over here, go back to the chat server.
+            // A linked device has no way on without the group: it waits for its data to go.
+            Err(ConnectionError::MediatorClosed {
+                code: code @ (4113 | 4115),
+                ..
+            }) if setup.linked => {
+                linked_device_dropped(&setup.store, &tx, code);
+                return;
+            }
             Err(ConnectionError::MediatorClosed {
                 code: code @ (4113 | 4115),
                 ..
@@ -5381,6 +5419,72 @@ mod sync_order_tests {
 
     /// A contact whose stored mask says no, with a forward secrecy session left, and what it takes
     /// to talk to it: no lookup goes out as long as `fs_mask_checks` has an entry.
+    fn setup_of(app: &App, linked: bool) -> ConnectionSetup {
+        let identity = app.store.identity().unwrap().unwrap();
+        ConnectionSetup {
+            store: Rc::clone(&app.store),
+            media: Arc::clone(&app.media),
+            https: app.https.clone(),
+            config: Arc::clone(&app.config),
+            identity: identity.threema_id.parse().unwrap(),
+            client_key: Zeroizing::new(*identity.client_key),
+            server_group: ChatServerGroup::try_from(identity.server_group.as_str()).unwrap(),
+            device_cookie: DeviceCookie([1; 16]),
+            client_info: app.version.client_info(),
+            fs_mask_checks: FsMaskChecks::default(),
+            storage_failing: StorageFailing::default(),
+            failing_items: FailingItems::default(),
+            carried_events: RefCell::default(),
+            wake_hold: WakeHold::default(),
+            picture_uploads: Rc::default(),
+            linked,
+        }
+    }
+
+    // Threesea D (ADR 0042) without a device group would log in to the chat server as the ID's
+    // main app: the connection ends before it dials anything.
+    #[tokio::test(flavor = "current_thread")]
+    async fn a_linked_device_without_a_group_never_connects() {
+        let (_dir, app) = app();
+        assert!(app.store.multi_device().unwrap().is_none());
+        let setup = setup_of(&app, true);
+        let (_to_tx, to_rx) = mpsc::unbounded_channel();
+        let (from_tx, mut from_rx) = mpsc::unbounded_channel();
+        tokio::time::timeout(Duration::from_secs(5), run(setup, to_rx, from_tx))
+            .await
+            .expect("ended at once");
+        assert!(
+            from_rx.try_recv().is_err(),
+            "nothing said, not even connecting"
+        );
+    }
+
+    #[test]
+    fn a_linked_device_dropped_from_its_group_may_not_connect_again() {
+        let (_dir, app) = app();
+        assert!(!may_connect_linked(&app.store), "no group");
+        app.store
+            .set_multi_device(Some(&crate::multidevice::Properties::joined(&[7; 32])))
+            .unwrap();
+        assert!(may_connect_linked(&app.store));
+        let (tx, mut rx) = mpsc::unbounded_channel();
+        linked_device_dropped(&app.store, &tx, 4113);
+        assert!(!may_connect_linked(&app.store), "dropped");
+        assert_eq!(
+            app.store
+                .setting(crate::store::keys::DROPPED_FROM_GROUP)
+                .unwrap()
+                .as_deref(),
+            Some("4113")
+        );
+        // The group's properties stay: nothing may take it for a main app without one.
+        assert!(app.store.multi_device().unwrap().is_some());
+        assert!(matches!(
+            rx.try_recv(),
+            Ok(FromConnection::Event(event)) if matches!(*event, CoreEvent::DroppedFromGroup)
+        ));
+    }
+
     fn contact_without_fs_support(app: &App) -> (ConnectionSetup, libthreema::common::ThreemaId) {
         let mut contact = crate::contacts::test_contact(CREATOR);
         contact.feature_mask = libthreema::common::FeatureMask(0);
@@ -5402,6 +5506,7 @@ mod sync_order_tests {
             carried_events: RefCell::default(),
             wake_hold: WakeHold::default(),
             picture_uploads: Rc::default(),
+            linked: false,
         };
         let mut fs = StoreFs {
             store: Rc::clone(&setup.store),
@@ -7592,6 +7697,7 @@ mod sync_order_tests {
             carried_events: RefCell::default(),
             wake_hold: WakeHold::default(),
             picture_uploads: Rc::default(),
+            linked: false,
         };
         let (tx, mut rx) = mpsc::unbounded_channel();
         let mut session = session(&setup, &tx).await;

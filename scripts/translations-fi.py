@@ -2706,6 +2706,12 @@ FI = {
     "threesea-la-error-linked-device-only":
         ("This is done only on a linked device.",
          "Tämä onnistuu vain yhdistetyllä laitteella."),
+    "threesea-la-dropped-from-group":
+        ("Threesea D was removed from your ID's linked devices, so its data on this phone was deleted. To use it again, link it in your Threema app.",
+         "Threesea D poistettiin tunnuksesi yhdistetyistä laitteista, joten sen tiedot tästä puhelimesta poistettiin. Jos haluat käyttää sitä taas, yhdistä se Threema-sovelluksessasi."),
+    "threesea-la-dropped-from-group-notification":
+        ("Threesea D is no longer linked",
+         "Threesea D ei ole enää yhdistetty"),
     "threesea-me-remove-this-device":
         ("Remove this device",
          "Poista tämä laite"),

@@ -507,9 +507,25 @@ void ThreeseBackend::removeAllData(const QString &pin)
             });
 }
 
+void ThreeseBackend::removeDroppedDevice()
+{
+    if (!m_core || m_removingData) {
+        return;
+    }
+    qWarning("threesea: dropped from the device group, removing the data");
+    m_removingData = true;
+    m_droppedRemoval = true;
+    m_stateBeforeRemoval = m_state;
+    m_state = QStringLiteral("removing");
+    emit stateChanged();
+    emit dataRemovalStarted();
+    requestDataRemoval(QString());
+}
+
 void ThreeseBackend::dataRemovalRefused(const QVariantMap &error, const QString &kind)
 {
     m_removingData = false;
+    m_droppedRemoval = false;
     m_state = m_stateBeforeRemoval;
     emit stateChanged();
     emit dataRemovalFailed(kind, error.value(QStringLiteral("message")).toString());
@@ -596,7 +612,8 @@ void ThreeseBackend::finishDataRemoval()
     // Listeners close what still shows or plays something of the ID.
     if (!m_dataRemovedSent) {
         m_dataRemovedSent = true;
-        emit dataRemoved(QSettings().value(RemovalPendingKey).toBool());
+        emit dataRemoved(QSettings().value(RemovalPendingKey).toBool(), m_droppedRemoval);
+        m_droppedRemoval = false;
     }
 
     m_unreadTimer.stop();
@@ -1775,6 +1792,9 @@ void ThreeseBackend::handleMessage(const QByteArray &json)
             failFromCore(message);
         } else if (name == QLatin1String("licenseChanged")) {
             refresh();
+        } else if (name == QLatin1String("droppedFromGroup")) {
+            // Its status says so now, and that starts the removal.
+            refresh();
         } else if (name == QLatin1String("contactsChanged")) {
             refreshContacts();
         } else if (name == QLatin1String("chatDeleted")) {
@@ -1814,6 +1834,8 @@ void ThreeseBackend::handleMessage(const QByteArray &json)
         if (m_state == QLatin1String("starting")) {
             failFromCore(error);
         }
+    } else if (statusReply && result.value(QStringLiteral("state")).toString() == QLatin1String("droppedFromGroup")) {
+        removeDroppedDevice();
     } else if (statusReply) {
         const QString previous = m_state;
         m_state = result.value(QStringLiteral("state")).toString();

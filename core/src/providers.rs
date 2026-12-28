@@ -86,6 +86,9 @@ pub enum CoreEvent {
     AndroidBackup(Value),
     /// Multi-device was switched on or off (feature mask, Linked devices page).
     MultiDeviceChanged,
+    /// Threesea D (ADR 0042) was dropped from the device group: its data goes, and it is set up
+    /// by linking again.
+    DroppedFromGroup,
     /// A held notification is due (a forwarded message still unread after its grace time).
     Notify(Message),
     /// Someone reacted to one of our messages, or took a reaction back (after the
@@ -217,6 +220,7 @@ impl CoreEvent {
             Self::SettingsChanged => json!({"event": "settingsChanged"}),
             Self::AndroidBackup(event) => event.clone(),
             Self::MultiDeviceChanged => json!({"event": "multiDeviceChanged"}),
+            Self::DroppedFromGroup => json!({"event": "droppedFromGroup"}),
             Self::Notify(message) => {
                 let private = store.is_private(&message.conversation).unwrap_or(false);
                 json!({

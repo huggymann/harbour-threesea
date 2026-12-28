@@ -604,8 +604,13 @@ impl App {
         if self.identity_removed || self.network_offline {
             return None;
         }
-        // A linked device has no license of its own: the main app's covers the ID (ADR 0042).
-        if !self.role.linked() && !self.license_valid().ok()? {
+        // A linked device has no license of its own: the main app's covers the ID (ADR 0042). It
+        // connects only through its device group, never once dropped from it.
+        if self.role.linked() {
+            if !connection::may_connect_linked(&self.store) {
+                return None;
+            }
+        } else if !self.license_valid().ok()? {
             return None;
         }
         let identity = self.store.identity().ok().flatten()?;
@@ -625,6 +630,7 @@ impl App {
             carried_events: core::cell::RefCell::default(),
             wake_hold: connection::WakeHold::default(),
             picture_uploads: Rc::default(),
+            linked: self.role.linked(),
         };
         let (to_tx, to_rx) = mpsc::unbounded_channel();
         let (from_tx, from_rx) = mpsc::unbounded_channel();

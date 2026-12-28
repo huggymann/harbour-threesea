@@ -2712,6 +2712,12 @@ FR = {
     "threesea-la-error-linked-device-only":
         ("This is done only on a linked device.",
          "Cela ne se fait que sur un appareil associé."),
+    "threesea-la-dropped-from-group":
+        ("Threesea D was removed from your ID's linked devices, so its data on this phone was deleted. To use it again, link it in your Threema app.",
+         "Threesea D a été retiré des appareils associés à votre ID ; ses données sur ce téléphone ont donc été supprimées. Pour l’utiliser à nouveau, associez-le dans votre app Threema."),
+    "threesea-la-dropped-from-group-notification":
+        ("Threesea D is no longer linked",
+         "Threesea D n’est plus associé"),
     "threesea-me-remove-this-device":
         ("Remove this device",
          "Retirer cet appareil"),

@@ -91,7 +91,7 @@ Group call events (Full, ADR 0012): `groupCall {conversation, call}`, `groupCall
 
 | `cmd` | Args | Result |
 |---|---|---|
-| `status` | – | `{state: needsLicense\|needsIdentity\|ready, identity}`; on a linked device (Threesea D, ADR 0042) `{state: needsLink\|ready, identity}`: no license and no ID of its own, `needsLink` until it is linked |
+| `status` | – | `{state: needsLicense\|needsIdentity\|ready, identity}`; on a linked device (Threesea D, ADR 0042) `{state: needsLink\|ready\|droppedFromGroup, identity}`: no license and no ID of its own, `needsLink` until it is linked, `droppedFromGroup` once another device or the mediator dropped it from the group (close code 4113 or 4115; event `droppedFromGroup` when it happens): it never connects again, and the bridge removes its data at once with `deleteAllData`, without a PIN |
 | `checkLicense` | `licenseKey` | `{updateMessage}`; stores the key on success |
 | `spamPotential` | `identity` | `{potential}`: this chat (contact or group) offers a spam report |
 | `dismissSpam` | `identity` | `{}`; this chat offers no report any more |
@@ -138,7 +138,7 @@ Group call events (Full, ADR 0012): `groupCall {conversation, call}`, `groupCall
 
 | `settings` | – | Safe `settings` object (`readReceipts`, `sendTyping`, `blockUnknown`, …) |
 | `setSetting` | `name` (`readReceipts`\|`sendTyping`\|`blockUnknown`\|`videoCalls`\|`groupCalls`\|`showProfilePictures`\|…), `value` | settings |
-| `deleteAllData` | `pin` | `{linkedDevicesRemain}` (true: this phone could not get through to the server in time, linked devices keep the ID); stops backups, calls, browsers and the connection, leaves the device group, marks the removal, then wipes the store in one transaction, media and logs (ADR 0018). A refused PIN is the only error, and nothing has happened then; a store that refuses to empty doesn't stop the removal. The UI goes through `backend.removeAllData(pin)`, which checks the PIN with `unlock` first, ends calls and players, and afterwards replaces the database and its key (Safe copy on the server stays) |
+| `deleteAllData` | `pin` | `{linkedDevicesRemain}` (true: this phone could not get through to the server in time, linked devices keep the ID); stops backups, calls, browsers and the connection, leaves the device group, marks the removal, then wipes the store in one transaction, media and logs (ADR 0018). A refused PIN is the only error, and nothing has happened then; Threesea D in state `droppedFromGroup` needs no PIN (the store's mark, set by the connection alone, never by the UI), and doesn't try to leave the group; a store that refuses to empty doesn't stop the removal. The UI goes through `backend.removeAllData(pin)`, which checks the PIN with `unlock` first, ends calls and players, and afterwards replaces the database and its key (Safe copy on the server stays) |
 
 | `conversations` | optional `archived` (the archive instead), `private` (the private chats; error `locked` unless unlocked) | `{conversations: [{identity, displayName, verification, unread, lastMessage}]}` newest first |
 | `unreadSummary` | | `{unreadTotal, unreadFrom, unreadChat, unreadChats}` as in `conversations` (the chat list's unread count, the newest waiting chat's name and key, and the cover's rows: up to five waiting chats, newest first, each `{identity, displayName, unread, lastMessage}` and a group's `senderName`; archive and private chats don't count and are never listed), without building a list; asked for at each event that can change them |

@@ -1019,3 +1019,15 @@ AGPL), which is the new device (ND) of the Device Join Protocol, and in
   Threesea D uses `UNSPECIFIED` (ADR 0042).
 - **No history**: messages from before linking stay on the existing device (Android 6.6.1 has no
   history exchange; Desktop's "old messages" step only restores its own earlier profile).
+
+### Dropped from the group (Threesea D, DB6)
+
+The mediator's close codes 4113 (dropped by another device) and 4115 (device slot state mismatch:
+the slot is gone, e.g. expired, or never was) end a linked device's place in the group. The main
+app goes back to the chat server alone; a linked device must not, since that would be a second
+main app of the ID. Threesea D keeps its multi-device properties, marks the drop in the store
+(`droppedFromGroup`, the code), ends the connection loop for good, and its data goes like
+"Remove this device" but without the app lock's PIN; then it is set up by linking again, like
+Threema for Desktop after it was unlinked. Its slot is `PERSISTENT` as on Android, so the mediator
+keeps it while it is away; a slot lost all the same shows as 4115 at the next login. Without a
+device group (no properties) a linked device's connection never starts.

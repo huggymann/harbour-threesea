@@ -5277,5 +5277,13 @@
             <source>Your Threema app still lists this device under Linked devices: remove it there.</source>
             <translation>Deine Threema-App führt dieses Gerät weiter unter Verknüpfte Geräte: Entferne es dort.</translation>
         </message>
+        <message id="threesea-la-dropped-from-group">
+            <source>Threesea D was removed from your ID's linked devices, so its data on this phone was deleted. To use it again, link it in your Threema app.</source>
+            <translation>Threesea D wurde aus den verknüpften Geräten deiner ID entfernt, daher wurden seine Daten auf diesem Telefon gelöscht. Um es wieder zu nutzen, verknüpfe es in deiner Threema-App.</translation>
+        </message>
+        <message id="threesea-la-dropped-from-group-notification">
+            <source>Threesea D is no longer linked</source>
+            <translation>Threesea D ist nicht mehr verknüpft</translation>
+        </message>
     </context>
 </TS>

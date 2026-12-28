@@ -519,8 +519,10 @@ signals:
     // The PIN was accepted: calls and players stop now, the core can take a while.
     void dataRemovalStarted();
     // The ID's data is going, with what the UI and the players hold of it. `linkedDevicesRemain`:
-    // the device group could not be left, so linked devices keep the ID.
-    void dataRemoved(bool linkedDevicesRemain);
+    // the device group could not be left, so linked devices keep the ID. `dropped`: Threesea D
+    // was dropped from the device group by another device or the mediator (ADR 0042), and its
+    // data went without being asked.
+    void dataRemoved(bool linkedDevicesRemain, bool dropped);
     // Refused (the PIN) before anything happened; the previous state is back.
     void dataRemovalFailed(const QString &kind, const QString &message);
     void upgradingChanged();
@@ -561,6 +563,9 @@ private:
                       const QJSValue &callback);
     void stopCore();
     void requestDataRemoval(const QString &pin);
+    // Threesea D dropped from its device group (the core's state "droppedFromGroup", ADR 0042):
+    // its data goes like Remove this device, without a PIN, which the core allows only then.
+    void removeDroppedDevice();
     void dataRemovalRefused(const QVariantMap &error, const QString &kind);
     void removeTempSources(quint64 id, const QJSValue &callbackAnswer = QJSValue());
     QString startConfigJson() const;
@@ -628,6 +633,8 @@ private:
     bool m_unlockedAtStart = false;
     // Removing the ID: from the request until the new core runs. Status replies don't count then.
     bool m_removingData = false;
+    // The removal is that of a Threesea D dropped from its device group (removeDroppedDevice).
+    bool m_droppedRemoval = false;
     // The window was told (once: a repeat after a failure has nothing new to say).
     bool m_dataRemovedSent = false;
     bool m_sendingInTurn = false;

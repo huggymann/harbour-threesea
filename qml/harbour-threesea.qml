@@ -2131,7 +2131,7 @@ ApplicationWindow {
     }
 
     // Everything the window keeps of the ID (the bridge has done its part).
-    function dataRemoved(linkedDevicesRemain) {
+    function dataRemoved(linkedDevicesRemain, dropped) {
         forgetNotifications()
         NotificationActions.drop()
         repliesOnTheirWay = ({})
@@ -2164,6 +2164,15 @@ ApplicationWindow {
                                               ? qsTrId("threesea-la-remove-device-remains")
                                               //% "This phone could not reach the server, so your linked devices stay linked to this ID."
                                               : qsTrId("threesea-la-delete-data-linked-remain"), Notice.Long, Notice.Center)
+        // Threesea D dropped from the device group (ADR 0042): told here, and in the background
+        // by a notification, as nothing else would say why the chats are gone.
+        if (dropped) {
+            //% "Threesea D was removed from your ID's linked devices, so its data on this phone was deleted. To use it again, link it in your Threema app."
+            var droppedText = qsTrId("threesea-la-dropped-from-group")
+            Notices.show(droppedText, Notice.Long, Notice.Center)
+            //% "Threesea D is no longer linked"
+            if (Qt.application.state !== Qt.ApplicationActive) plainNotification("droppedFromGroup", qsTrId("threesea-la-dropped-from-group-notification"), droppedText)
+        }
     }
 
     onOpenChatChanged: {
@@ -2709,7 +2718,7 @@ ApplicationWindow {
             }
             window.runNotificationActions()
         }
-        onDataRemoved: window.dataRemoved(linkedDevicesRemain)
+        onDataRemoved: window.dataRemoved(linkedDevicesRemain, dropped)
         onDataRemovalFailed: {
             //% "The ID was not removed: %1"
             Notices.show(qsTrId("threesea-la-delete-data-failed").arg(Errors.text(kind, message)), Notice.Long, Notice.Center)

@@ -363,6 +363,10 @@ impl Shared {
         let Ok(Some(properties)) = self.store.multi_device() else {
             return false;
         };
+        // Dropped already: out of the group, and no connection to tell anyone.
+        if self.dropped_from_group() {
+            return false;
+        }
         let ids = self
             .role
             .linked()
