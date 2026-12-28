@@ -3,8 +3,8 @@
 # (scripts/check.sh), libthreema's own tests, the C ABI
 # under AddressSanitizer (scripts/test-ffi-asan.sh, nightly), every
 # test in the Sailfish SDK (scripts/run-sdk-tests.sh: list models, pages, app lock, SecretStore,
-# notification tokens, ...; the call engine built only), and both flavours built for all three
-# architectures, the Lite ones through the Jolla Store's validator. A C++ or QML change that
+# notification tokens, ...; the call engine built only), and both flavours and Threesea D (ADR 0042)
+# built for all three architectures, the Lite ones through the Jolla Store's validator. A C++ or QML change that
 # stops building, or a test that breaks, shows on the push that did it.
 # The release workflow calls this as its gate (release_gate): everything but the builds, which it
 # makes itself, and then the texts must all be translated.
@@ -137,8 +137,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        flavour: [full, lite]
+        # linked: Threesea D, the linked device (package harbour-threesea-d, always Full).
+        flavour: [full, lite, linked]
         arch: [aarch64, armv7hl, i486]
+    env:
+      PACKAGE: ${{ matrix.flavour == 'linked' && 'harbour-threesea-d' || 'harbour-threesea' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -171,4 +174,4 @@ jobs:
         if: matrix.flavour == 'lite'
         run: scripts/validate-rpm.sh RPMS/lite/harbour-threesea-*-1.${{ matrix.arch }}.rpm
       - name: Look inside the package
-        run: scripts/check-package.sh RPMS/${{ matrix.flavour }}/harbour-threesea-[0-9]*-1.${{ matrix.arch }}.rpm
+        run: scripts/check-package.sh RPMS/${{ matrix.flavour }}/$PACKAGE-[0-9]*-1.${{ matrix.arch }}.rpm

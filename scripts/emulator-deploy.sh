@@ -6,9 +6,17 @@ set -eu
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 KEY=${THREESEA_EMU_KEY:-$HOME/SailfishOS/emulator/share/id_ed25519}
 OPTS="-i $KEY -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR"
-# FLAVOUR=full (default) or lite: which build (RPMS/<flavour>).
-DIR=$ROOT/RPMS/${FLAVOUR:-full}
-RPM=$(ls -t "$DIR"/harbour-threesea-[0-9]*.i486-"${FLAVOUR:-full}".rpm | head -1)
+# FLAVOUR=full (default), lite or linked (Threesea D, ADR 0042): which build (RPMS/<flavour>).
+FLAVOUR=${FLAVOUR:-full}
+DIR=$ROOT/RPMS/$FLAVOUR
+if [ "$FLAVOUR" = linked ]; then
+  PACKAGE=harbour-threesea-d
+  RPM=$(ls -t "$DIR"/harbour-threesea-d-[0-9]*.i486.rpm | head -1)
+else
+  PACKAGE=harbour-threesea
+  RPM=$(ls -t "$DIR"/harbour-threesea-[0-9]*.i486-"$FLAVOUR".rpm | head -1)
+fi
 scp -P 2223 $OPTS "$RPM" root@127.0.0.1:/tmp/threesea.rpm
+# Only this package's instance: Threesea and Threesea D can run side by side.
 ssh -p 2223 $OPTS root@127.0.0.1 \
-  'pkill -f "^/usr/bin/harbour-threesea" || true; sleep 1; rpm -Uvh --force --nodeps /tmp/threesea.rpm >/dev/null && rpm -q harbour-threesea'
+  "pkill -f '^/usr/bin/$PACKAGE( |\$)' || true; sleep 1; rpm -Uvh --force --nodeps /tmp/threesea.rpm >/dev/null && rpm -q $PACKAGE"

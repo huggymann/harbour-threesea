@@ -22,16 +22,17 @@ hand. `main` is where work happens; `release` only ever receives merges from `ma
    migration count and the file to `RELEASED` in `core/src/store_upgrade_tests.rs`.
 2. Open a pull request from `main` into `release`. CI runs the checks (now also requiring every
    text in `translations/`, `scripts/check.sh --release`), libthreema's and the SDK tests, and
-   builds both flavours for all three architectures, as it does on every push.
+   builds both flavours and Threesea D for all three architectures, as it does on every push.
 3. Merge it. `.github/workflows/release.yml` then (only on `release`, also when started by hand):
    - runs all of CI's checks and tests again (the same workflow, without its builds); nothing is
      built without them,
    - checks the version again (and that the tag `v<version>` doesn't exist yet),
-   - builds Full and Lite for aarch64, armv7hl and i486, and looks inside each RPM
-     (`scripts/check-package.sh`: the licence texts are there, and no demo data in the aarch64 and
-     armv7hl ones; the i486 builds are for the emulator and carry it on purpose),
+   - builds Full, Lite and Threesea D (ADR 0042, package `harbour-threesea-d`, the same version)
+     for aarch64, armv7hl and i486, and looks inside each RPM (`scripts/check-package.sh`: the
+     licence texts are there, no demo data in the aarch64 and armv7hl ones, the i486 builds being
+     the emulator's and carrying it on purpose; none of the main app's pages in Threesea D's),
    - writes `SHA256SUMS` and a build provenance attestation per RPM,
-   - creates the tag `v<version>` on the merged commit and the GitHub release with the 6 RPMs.
+   - creates the tag `v<version>` on the merged commit and the GitHub release with the 9 RPMs.
 
 Releases are never marked as pre-releases or drafts: the app's update check (ADR 0014) ignores
 those. Say "experimental" in the release notes instead.
@@ -47,7 +48,7 @@ A failed release workflow changes nothing (the tag and release are made last); f
   and "Dependabot alerts" (advisories for the crates in Cargo.lock; `.github/dependabot.yml`
   only proposes updates of the workflows' actions).
 - After the first push with the current `.github/workflows/ci.yml`: check that the runners had room
-  for the SDK image (about 16 GB) in the `sdk-tests` job and in each of the six builds; the
+  for the SDK image (about 16 GB) in the `sdk-tests` job and in each of the nine builds; the
   workflows have not run on GitHub since they were extended.
 - Your account: Settings → Emails → "Keep my email addresses private" and "Block command line
   pushes that expose my email".
@@ -66,7 +67,8 @@ Settings → Rules → Rulesets → **New ruleset** → **New branch ruleset**:
    - **Require a pull request before merging**; required approvals: 0 (you are the only
      reviewer; with collaborators, 1).
    - **Require status checks to pass** → Add checks: `checks` and the two `sdk-build` jobs
-     (`sdk-build (full)`, `sdk-build (lite)`); they can be picked once they have run once.
+     (`sdk-build (full)`, `sdk-build (lite)`, `sdk-build (linked)`); they can be picked once
+     they have run once.
      Leave "Require branches to be up to date before merging" **off**: every merge makes a
      merge commit on `release` that `main` doesn't have, so with it on, the next pull request
      would be blocked until `release` is merged back into `main` ("Update branch"). It adds
@@ -85,6 +87,10 @@ devices, `armv7hl` for older ones), then in the terminal:
 `devel-su pkcon install-local harbour-threesea-…-full.rpm`. To switch between Full and Lite,
 remove the installed one first (`devel-su pkcon remove harbour-threesea`; the data stays in the
 home directory), then install the other.
+
+Threesea D (`harbour-threesea-d-….aarch64.rpm`, no flavour in its name) is a separate app beside
+Threesea, with its own data: a linked device of an ID whose Threema app runs elsewhere, set up by
+linking it from that app (ADR 0042).
 
 An app that keeps running notices a new or removed package by itself, by a file of the package in
 /usr/share: without a window it ends within minutes or at the next tap on its icon (a notification

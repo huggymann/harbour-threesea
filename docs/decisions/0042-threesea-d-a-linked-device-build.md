@@ -71,5 +71,6 @@ Threesea D from this repository instead.
 - The main app's code is in the Threesea D binary but never runs: the core refuses its commands
   and its maintenance skips it; its pages (`rpm/main-app-pages.txt`) are not installed in the
   Threesea D package, and the pages both keep ask `backend.linked` before offering them.
-- The repository `huggymann/threesea-d` and its local copy are superseded; what was done there
-  (D0–D2 in part) is carried over here.
+- The repository `huggymann/threesea-d` and its local copy are superseded: what was done there
+  (D0–D2 in part) is carried over here (complete with DB4, 2026-12-28), and the local copy is
+  gone.

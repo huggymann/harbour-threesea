@@ -6,10 +6,13 @@
 # - a phone build (aarch64, armv7hl; never i486, which carries the demo chats on purpose): no
 #   trace of the demo data in `strings` of the binary, in the installed QML or in the .qm files;
 # - with --store (STORE=1 builds, ADR 0014): no GitHub update check (its host in any file, its
-#   dialog).
+#   dialog);
+# - Threesea D (harbour-threesea-d, ADR 0042): none of the main app's pages (rpm/main-app-pages.txt)
+#   and the setup page by linking; Threesea: no setup page by linking.
 # Fails, naming the file and the marker, on anything found.
 #
 # Usage: scripts/check-package.sh [--store] RPMS/full/harbour-threesea-0.2.0-1.aarch64-full.rpm ...
+#        (RPMS/linked/harbour-threesea-d-0.2.0-1.aarch64.rpm for Threesea D)
 set -eu
 SFOS=${SFOS_VERSION:-5.1.0.11}
 IMAGE=harbour-threesea-sdk:$SFOS
@@ -33,33 +36,49 @@ for RPM in "$@"; do
     *.armv7hl.rpm|*.armv7hl-*.rpm|*.aarch64.rpm|*.aarch64-*.rpm) PHONE=1 ;;
     *) echo "cannot tell the architecture from $NAME" >&2; exit 2 ;;
   esac
+  case "$NAME" in
+    harbour-threesea-d-[0-9]*) PACKAGE=harbour-threesea-d ;;
+    harbour-threesea-[0-9]*) PACKAGE=harbour-threesea ;;
+    *) echo "cannot tell the package from $NAME" >&2; exit 2 ;;
+  esac
   echo "== $NAME"
-  docker run --rm -i -e PHONE="$PHONE" -e STORE="$STORE" -v "$ABS:/in/package.rpm:ro" "$IMAGE" sh -euc '
+  docker run --rm -i -e PHONE="$PHONE" -e STORE="$STORE" -e PACKAGE="$PACKAGE" -v "$ABS:/in/package.rpm:ro" \
+      -v "$ROOT/rpm/main-app-pages.txt:/in/main-app-pages.txt:ro" "$IMAGE" sh -euc '
     D=$(mktemp -d)
     cd "$D"
     rpm2cpio /in/package.rpm | cpio -idm --quiet
-    S=usr/share/harbour-threesea
+    S=usr/share/$PACKAGE
+    B=usr/bin/$PACKAGE
     bad=0
+    [ -x "$B" ] || { echo "missing: /$B"; bad=1; }
     for f in LICENSE THIRD-PARTY-NOTICES.txt; do
       [ -s "$S/licenses/$f" ] || { echo "missing: /$S/licenses/$f"; bad=1; }
     done
     # Markers of the emulator-only demo data (core/src/demo.rs, the D-Bus methods in bridge/).
     if [ "$PHONE" = 1 ]; then
       for marker in demoData DemoData demoCall demoIncoming DEMO000 THREESEA_DEMO Lindqvist; do
-        if strings -a usr/bin/harbour-threesea | grep -q -F "$marker"; then
-          echo "demo marker \"$marker\" in /usr/bin/harbour-threesea"; bad=1
+        if strings -a $B | grep -q -F "$marker"; then
+          echo "demo marker \"$marker\" in /$B"; bad=1
         fi
         found=$(grep -r -l -F "$marker" "$S" || true)
         [ -z "$found" ] || { echo "demo marker \"$marker\" in: $found"; bad=1; }
       done
     fi
     if [ "$STORE" = 1 ]; then
-      if strings -a usr/bin/harbour-threesea | grep -q -F api.github.com; then
-        echo "update check host in /usr/bin/harbour-threesea"; bad=1
+      if strings -a $B | grep -q -F api.github.com; then
+        echo "update check host in /$B"; bad=1
       fi
       found=$(grep -r -l -F api.github.com "$S" || true)
       [ -z "$found" ] || { echo "update check host in: $found"; bad=1; }
       [ ! -e "$S/qml/pages/UpdateCheckDialog.qml" ] || { echo "update check dialog installed"; bad=1; }
+    fi
+    if [ "$PACKAGE" = harbour-threesea-d ]; then
+      for p in $(grep -v -e "^#" -e "^\$" /in/main-app-pages.txt); do
+        [ ! -e "$S/qml/$p" ] || { echo "main app page installed: /$S/qml/$p"; bad=1; }
+      done
+      [ -s "$S/qml/pages/LinkSetupPage.qml" ] || { echo "missing: /$S/qml/pages/LinkSetupPage.qml"; bad=1; }
+    else
+      [ ! -e "$S/qml/pages/LinkSetupPage.qml" ] || { echo "Threesea D page installed: /$S/qml/pages/LinkSetupPage.qml"; bad=1; }
     fi
     [ "$bad" = 0 ] && echo ok
     exit "$bad"' || failed=1

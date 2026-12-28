@@ -354,7 +354,9 @@ current one has known-broken core functionality.
 ### Phase D — Threesea D, the linked device (from 2026-12-27; ADR 0042)
 
 Started as a separate copy (`huggymann/threesea-d`, D0–D2 in part), then moved here as a build
-of this repository (user decision 2026-12-27). Steps:
+of this repository (user decision 2026-12-27); all of it is here since DB4, and the local copy was
+deleted (2026-12-28). Run git, scripts and builds from the repository's root: the scripts expect
+it as their working directory. Steps:
 
 - DB1: the build: `--with linked` (spec, `FLAVOUR=linked`, `CONFIG+=linked`, always Full), its
   names (package, launcher name, D-Bus, Secrets, systemd unit, call notification category, data

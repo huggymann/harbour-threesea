@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # A release for every merge into `release` (docs/release.md): the version from the spec (checked
-# against Cargo.toml, the .pro file and CHANGELOG.md), both flavours for all three
-# architectures, tag v<version>, a GitHub release with the RPMs, SHA256SUMS and build
-# provenance attestations. The in-app update check (ADR 0014) finds it by that tag.
+# against Cargo.toml, the .pro file and CHANGELOG.md), both flavours and Threesea D (ADR 0042,
+# package harbour-threesea-d, same version) for all three architectures, tag v<version>, a
+# GitHub release with the RPMs, SHA256SUMS and build provenance attestations. The in-app update check (ADR 0014) finds it by that tag.
 name: Release
 
 on:
@@ -48,8 +48,11 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        flavour: [full, lite]
+        # linked: Threesea D, the linked device (always Full, no flavour in its file name).
+        flavour: [full, lite, linked]
         arch: [aarch64, armv7hl, i486]
+    env:
+      FILE: ${{ matrix.flavour == 'linked' && format('harbour-threesea-d-{0}-*.{1}.rpm', needs.version.outputs.version, matrix.arch) || format('harbour-threesea-{0}-*.{1}-{2}.rpm', needs.version.outputs.version, matrix.arch, matrix.flavour) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -64,7 +67,7 @@ jobs:
         # mb2 also produces debug info packages; the release carries the app only.
         run: |
           mkdir out
-          cp RPMS/${{ matrix.flavour }}/harbour-threesea-${{ needs.version.outputs.version }}-*.${{ matrix.arch }}-${{ matrix.flavour }}.rpm out/
+          cp RPMS/${{ matrix.flavour }}/$FILE out/
           ls -l out
       - name: Look inside the package
         # The licence texts in it; no demo data in a phone build (CLAUDE.md §10; i486 is the
@@ -100,7 +103,7 @@ jobs:
           path: dist
       - name: Checksums and release notes
         run: |
-          ls dist/*.rpm | wc -l | grep -qx 6
+          ls dist/*.rpm | wc -l | grep -qx 9
           (cd dist && sha256sum *.rpm > SHA256SUMS && cat SHA256SUMS)
           scripts/release-version.sh --new-tag --notes notes.md
           cat >> notes.md <<'EOF'
@@ -108,7 +111,9 @@ jobs:
           ---
           Install **one** flavour for your phone's architecture (`aarch64` for current devices,
           `armv7hl` for older ones), e.g. `devel-su pkcon install-local
-          harbour-threesea-….aarch64-full.rpm` in developer mode. `SHA256SUMS` lists the files' checksums; `gh attestation verify
+          harbour-threesea-….aarch64-full.rpm` in developer mode. `harbour-threesea-d-…` is
+          Threesea D, a linked device of an ID whose Threema app runs elsewhere, like Threema for
+          Desktop; it installs beside Threesea. `SHA256SUMS` lists the files' checksums; `gh attestation verify
           <file> --repo ${{ github.repository }}` checks that a file was built here from this
           release's source.
           EOF
