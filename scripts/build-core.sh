@@ -62,6 +62,15 @@ cd "$ROOT"
 case "$ARCH" in i486) FEATURES="demo" ;; *) FEATURES="" ;; esac
 # A store's build (STORE=1, scripts/sdk-build.sh) leaves the GitHub update check out (ADR 0014).
 if [ "${STORE:-0}" = 1 ]; then FEATURES="${FEATURES:+$FEATURES,}store"; fi
+# A build for the fake servers on the laptop (FAKE_SERVERS=1, ADR 0043): their hosts, CA, pin and
+# chat server key instead of Threema's, from the fake's folder (scripts/fake-servers.sh keys).
+if [ "${FAKE_SERVERS:-0}" = 1 ]; then
+  THREESEA_FAKE_SERVERS_DIR="$ROOT/target/fake-servers"
+  [ -s "$THREESEA_FAKE_SERVERS_DIR/leaf.pin" ] ||
+    { echo "no keys of the fake servers: run scripts/fake-servers.sh keys first" >&2; exit 1; }
+  export THREESEA_FAKE_SERVERS_DIR
+  FEATURES="${FEATURES:+$FEATURES,}fake-servers"
+fi
 [ -n "$FEATURES" ] && FEATURES="--features $FEATURES"
 # shellcheck disable=SC2086 # FEATURES is empty or one flag pair
 cargo build --locked --release --target "$TRIPLE" -p threesea-core $FEATURES

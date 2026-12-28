@@ -9,12 +9,15 @@ OPTS="-i $KEY -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o Log
 # FLAVOUR=full (default), lite or linked (Threesea D, ADR 0042): which build (RPMS/<flavour>).
 FLAVOUR=${FLAVOUR:-full}
 DIR=$ROOT/RPMS/$FLAVOUR
+# FAKE_SERVERS=1: the build for the fake servers (ADR 0043; RPMS/<flavour>-fake, …-fake.rpm).
+FAKE=
+[ "${FAKE_SERVERS:-0}" = 1 ] && { DIR=$DIR-fake; FAKE=-fake; }
 if [ "$FLAVOUR" = linked ]; then
   PACKAGE=harbour-threesea-d
-  RPM=$(ls -t "$DIR"/harbour-threesea-d-[0-9]*.i486.rpm | head -1)
+  RPM=$(ls -t "$DIR"/harbour-threesea-d-[0-9]*.i486$FAKE.rpm | head -1)
 else
   PACKAGE=harbour-threesea
-  RPM=$(ls -t "$DIR"/harbour-threesea-[0-9]*.i486-"$FLAVOUR".rpm | head -1)
+  RPM=$(ls -t "$DIR"/harbour-threesea-[0-9]*.i486-"$FLAVOUR"$FAKE.rpm | head -1)
 fi
 scp -P 2223 $OPTS "$RPM" root@127.0.0.1:/tmp/threesea.rpm
 # Only this package's instance: Threesea and Threesea D can run side by side.

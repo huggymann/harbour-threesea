@@ -31,6 +31,16 @@ joining as the new device, the role's first part in the core and the UI) is carr
   connects again (nor without a group: never straight to the chat server), and its data goes
   without the PIN, the core allowing that only with its own mark; the window says why, by a
   notification in the background, and it is set up by linking again.
+- Fake servers (2026-12-28, ADR 0043): `fake-servers/` stands in for Threema's directory, chat,
+  blob, mediator and rendezvous servers on the laptop (`scripts/fake-servers.sh`), and
+  `FAKE_SERVERS=1 scripts/sdk-build.sh` builds the `-fake` RPMs that talk to it. Tested with
+  them: Threesea in the emulator made an ID and linked Threesea D on the reset test phone (QR
+  code scanned from a picture, matching emojis); a message sent in the emulator showed up on
+  Threesea D as sent; removing Threesea D in the emulator dropped it, and it wiped its data and
+  showed a new link code (DB6), while the main app, then alone, left multi-device as Android
+  does. Still to try: sending from Threesea D. Seen: Threesea D's setup header is cut off on the
+  phone; the scanner did not read the code from a full-size RGBA screenshot, a cropped grey one
+  it did; the main app says “Threema for Desktop is linked” for Threesea D too.
 - DB7–DB8: open. No connection to Threema's servers with Threesea D before Threema has answered
   the maintainer's question about a linked device on a phone (asked 2026-12-27).
 

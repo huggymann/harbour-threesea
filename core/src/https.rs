@@ -23,8 +23,17 @@ use rustls::{
 };
 use sha2::{Digest as _, Sha256};
 
+/// A build for the fake servers (ADR 0043) knows their hosts alone, with the fake's key pinned:
+/// Threema's own hosts are none of its business.
+#[cfg(feature = "fake-servers")]
+const PINS: &[(&str, &[&str])] = &[(
+    crate::fake_servers::DOMAIN,
+    &[crate::fake_servers::LEAF_PIN],
+)];
+
 /// SHA-256 SPKI pins per domain (subdomains included), copied from upstream 6.6.0-1237
 /// `app/src/main/res/xml/network_security_config.xml`. The most specific domain wins.
+#[cfg(not(feature = "fake-servers"))]
 const PINS: &[(&str, &[&str])] = &[
     (
         "sfu.threema.ch",
@@ -270,7 +279,15 @@ pub fn tls_config() -> Result<rustls::ClientConfig, String> {
     tls_config_with(mozilla_roots())
 }
 
+/// The certificate authorities of the Web, which every certificate must chain to; in a build for
+/// the fake servers, the fake's CA alone (ADR 0043).
+#[cfg(feature = "fake-servers")]
+fn mozilla_roots() -> rustls::RootCertStore {
+    crate::fake_servers::roots()
+}
+
 /// The certificate authorities of the Web, which every certificate must chain to.
+#[cfg(not(feature = "fake-servers"))]
 fn mozilla_roots() -> rustls::RootCertStore {
     rustls::RootCertStore {
         roots: webpki_roots::TLS_SERVER_ROOTS.to_vec(),

@@ -103,6 +103,8 @@ harbour-threesea/
     fuzz/                   cargo-fuzz targets for the decoders fed from outside (own
                             workspace, nightly; docs/build.md)
   bridge/                   C++: Qt side of the FFI, models, platform integration
+  fake-servers/             Rust program `threesea-fake-servers`, never packaged: fake Threema
+                            servers on the laptop for test builds (ADR 0043; scripts/fake-servers.sh)
   qml/                      Silica UI
     cover/
     pages/
@@ -586,6 +588,11 @@ section under "Known"; details in `docs/STATUS.md`.
   property in the binary: a build for a phone must not contain a trace — check it (`strings`
   over the binary, `grep` over the installed QML and the `.qm` files), don't assume. Hiding
   something in the UI is not enough; it must not be in the package (user decision 2026-10-30).
+  The one exception: builds for the fake Threema servers on the laptop (`fake-servers/`,
+  `FAKE_SERVERS=1 scripts/sdk-build.sh`, ADR 0043; user decision 2026-12-28) go into the
+  emulator and onto the maintainer's reset test phone, installed by hand; never onto another
+  phone, never into CI's builds or a release. Their RPMs say `-fake` in the name, and
+  `scripts/check-package.sh` refuses the fake's hosts in any other.
 - **Small, buildable commits.** Every commit must build in the SDK. Commit messages explain why,
   not just what.
 - **Tests first for protocol code.** Message encoders/decoders and state machines get unit tests

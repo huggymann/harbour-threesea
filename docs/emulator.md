@@ -36,6 +36,16 @@ THREESEA_VM_TYPE=separate scripts/emulator-start.sh   # visible window; closing 
 pkcon refresh && pkcon -y install sailfishsecretsdaemon sailfishsecretsdaemon-secretsplugins-default libsailfishsecrets
 ```
 
+The Sailfish SDK's own emulator VM (`SailfishOS-5.1.0.11`, key
+`~/SailfishOS/vmshare/ssh/private_keys/sdk`, port 2223) works as well: give the scripts
+`THREESEA_VM=SailfishOS-5.1.0.11` and `THREESEA_EMU_KEY=<that key>`. It needs the Secrets
+packages above too, and its own `vmshare/` holds the two config files.
+
+Against the fake Threema servers on the laptop (ADR 0043): `scripts/fake-servers.sh keys`, then
+`serve`; `scripts/fake-servers.sh hosts 10.0.2.2` prints the lines for the emulator's
+`/etc/hosts` (keep the old one as `/etc/hosts.before-fake`); build with
+`FAKE_SERVERS=1 scripts/sdk-build.sh` and deploy with `FAKE_SERVERS=1 scripts/emulator-deploy.sh`.
+
 The image also lacks commhistory-daemon, whose notification categories give new-message
 notifications their tone and vibration on a phone. For notification tests, write the two we use
 (contents as in commhistory-daemon's RPM):

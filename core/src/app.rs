@@ -11,7 +11,7 @@ use std::{path::PathBuf, sync::Arc};
 
 use libthreema::{
     common::{
-        config::{Config, ConfigEnvironment, Flavor},
+        config::{Config, Flavor},
         keys::ClientKey,
     },
     csp_e2e::{
@@ -1769,7 +1769,13 @@ impl App {
                 os_version: start.os_version.clone(),
                 arch: std::env::consts::ARCH.to_owned(),
             },
-            config: Arc::new(Config::from(ConfigEnvironment::Production)),
+            #[cfg(not(feature = "fake-servers"))]
+            config: Arc::new(Config::from(
+                libthreema::common::config::ConfigEnvironment::Production,
+            )),
+            // The fake servers on the laptop (ADR 0043).
+            #[cfg(feature = "fake-servers")]
+            config: Arc::new(crate::fake_servers::config()),
             connection: std::cell::RefCell::default(),
             connection_state: std::cell::Cell::new("disconnected"),
             media,

@@ -18,6 +18,10 @@ demo = []
 # A build for a store, which brings its own updates (ADR 0014): no GitHub update check in the
 # binary (scripts/build-core.sh sets it for STORE=1).
 store = []
+# Builds for the fake Threema servers on the laptop (fake-servers/, ADR 0043): their hosts, key
+# and CA instead of Threema's; for the emulator and the maintainer's test phone, never released
+# (FAKE_SERVERS=1 scripts/sdk-build.sh). Needs THREESEA_FAKE_SERVERS_DIR at build time.
+fake-servers = []
 
 [dependencies]
 # Voice messages: pure-Rust Opus/Ogg (BSD-3-Clause, no dependencies, no C), royalty-free. Since

@@ -149,7 +149,11 @@ pub async fn slot_if_wanted(
     wanted().then_some(permit)
 }
 
+#[cfg(not(feature = "fake-servers"))]
 const UPLOAD_URL: &str = "https://ds-blobp-upload.threema.ch/upload";
+/// The fake blob server on the laptop (ADR 0043).
+#[cfg(feature = "fake-servers")]
+const UPLOAD_URL: &str = crate::fake_servers::BLOB_UPLOAD_URL;
 const MULTIPART_BOUNDARY: &str = "---------------------------Boundary_Line";
 /// How long a blob's transfer may go without moving, as Android's read timeout. The whole may take
 /// as long as the link needs.
@@ -655,6 +659,9 @@ pub fn decrypt_blob(
 /// (Android's `BlobUrl`; libthreema's template drops the leading zero).
 pub fn download_url(blob_id: &BlobId) -> String {
     let hex = HEXLOWER.encode(&blob_id.0);
+    #[cfg(feature = "fake-servers")]
+    return format!("{}/{hex}", crate::fake_servers::BLOB_HOST);
+    #[cfg(not(feature = "fake-servers"))]
     format!("https://ds-blobp-{}.threema.ch/{hex}", &hex[..2])
 }
 
@@ -716,6 +723,15 @@ fn mirror_url(path: &str, scope: BlobScope) -> Option<String> {
     let mirror = MIRROR.read().ok()?;
     let mirror = mirror.as_ref()?;
     let prefix = mirror.device_group_id[0];
+    #[cfg(feature = "fake-servers")]
+    return Some(format!(
+        "{}/{prefix:02x}/{path}?deviceId={}&deviceGroupId={}&scope={}",
+        crate::fake_servers::BLOB_MIRROR_HOST,
+        HEXLOWER.encode(&mirror.device_id.to_le_bytes()),
+        HEXLOWER.encode(&mirror.device_group_id),
+        scope.as_str()
+    ));
+    #[cfg(not(feature = "fake-servers"))]
     Some(format!(
         "https://blob-mirror-{:x}.threema.ch/{prefix:02x}/{path}?deviceId={}&deviceGroupId={}&scope={}",
         prefix >> 4,

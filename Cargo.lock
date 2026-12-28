@@ -2539,6 +2539,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "threesea-fake-servers"
+version = "0.5.4"
+dependencies = [
+ "crypto_secretbox",
+ "data-encoding",
+ "futures-util",
+ "libthreema",
+ "prost",
+ "rand 0.8.8",
+ "rcgen",
+ "rustls",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tokio",
+ "tokio-rustls",
+ "tokio-tungstenite",
+]
+
+[[package]]
 name = "time"
 version = "0.3.55"
 source = "registry+https://github.com/rust-lang/crates.io-index"

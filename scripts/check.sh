@@ -81,6 +81,8 @@ python3 scripts/check-pins.py || fail "TLS pins"
 
 step "format"
 cargo fmt -p threesea-core -- --check >/dev/null || fail "format (cargo fmt -p threesea-core)"
+cargo fmt -p threesea-fake-servers -- --check >/dev/null ||
+    fail "format (cargo fmt -p threesea-fake-servers)"
 
 if $quick; then
     [ $failed -eq 0 ] && echo "OK" || exit 1
@@ -92,6 +94,17 @@ cargo clippy -q -p threesea-core --all-targets -- -D warnings || fail "clippy"
 # The emulator's demo data is behind a feature, so it needs its own pass (core/src/demo.rs).
 cargo clippy -q -p threesea-core --features demo --all-targets -- -D warnings ||
     fail "clippy (demo)"
+# The fake servers (ADR 0043), and the core as built for them, with keys made for this check.
+cargo clippy -q -p threesea-fake-servers --all-targets -- -D warnings || fail "clippy (fake servers)"
+fake_keys=$(mktemp -d)
+rmdir "$fake_keys"
+if cargo run -q -p threesea-fake-servers -- keys "$fake_keys" >/dev/null; then
+    THREESEA_FAKE_SERVERS_DIR=$fake_keys cargo clippy -q -p threesea-core --features fake-servers \
+        -- -D warnings || fail "clippy (core for the fake servers)"
+else
+    fail "keys of the fake servers"
+fi
+rm -rf "$fake_keys"
 
 step "tests"
 log=$(mktemp)
@@ -103,6 +116,7 @@ else
     fail "tests"
 fi
 rm -f "$log"
+quiet "tests (fake servers)" cargo test -q -p threesea-fake-servers
 
 step "UI and core"
 python3 -I scripts/check-qml.py || fail "UI and core (scripts/check-qml.py)"

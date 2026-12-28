@@ -39,6 +39,13 @@ pub struct ServerConfig {
 /// Default server base URL for a backup id. The shard is the first byte as two lowercase hex
 /// digits (zero-padded, like Android; libthreema's unused helper does not pad).
 pub fn base_url(key: &MasterKey) -> String {
+    // The fake Safe server on the laptop (ADR 0043).
+    #[cfg(feature = "fake-servers")]
+    return {
+        let _ = key;
+        crate::fake_servers::SAFE_URL.to_owned()
+    };
+    #[cfg(not(feature = "fake-servers"))]
     format!("https://safe-{:02x}.threema.ch/", key.backup_id()[0])
 }
 

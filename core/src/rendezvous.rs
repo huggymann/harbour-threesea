@@ -120,9 +120,17 @@ impl JoinRequest {
     pub fn new() -> Self {
         let path = data_encoding::HEXLOWER.encode(&rand::random::<[u8; 32]>());
         // libthreema's `RendezvousServerBaseUrl`: the path's first hex digit and first two.
+        #[cfg(not(feature = "fake-servers"))]
         let url = format!(
             "wss://rendezvous-{}.threema.ch/{}/{path}",
             &path[..1],
+            &path[..2]
+        );
+        // The fake relay on the laptop (ADR 0043).
+        #[cfg(feature = "fake-servers")]
+        let url = format!(
+            "{}/{}/{path}",
+            crate::fake_servers::RENDEZVOUS_HOST,
             &path[..2]
         );
         Self::with_url(url)

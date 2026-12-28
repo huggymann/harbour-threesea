@@ -16,6 +16,8 @@
 # FLAVOUR=full (default): background service and calls; FLAVOUR=lite: Jolla Store rules
 # (ADR 0004); FLAVOUR=linked: Threesea D, the linked device (ADR 0042), Full, package
 # harbour-threesea-d, its RPMs in ./RPMS/linked.
+# FAKE_SERVERS=1: a build for the fake servers on the laptop (ADR 0043), for the emulator and the
+# maintainer's test phone alone, never released: its RPMs in ./RPMS/<flavour>-fake, named …-fake.rpm.
 set -eu
 SFOS=${SFOS_VERSION:-5.1.0.11}
 IMAGE=harbour-threesea-sdk:$SFOS
@@ -28,6 +30,8 @@ PACKAGE=harbour-threesea
 [ "$FLAVOUR" = linked ] && PACKAGE=harbour-threesea-d
 STORE=${STORE:-0}
 case $STORE in 0|1) ;; *) echo "STORE: 0|1" >&2; exit 1 ;; esac
+FAKE_SERVERS=${FAKE_SERVERS:-0}
+case $FAKE_SERVERS in 0) ;; 1) OUT=$OUT-fake ;; *) echo "FAKE_SERVERS: 0|1" >&2; exit 1 ;; esac
 
 docker image inspect "$IMAGE" >/dev/null 2>&1 ||
   docker build --build-arg SFOS_VERSION="$SFOS" -t "$IMAGE" "$ROOT/scripts/sdk"
@@ -37,7 +41,7 @@ for ARCH in $ARCHES; do
   # The map renderer, built once per architecture and kept in target/maplibre.
   "$ROOT/scripts/maplibre/build.sh" "$ARCH"
   docker run --rm -u "$(id -u):$(id -g)" -e SFOS_VERSION="$SFOS" -e STORE="$STORE" \
-    -v "$ROOT:$ROOT" -w "$ROOT" "$IMAGE" scripts/build-core.sh "$ARCH"
+    -e FAKE_SERVERS="$FAKE_SERVERS" -v "$ROOT:$ROOT" -w "$ROOT" "$IMAGE" scripts/build-core.sh "$ARCH"
 
   # Runs as the SDK user (sb2 targets are set up for it); the RPMs come back as a tar on stdout
   # so nothing in the source tree is written with the container's uid.
@@ -80,13 +84,15 @@ done
 # FLAVOUR_SUFFIX=0 keeps the plain name: the Jolla Store requires the file to be called
 # <package>-<version>-<release>.<arch>.rpm (scripts/validate-rpm.sh says so too).
 # Threesea D's package has a name of its own and one flavour: no suffix either.
-if [ "${FLAVOUR_SUFFIX:-1}" = 0 ] || [ "$FLAVOUR" = linked ]; then
-  ls -1 "$OUT"/*.rpm
-  exit 0
+# A build for the fake servers says so last: …aarch64-full-fake.rpm, harbour-threesea-d-…-fake.rpm.
+SUFFIX=-$FLAVOUR
+if [ "${FLAVOUR_SUFFIX:-1}" = 0 ] || [ "$FLAVOUR" = linked ]; then SUFFIX=; fi
+[ "$FAKE_SERVERS" = 1 ] && SUFFIX=$SUFFIX-fake
+if [ -n "$SUFFIX" ]; then
+  for f in "$OUT"/$PACKAGE-[0-9]*.rpm "$OUT"/$PACKAGE-debug*-[0-9]*.rpm; do
+    [ -e "$f" ] || continue
+    case "$f" in *"$SUFFIX".rpm) continue ;; esac
+    mv -f "$f" "${f%.rpm}$SUFFIX.rpm"
+  done
 fi
-for f in "$OUT"/$PACKAGE-[0-9]*.rpm "$OUT"/$PACKAGE-debug*-[0-9]*.rpm; do
-  [ -e "$f" ] || continue
-  case "$f" in *-"$FLAVOUR".rpm) continue ;; esac
-  mv -f "$f" "${f%.rpm}-$FLAVOUR.rpm"
-done
 ls -1 "$OUT"/*.rpm

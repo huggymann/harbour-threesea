@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["core"]
+members = ["core", "fake-servers"]
 # Path dependencies inside the workspace dir would otherwise become implicit members and inherit
 # our workspace settings instead of libthreema's own (lints etc.).
 exclude = ["third_party", "core/fuzz"]

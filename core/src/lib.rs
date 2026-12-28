@@ -45,6 +45,8 @@ pub(crate) mod dial;
 pub mod directory;
 pub mod distribution_lists;
 mod export_file;
+#[cfg(feature = "fake-servers")]
+pub mod fake_servers;
 pub mod favourites;
 pub mod ffi;
 pub mod file_types;

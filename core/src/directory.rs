@@ -23,7 +23,11 @@ use crate::https::HttpsClient;
 pub const PLATFORM_CODE: &str = "S";
 
 /// Production directory base URL, same as libthreema's `Config::production()`.
+#[cfg(not(feature = "fake-servers"))]
 pub const DIRECTORY_URL: &str = "https://ds-apip.threema.ch/";
+/// The fake directory on the laptop (ADR 0043).
+#[cfg(feature = "fake-servers")]
+pub const DIRECTORY_URL: &str = crate::fake_servers::DIRECTORY_URL;
 
 /// Errors from directory calls.
 #[derive(Debug, thiserror::Error)]
