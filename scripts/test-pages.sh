@@ -2,7 +2,8 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # Every page and dialog under qml/pages opened once (tests/pageload): the real window on the real
 # Silica, without a window system, in the Sailfish SDK (i486, sb2; no device needed), for both
-# flavours, whose C++ side differs. One page per process. Any warning from Qt or the QML engine is a
+# flavours, whose C++ side differs, and for Threesea D (ADR 0042), with the pages its package has:
+# without the main app's (rpm/main-app-pages.txt), while Threesea's lack pages/LinkSetupPage.qml. One page per process. Any warning from Qt or the QML engine is a
 # failure. The fake C++ side is generated from the bridge's headers (tests/pageload/make-fakes.py).
 # A last round, laid out as in a real window, checks that a list nobody touched rests at its top.
 # Usage: scripts/test-pages.sh [page under qml/, e.g. pages/ChatPage.qml ...]
@@ -25,14 +26,21 @@ docker run --rm -i -e "PAGES=$*" -v "$ROOT:/src:ro" "harbour-threesea-sdk:$SFOS"
     # The texts of the //% comments: without them %1 and %n would not be there to fill in.
     sb2 -t $T lupdate -silent qml -ts texts.ts >/dev/null 2>&1
     sb2 -t $T lrelease -silent -idbased texts.ts -qm texts.qm >/dev/null 2>&1
-    if [ -z "$PAGES" ]; then
-        PAGES=$(cd qml && find pages -name "*.qml" | sort)
-    fi
+    ALL=${PAGES:-$(cd qml && find pages -name "*.qml" | sort)}
+    MAIN_ONLY=$(grep -v -e "^#" -e "^\$" /src/rpm/main-app-pages.txt)
     failed=0
-    for flavour in full lite; do
+    for flavour in full lite linked; do
         A=$B/$flavour
         mkdir -p $A/fakes
-        ln -sfn $B/qml $A/qml
+        if [ $flavour = linked ]; then
+            # As in its package.
+            rm -rf $A/qml && cp -r $B/qml $A/qml
+            for p in $MAIN_ONLY; do rm $A/qml/$p; done
+            PAGES=$(printf "%s\n" $ALL | grep -vxF "$MAIN_ONLY" || true)
+        else
+            ln -sfn $B/qml $A/qml
+            PAGES=$(printf "%s\n" $ALL | grep -vx pages/LinkSetupPage.qml || true)
+        fi
         M=/src/target/maplibre/'"$SFOS"'-i486
         mkdir -p $A/lib && cp -a $M/core/usr/lib/libQMapLibre.so.3* $A/lib/ && cp -a $M/qml $A/lib/qml
         cp texts.qm $A/

@@ -1146,6 +1146,15 @@ QtObject {
             }, 800],
             [function() { checkStack("conversations") }, 0],
         ],
+        // Threesea D (ADR 0042) not linked yet: the setup page, then the chat list once joined.
+        linkSetupThenReady: [
+            [function() { backend.state = "needsLink" }, 300],
+            [function() {
+                checkStack("linkSetup")
+                backend.state = "ready"
+            }, 800],
+            [function() { checkStack("conversations") }, 0],
+        ],
         // An import ending behind the lock: the result waits for the PIN.
         importBehindLock: [
             [function() { ready(true) }, 100],

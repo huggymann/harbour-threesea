@@ -5221,5 +5221,61 @@
             <source>Try again</source>
             <translation>Réessayer</translation>
         </message>
+        <message id="threesea-la-remove-device-remains">
+            <source>This phone could not reach the server, so Threesea D may still be listed as linked. Remove it in your Threema app under Linked devices.</source>
+            <translation>Ce téléphone n’a pas pu joindre le serveur : Threesea D figure peut-être encore parmi les appareils associés. Retirez-le dans votre app Threema, sous Appareils associés.</translation>
+        </message>
+        <message id="threesea-la-app-lock-about-linked">
+            <source>With a lock you can also make chats private: they are hidden from the chat list and are opened from its bottom menu. If you forget the app lock's PIN or passphrase, the way back in is to delete Threesea D's data folder .local/share/org.threesea/harbour-threesea-d with the chats and media in it, restart the phone and link Threesea D again in your Threema app, where you remove its old entry under Linked devices. A passphrase for the stored data stays set: Threesea D asks for it first.</source>
+            <translation>Avec un verrouillage, vous pouvez aussi rendre des discussions privées : elles sont masquées dans la liste des discussions et s’ouvrent depuis son menu du bas. Si vous oubliez le code PIN ou la phrase secrète du verrouillage, le seul moyen de revenir est de supprimer le dossier de données de Threesea D, .local/share/org.threesea/harbour-threesea-d, avec les discussions et les médias qu’il contient, de redémarrer le téléphone et d’associer à nouveau Threesea D dans votre app Threema, où vous retirez son ancienne entrée sous Appareils associés. Une phrase secrète pour les données enregistrées reste définie : Threesea D la demande d’abord.</translation>
+        </message>
+        <message id="threesea-la-remove-device-goes">
+            <source>This removes Threesea D from your ID's linked devices and deletes your contacts, chats, media and settings from this device.</source>
+            <translation>Cela retire Threesea D des appareils associés à votre ID et supprime vos contacts, discussions, médias et paramètres de cet appareil.</translation>
+        </message>
+        <message id="threesea-la-remove-device-stays">
+            <source>Your ID, its chats and your other devices stay as they are in your Threema app. You can link Threesea D again later; messages from before that stay on your other devices.</source>
+            <translation>Votre ID, ses discussions et vos autres appareils restent tels quels dans votre app Threema. Vous pourrez associer Threesea D à nouveau plus tard ; les messages d’avant restent sur vos autres appareils.</translation>
+        </message>
+        <message id="threesea-la-remove-device-stays-files">
+            <source>Pictures saved to the Threesea D folder in Pictures, and files you exported, stay on this device.</source>
+            <translation>Les images enregistrées dans le dossier Threesea D des Images, et les fichiers exportés, restent sur cet appareil.</translation>
+        </message>
+        <message id="threesea-la-remove-device-understood">
+            <source>Remove this device and its data</source>
+            <translation>Retirer cet appareil et ses données</translation>
+        </message>
+        <message id="threesea-la-data-passphrase-note-linked">
+            <source>If you forget it, Threesea D can start fresh only without what it has stored on this phone, and is then linked again in your Threema app.</source>
+            <translation>Si vous l’oubliez, Threesea D ne peut repartir de zéro que sans ce qu’il a enregistré sur ce téléphone, et il est alors associé à nouveau dans votre app Threema.</translation>
+        </message>
+        <message id="threesea-la-qr-main-app-only">
+            <source>Threesea D is a linked device. Link Threema Web or Threema for Desktop, or use an ID backup, in your Threema app.</source>
+            <translation>Threesea D est un appareil associé. Associez Threema Web ou Threema for Desktop, ou utilisez une sauvegarde d’ID, dans votre app Threema.</translation>
+        </message>
+        <message id="threesea-me-remove-this-device">
+            <source>Remove this device</source>
+            <translation>Retirer cet appareil</translation>
+        </message>
+        <message id="threesea-la-removing-this-device">
+            <source>Removing this device</source>
+            <translation>Retrait de cet appareil</translation>
+        </message>
+        <message id="threesea-la-data-passphrase-about-linked">
+            <source>Your messages are stored encrypted with a key that is kept encrypted with this passphrase. Threesea D asks for it every time it starts, also after restarting the phone or deleting its data folder, and only this passphrase opens it. It receives messages once it is entered. If you forget it, pull down where it is asked for to start fresh, without what Threesea D has stored on this phone, and link it again in your Threema app.</source>
+            <translation>Vos messages sont enregistrés chiffrés avec une clé elle-même chiffrée par cette phrase secrète. Threesea D la demande à chaque démarrage, y compris après un redémarrage du téléphone ou la suppression de son dossier de données, et seule cette phrase secrète l’ouvre. Il reçoit les messages une fois qu’elle est saisie. Si vous l’oubliez, tirez vers le bas là où elle est demandée pour repartir de zéro, sans ce que Threesea D a enregistré sur ce téléphone, puis associez-le à nouveau dans votre app Threema.</translation>
+        </message>
+        <message id="threesea-la-start-fresh-goes-linked">
+            <source>This deletes Threesea D's own data on this phone: chats, contacts, media and settings. Pictures saved to your folders stay.</source>
+            <translation>Ceci supprime les données propres à Threesea D sur ce téléphone : discussions, contacts, médias et paramètres. Les images enregistrées dans vos dossiers restent.</translation>
+        </message>
+        <message id="threesea-la-start-fresh-comes-back-linked">
+            <source>You can then link Threesea D again in your Threema app. Messages from before that stay on your other devices.</source>
+            <translation>Vous pourrez ensuite associer à nouveau Threesea D dans votre app Threema. Les messages d’avant restent sur vos autres appareils.</translation>
+        </message>
+        <message id="threesea-la-start-fresh-listed-linked">
+            <source>Your Threema app still lists this device under Linked devices: remove it there.</source>
+            <translation>Votre app Threema affiche encore cet appareil sous Appareils associés : retirez-le là.</translation>
+        </message>
     </context>
 </TS>

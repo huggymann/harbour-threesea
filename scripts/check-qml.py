@@ -8,6 +8,8 @@ Commands  every command the UI or the bridge sends exists in the core (core/src/
 Imports   QML imports only what the Jolla Store's validator allows, in both flavours: QtQuick 2.6
           at most (the list is the SDK's allowed_qmlimports.conf, shortened to what could be
           meant; the validator itself only sees the Lite RPM of a release pull request).
+Main app  the pages in rpm/main-app-pages.txt exist, and a page Threesea D keeps that names one of
+          them asks backend.linked (ADR 0042): Threesea D's package leaves them out.
 Tests     every program under tests/ belongs to a scripts/test-*.sh, which scripts/run-sdk-tests.sh
           then runs.
 --texts   every text of qsTrId/qtTrId is in all translations/*.ts, with its //% comment, and
@@ -253,6 +255,31 @@ def check_imports(errors):
                 )
 
 
+def check_main_app_pages(errors):
+    listed = [
+        line.strip()
+        for line in (ROOT / "rpm/main-app-pages.txt").read_text().splitlines()
+        if line.strip() and not line.startswith("#")
+    ]
+    for page in listed:
+        if not (ROOT / "qml" / page).is_file():
+            errors.append("rpm/main-app-pages.txt: no qml/%s" % page)
+    names = {page.rsplit("/", 1)[-1] for page in listed}
+    for path in sorted(ROOT.glob("qml/**/*.qml")) + sorted(ROOT.glob("qml/**/*.js")):
+        page = str(path.relative_to(ROOT / "qml"))
+        if page in listed:
+            continue
+        raw = path.read_text()
+        # Names are in strings, which strip_comment_aware blanks: only comment lines go here.
+        code = re.sub(r"(?m)^\s*//.*$", "", raw)
+        named = sorted(name for name in names if re.search(r"\b" + re.escape(name), code))
+        if named and "backend.linked" not in strip_comment_aware(raw):
+            errors.append(
+                "qml/%s: opens %s, which Threesea D leaves out, without asking backend.linked"
+                % (page, ", ".join(named))
+            )
+
+
 def check_tests(errors):
     scripts = "\n".join(path.read_text() for path in (ROOT / "scripts").glob("test-*.sh"))
     for path in sorted((ROOT / "tests").iterdir()):
@@ -304,6 +331,7 @@ def main():
     else:
         check_commands(errors)
         check_imports(errors)
+        check_main_app_pages(errors)
         check_tests(errors)
     for error in errors:
         print(error)

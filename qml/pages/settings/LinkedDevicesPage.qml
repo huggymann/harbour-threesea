@@ -6,7 +6,9 @@ import "../../components/Errors.js" as Errors
 import "../../components/Format.js" as Fmt
 
 // Settings → Linked devices (multi-device, ADR 0011): this device and the linked ones (Threema
-// for Desktop). Pull-down: link a device, remove all; long press a device: remove it.
+// for Desktop). Pull-down: link a device, remove all; long press a device: remove it. On Threesea D
+// (ADR 0042), a linked device itself, linking and removing devices is the main app's: there each
+// device can only be renamed, and this one leaves by "Remove this device" in My profile.
 Page {
     id: page
     // The window tells of a failed removal unless this page is on top to do it.
@@ -163,6 +165,8 @@ Page {
         model: deviceRows
 
         PullDownMenu {
+            // Nothing to pull for on Threesea D, most of the time.
+            visible: !backend.linked || page.readFailed || (page.active && page.leftOut > 0)
             MenuItem {
                 visible: page.readFailed
                 //% "Try again"
@@ -182,7 +186,7 @@ Page {
                 })
             }
             MenuItem {
-                visible: page.active
+                visible: page.active && !backend.linked
                 //% "Remove all linked devices"
                 text: qsTrId("threesea-me-remove-all-devices")
                 //% "Removing all linked devices"
@@ -190,7 +194,7 @@ Page {
             }
             MenuItem {
                 // Not while it is unknown whether a group exists.
-                visible: !page.readFailed
+                visible: !page.readFailed && !backend.linked
                 //% "Link device"
                 text: qsTrId("threesea-me-link-device")
                 onClicked: pageStack.push(Qt.resolvedUrl("LinkDeviceDialog.qml"))
@@ -274,7 +278,7 @@ Page {
                         onClicked: page.rename(deviceRows.get(model.index))
                     }
                     MenuItem {
-                        visible: !model.current
+                        visible: !model.current && !backend.linked
                         //% "Remove"
                         text: qsTrId("threesea-me-remove-device")
                         onClicked: page.remove(item, model.id)
@@ -292,7 +296,7 @@ Page {
         }
 
         ViewPlaceholder {
-            enabled: !page.loading && !page.active && !page.readFailed
+            enabled: !page.loading && !page.active && !page.readFailed && !backend.linked
             //% "No linked devices"
             text: qsTrId("threesea-la-no-linked-devices")
             //% "With Threema for Desktop you can read and write your chats on a computer. Open it there and pull down here to link it."

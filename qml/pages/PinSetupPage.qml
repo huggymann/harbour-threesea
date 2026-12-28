@@ -56,8 +56,11 @@ Page {
                          //% "At least 4 digits"
                          : qsTrId("threesea-la-pin-hint")
         note: page.first.length === 0 && page.minimumLength > 4
-              //% "If you forget it, Threesea can start fresh only without what it has stored on this phone. Your ID and chats can then come back from a backup, if you have one."
-              ? qsTrId("threesea-la-data-passphrase-note") : ""
+              ? (backend.linked
+                 //% "If you forget it, Threesea D can start fresh only without what it has stored on this phone, and is then linked again in your Threema app."
+                 ? qsTrId("threesea-la-data-passphrase-note-linked")
+                 //% "If you forget it, Threesea can start fresh only without what it has stored on this phone. Your ID and chats can then come back from a backup, if you have one."
+                 : qsTrId("threesea-la-data-passphrase-note")) : ""
         onCanceled: pageStack.pop()
         onEntered: {
             if (page.first.length === 0) {

@@ -7,11 +7,25 @@ a separate copy (`huggymann/threesea-d`, local folder `harbour-threesea-d`), whi
 what was done there (the names, joining as the new device, the role's first part in the core and
 the UI) is carried over here step by step, and no new work goes there.
 
-- DB1 (in progress): `--with linked` / `FLAVOUR=linked` / `CONFIG+=linked`, always Full; its own
+- DB1 (done): `--with linked` / `FLAVOUR=linked` / `CONFIG+=linked`, always Full; its own
   package, launcher entry, data folder, D-Bus service, Secrets collection, systemd unit, call
   notification category, notifications' app name and Pictures folder (`Threesea D`); the role
   (`mainApp` / `linkedDevice`) passed to the core at start. The icon is Threesea's for now.
-- DB2–DB8: open. No connection to Threema's servers with Threesea D before Threema has answered
+- DB2 (done): joining as the new device in the core (`joinStart` … `joinCancel`), tested
+  against our existing-device code in one process.
+- DB3 (done): the role in the core: `needsLink`, the main app's commands refused
+  (`mainAppOnly`) and the join commands on the main app (`linkedDeviceOnly`), no license, Safe,
+  backup reminder, e-mail check or feature mask on a linked device, a device alone in its group
+  stays, "Remove this device" takes only this device out of the group.
+- DB4 (done): the UI by role (`backend.linked`): the setup page; no Backup, Threema Web,
+  revocation password, e-mail and phone links, linking or removing devices, PFS switch, Safe
+  question or Data backup hint; "Remove this device" with its own texts; the scanner refuses
+  Threema Web's, Threema for Desktop's and ID backups' codes; the app lock, the stored data's
+  passphrase and "Start fresh" say that Threesea D is linked again rather than restored. The
+  main app's pages (`rpm/main-app-pages.txt`) are not in the Threesea D package, nor
+  LinkSetupPage in Threesea's; `scripts/check-qml.py` makes a page that opens one of them ask
+  `backend.linked`, and `scripts/test-pages.sh` opens every page of the Threesea D package too.
+- DB5–DB8: open. No connection to Threema's servers with Threesea D before Threema has answered
   the maintainer's question about a linked device on a phone (asked 2026-12-27).
 
 ## Phase 0 — Toolchain and skeleton (2026-10-21)

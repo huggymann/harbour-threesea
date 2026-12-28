@@ -10,8 +10,10 @@ empty values is in the tables below: values, and the few things it has to change
 A read of something a real object lacks is just undefined in QML, with no warning at all, so
 --check looks for that in the sources.
 
-Usage: make-fakes.py <bridge dir> <full|lite> <output dir>
-       make-fakes.py --check <bridge dir> <full|lite> <qml dir>
+Usage: make-fakes.py <bridge dir> <full|lite|linked> <output dir>
+       make-fakes.py --check <bridge dir> <full|lite|linked> <qml dir>
+
+linked is Threesea D (ADR 0042): the Full flavour with THREESEA_LINKED.
 """
 import os
 import re
@@ -56,7 +58,9 @@ DEFAULTS = {"string": '""', "bool": "false", "int": "0", "real": "0"}
 
 
 def values(flavour):
-    full = "true" if flavour == "full" else "false"
+    full = "true" if flavour in ("full", "linked") else "false"
+    linked = flavour == "linked"
+    app_id = "harbour-threesea-d" if linked else "harbour-threesea"
     return {
         "backend": {
             "state": '"starting"',
@@ -65,11 +69,12 @@ def values(flavour):
             "contacts": "contactsModel",
             "full": full,
             "emulator": "true",
-            "appId": '"harbour-threesea"',
-            "appName": '"Threesea"',
-            "dbusService": '"org.threesea.harbour-threesea"',
+            "linked": "true" if linked else "false",
+            "appId": '"%s"' % app_id,
+            "appName": '"Threesea D"' if linked else '"Threesea"',
+            "dbusService": '"org.threesea.%s"' % app_id,
             "dbusInterface": '"org.threesea.harbourthreesea"',
-            "callCategory": '"x-threesea.call"',
+            "callCategory": '"x-threesea-d.call"' if linked else '"x-threesea.call"',
         },
         "calls": {"supported": full, "state": '"idle"'},
         "groupCalls": {"supported": full, "state": '"idle"'},
@@ -128,9 +133,9 @@ def preprocess(text, flavour):
             if kind in ("ifdef", "ifndef", "if"):
                 on = True
                 if name == "THREESEA_FULL":
-                    on = (flavour == "full") == (kind == "ifdef")
+                    on = (flavour in ("full", "linked")) == (kind == "ifdef")
                 elif name == "THREESEA_LINKED":
-                    on = kind == "ifndef"
+                    on = (flavour == "linked") == (kind == "ifdef")
                 elif name == "THREESEA_DEMO":
                     on = kind == "ifndef"
                 elif name == "Q_PROCESSOR_X86_32":

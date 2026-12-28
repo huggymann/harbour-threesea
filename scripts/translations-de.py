@@ -2709,6 +2709,48 @@ DE = {
     "threesea-la-error-linked-device-only":
         ("This is done only on a linked device.",
          "Das geht nur auf einem verknüpften Gerät."),
+    "threesea-me-remove-this-device":
+        ("Remove this device",
+         "Dieses Gerät entfernen"),
+    "threesea-la-removing-this-device":
+        ("Removing this device",
+         "Gerät wird entfernt"),
+    "threesea-la-remove-device-goes":
+        ("This removes Threesea D from your ID's linked devices and deletes your contacts, chats, media and settings from this device.",
+         "Damit wird Threesea D aus den verknüpften Geräten deiner ID entfernt, und deine Kontakte, Chats, Medien und Einstellungen werden von diesem Gerät gelöscht."),
+    "threesea-la-remove-device-stays":
+        ("Your ID, its chats and your other devices stay as they are in your Threema app. You can link Threesea D again later; messages from before that stay on your other devices.",
+         "Deine ID, ihre Chats und deine anderen Geräte bleiben in deiner Threema-App, wie sie sind. Du kannst Threesea D später wieder verknüpfen; Nachrichten aus der Zeit davor bleiben auf deinen anderen Geräten."),
+    "threesea-la-remove-device-stays-files":
+        ("Pictures saved to the Threesea D folder in Pictures, and files you exported, stay on this device.",
+         "Bilder, die im Ordner Threesea D unter Bilder gespeichert sind, und exportierte Dateien bleiben auf diesem Gerät."),
+    "threesea-la-remove-device-understood":
+        ("Remove this device and its data",
+         "Dieses Gerät und seine Daten entfernen"),
+    "threesea-la-remove-device-remains":
+        ("This phone could not reach the server, so Threesea D may still be listed as linked. Remove it in your Threema app under Linked devices.",
+         "Dieses Telefon hat den Server nicht erreicht, daher ist Threesea D vielleicht noch als verknüpft aufgeführt. Entferne es in deiner Threema-App unter Verknüpfte Geräte."),
+    "threesea-la-qr-main-app-only":
+        ("Threesea D is a linked device. Link Threema Web or Threema for Desktop, or use an ID backup, in your Threema app.",
+         "Threesea D ist ein verknüpftes Gerät. Threema Web oder Threema für Desktop verknüpfst du in deiner Threema-App, dort nutzt du auch ein ID-Backup."),
+    "threesea-la-app-lock-about-linked":
+        ("With a lock you can also make chats private: they are hidden from the chat list and are opened from its bottom menu. If you forget the app lock's PIN or passphrase, the way back in is to delete Threesea D's data folder .local/share/org.threesea/harbour-threesea-d with the chats and media in it, restart the phone and link Threesea D again in your Threema app, where you remove its old entry under Linked devices. A passphrase for the stored data stays set: Threesea D asks for it first.",
+         "Mit einer Sperre kannst du Chats auch privat machen: Sie verschwinden aus der Chatliste und werden über deren unteres Menü geöffnet. Wenn du die PIN oder Passphrase der App-Sperre vergisst, kommst du nur wieder hinein, indem du den Datenordner von Threesea D, .local/share/org.threesea/harbour-threesea-d, mit den Chats und Medien darin löschst, das Telefon neu startest und Threesea D in deiner Threema-App wieder verknüpfst; dort entfernst du auch seinen alten Eintrag unter Verknüpfte Geräte. Eine Passphrase für die gespeicherten Daten bleibt gesetzt: Threesea D fragt zuerst nach ihr."),
+    "threesea-la-data-passphrase-note-linked":
+        ("If you forget it, Threesea D can start fresh only without what it has stored on this phone, and is then linked again in your Threema app.",
+         "Wenn du sie vergisst, kann Threesea D nur ohne das, was es auf diesem Telefon gespeichert hat, neu anfangen und wird dann in deiner Threema-App wieder verknüpft."),
+    "threesea-la-data-passphrase-about-linked":
+        ("Your messages are stored encrypted with a key that is kept encrypted with this passphrase. Threesea D asks for it every time it starts, also after restarting the phone or deleting its data folder, and only this passphrase opens it. It receives messages once it is entered. If you forget it, pull down where it is asked for to start fresh, without what Threesea D has stored on this phone, and link it again in your Threema app.",
+         "Deine Nachrichten werden mit einem Schlüssel verschlüsselt gespeichert, der mit dieser Passphrase verschlüsselt ist. Threesea D fragt bei jedem Start danach, auch nach einem Neustart des Telefons oder dem Löschen seines Datenordners, und nur diese Passphrase öffnet ihn. Nachrichten empfängt es, sobald sie eingegeben ist. Wenn du sie vergisst, ziehe dort, wo sie abgefragt wird, nach unten, um ohne das, was Threesea D auf diesem Telefon gespeichert hat, neu anzufangen, und verknüpfe es in deiner Threema-App wieder."),
+    "threesea-la-start-fresh-goes-linked":
+        ("This deletes Threesea D's own data on this phone: chats, contacts, media and settings. Pictures saved to your folders stay.",
+         "Damit werden die eigenen Daten von Threesea D auf diesem Telefon gelöscht: Chats, Kontakte, Medien und Einstellungen. Bilder, die in deinen Ordnern gespeichert sind, bleiben."),
+    "threesea-la-start-fresh-comes-back-linked":
+        ("You can then link Threesea D again in your Threema app. Messages from before that stay on your other devices.",
+         "Danach kannst du Threesea D in deiner Threema-App wieder verknüpfen. Nachrichten aus der Zeit davor bleiben auf deinen anderen Geräten."),
+    "threesea-la-start-fresh-listed-linked":
+        ("Your Threema app still lists this device under Linked devices: remove it there.",
+         "Deine Threema-App führt dieses Gerät weiter unter Verknüpfte Geräte: Entferne es dort."),
     "threesea-la-error-no-identity":
         ("Create or restore your Threema ID first.",
          "Erstelle zuerst deine Threema-ID oder stelle sie wieder her."),

@@ -124,6 +124,7 @@ harbour-threesea/
                             (STORE=1), %bcond_with demo the emulator's demo data, %bcond_with
                             linked Threesea D (package harbour-threesea-d, always Full, ADR 0042;
                             FLAVOUR=linked)
+    main-app-pages.txt      the main app's pages, left out of Threesea D's package
   systemd/                  Full only: user service starting the app at login (one per app)
   notifications/            Full only: lipstick's category of the incoming call's notification
                             (x-threesea.call, x-threesea-d.call)

@@ -147,6 +147,13 @@ for f in %{buildroot}%{_datadir}/%{name}/translations/harbour-threesea*.qm; do
     b=${f##*/}
     mv "$f" "${f%%/*}/harbour-threesea-d${b#harbour-threesea}"
 done
+# A linked device's core refuses the main app's work: its pages stay out (rpm/main-app-pages.txt).
+grep -v -e '^#' -e '^$' rpm/main-app-pages.txt | while read -r p; do
+    rm %{buildroot}%{_datadir}/%{name}/qml/"$p"
+done
+%else
+# Setting up by linking is Threesea D's alone.
+rm %{buildroot}%{_datadir}/%{name}/qml/pages/LinkSetupPage.qml
 %endif
 desktop-file-install --delete-original --dir %{buildroot}%{_datadir}/applications \
     %{buildroot}%{_datadir}/applications/*.desktop

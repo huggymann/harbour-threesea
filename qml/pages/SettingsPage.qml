@@ -34,7 +34,9 @@ Page {
                 description: backend.identity
                 page: "ProfileSettingsPage.qml"
             }
+            // Backups and Threema Web are the main app's: Threesea D is a linked device (ADR 0042).
             SettingsEntry {
+                visible: !backend.linked
                 icon: "icon-m-backup"
                 text: qsTrId("threesea-se-backup")
                 page: "BackupSettingsPage.qml"
@@ -46,6 +48,7 @@ Page {
                 page: "LinkedDevicesPage.qml"
             }
             SettingsEntry {
+                visible: !backend.linked
                 icon: "icon-m-website"
                 text: qsTrId("threesea-he-threema-web")
                 page: "WebSessionsPage.qml"

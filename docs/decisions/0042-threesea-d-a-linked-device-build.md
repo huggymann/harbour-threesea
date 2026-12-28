@@ -69,6 +69,7 @@ Threesea D from this repository instead.
   states it, and Threema's tolerance of third-party clients (CLAUDE.md §11: clearly unofficial,
   no circumvention of the licensing) is the reason to keep its limits exact.
 - The main app's code is in the Threesea D binary but never runs: the core refuses its commands
-  and its maintenance skips it; its pages are not installed in the Threesea D package.
+  and its maintenance skips it; its pages (`rpm/main-app-pages.txt`) are not installed in the
+  Threesea D package, and the pages both keep ask `backend.linked` before offering them.
 - The repository `huggymann/threesea-d` and its local copy are superseded; what was done there
   (D0–D2 in part) is carried over here.

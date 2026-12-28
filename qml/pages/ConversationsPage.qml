@@ -238,6 +238,12 @@ Page {
                 pageStack.push(Qt.resolvedUrl("NicknameDialog.qml"))
                 return
             }
+            // Threema Safe is the main app's: Threesea D (ADR 0042) goes on to the update question.
+            if (backend.linked) {
+                firstRunDone = true
+                window.askUpdateCheck()
+                return
+            }
             backend.call("safeStatus", {}, function(ok, safe) {
                 if (!ok || firstRunDone || !firstRunFree()) return
                 // With an app lock the app has been in use for a while, and turning Safe on needs
@@ -284,7 +290,8 @@ Page {
             if (wasActive) reload()
             wasActive = true
             if (mainList && !firstRunDone) firstRunSteps()
-            if (mainList) checkDataImport()
+            // The Data backup is the main app's (Threesea D, ADR 0042).
+            if (mainList && !backend.linked) checkDataImport()
             // Contacts are attached: swipe left (forward indicator top right), like Jolla apps.
             if (mainList && pageStack.nextPage(page) === null) pageStack.pushAttached(Qt.resolvedUrl("ContactsPage.qml"))
         }

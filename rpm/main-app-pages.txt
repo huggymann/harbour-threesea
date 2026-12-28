@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# The main app's pages, under qml/: the license, the ID's setup and restore, Threema Safe, the ID
+# and Data backups, the revocation password, the e-mail and phone links, linking and removing
+# devices, Threema Web. Threesea D (ADR 0042) is a linked device, whose core refuses all of that:
+# its package leaves these out (rpm/harbour-threesea.spec), its page test skips them
+# (scripts/test-pages.sh), and a page it keeps that opens one of them must ask backend.linked
+# first (scripts/check-qml.py). Threesea's package leaves out pages/LinkSetupPage.qml.
+pages/DataBackupImportDialog.qml
+pages/DataBackupImportPage.qml
+pages/DataBackupPage.qml
+pages/DataBackupRestorePage.qml
+pages/DataBackupResultPage.qml
+pages/ExportBackupPage.qml
+pages/IdentitySetupPage.qml
+pages/LicensePage.qml
+pages/LinkDialog.qml
+pages/MobileCodeDialog.qml
+pages/RestoreBackupPage.qml
+pages/RevocationPasswordDialog.qml
+pages/SafeFindIdPage.qml
+pages/SafePage.qml
+pages/SafePasswordDialog.qml
+pages/SafeRestorePage.qml
+pages/settings/BackupSettingsPage.qml
+pages/settings/LeaveDeviceGroupDialog.qml
+pages/settings/LinkDeviceDialog.qml
+pages/settings/LinkDevicePage.qml
+pages/settings/WebHostDialog.qml
+pages/settings/WebPairDialog.qml
+pages/settings/WebSessionNameDialog.qml
+pages/settings/WebSessionsPage.qml

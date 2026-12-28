@@ -88,15 +88,22 @@ Page {
         contentHeight: column.height + Theme.paddingLarge
 
         PullDownMenu {
+            // On Threesea D (ADR 0042) this device leaves the ID's device group, which stays.
             MenuItem {
-                //% "Remove ID from this device"
-                text: qsTrId("threesea-me-delete-data")
+                text: backend.linked
+                      //% "Remove this device"
+                      ? qsTrId("threesea-me-remove-this-device")
+                      //% "Remove ID from this device"
+                      : qsTrId("threesea-me-delete-data")
                 onClicked: window.pushWithPin(Qt.resolvedUrl("../DeleteDataDialog.qml"), {}, function(dialog) {
                     dialog.accepted.connect(function() {
                         var pin = dialog.pin
                         // Last chance to undo, like Jolla's own destructive actions.
-                        //% "Removing ID and data"
-                        Remorse.popupAction(page, qsTrId("threesea-la-removing-data"), function() {
+                        Remorse.popupAction(page, backend.linked
+                                            //% "Removing this device"
+                                            ? qsTrId("threesea-la-removing-this-device")
+                                            //% "Removing ID and data"
+                                            : qsTrId("threesea-la-removing-data"), function() {
                             backend.removeAllData(pin)
                         })
                     })
@@ -220,9 +227,11 @@ Page {
             Item { width: 1; height: Theme.paddingLarge }
 
 
-            // Android's "ID Revocation": the last known state at once, then the server's.
+            // Android's "ID Revocation": the last known state at once, then the server's. It and
+            // the identity links below are the main app's (Threesea D, ADR 0042).
             ValueButton {
                 id: revocationButton
+                visible: !backend.linked
                 property var status: ({})
                 property bool working: false
                 function refresh(cached) {
@@ -231,11 +240,11 @@ Page {
                         if (ok && !(cached && revocationButton.status.checked)) revocationButton.status = result
                     })
                 }
-                Component.onCompleted: { refresh(true); refresh(false) }
+                Component.onCompleted: if (!backend.linked) { refresh(true); refresh(false) }
                 Connections {
                     target: backend
                     // Back online with the state still unknown: the server can say now.
-                    onConnectionStateChanged: if (backend.connectionState === "connected"
+                    onConnectionStateChanged: if (!backend.linked && backend.connectionState === "connected"
                                                   && !revocationButton.status.checked) revocationButton.refresh(false)
                 }
                 //% "ID revocation"
@@ -273,6 +282,7 @@ Page {
 
             // Identity links (Android's): only on the user's request (CLAUDE.md §7.4).
             ValueButton {
+                visible: !backend.linked
                 //% "E-mail"
                 label: qsTrId("threesea-la-link-email")
                 value: page.linking === "email"
@@ -299,6 +309,7 @@ Page {
                 }
             }
             ValueButton {
+                visible: !backend.linked
                 //% "Phone number"
                 label: qsTrId("threesea-la-link-phone")
                 value: page.linking === "mobile"

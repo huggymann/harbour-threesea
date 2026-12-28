@@ -191,6 +191,8 @@ ApplicationWindow {
     // Starting, locked or mid-transition: once that is over (the timer below).
     property bool pendingSafe: false
     function showSafe() {
+        // Threema Safe is the main app's (Threesea D, ADR 0042).
+        if (backend.linked) return
         if (backend.state !== "ready" || shownState !== "ready" || stackHeld || pageStack.busy) {
             pendingSafe = true
             return
@@ -784,8 +786,8 @@ ApplicationWindow {
             if (backend.state !== "ready") return
             if (link.action === "verifyMobile") {
                 // Threema's SMS, opened from outside. Someone's message in a chat doesn't get to
-                // spend the attempts at a pending code.
-                if (fromMessage) return
+                // spend the attempts at a pending code. The phone link is the main app's.
+                if (fromMessage || backend.linked) return
                 activate()
                 backend.call("verifyMobile", { code: link.code, fromLink: true }, function(ok, profile, kind, message) {
                     if (!ok) {
@@ -1195,6 +1197,8 @@ ApplicationWindow {
     // Starting, locked or mid-transition: once that is over (the timer below).
     property bool pendingWebSessions: false
     function showWebSessions() {
+        // Threema Web is the main app's (Threesea D, ADR 0042).
+        if (backend.linked) return
         if (backend.state !== "ready" || shownState !== "ready" || window.stackHeld || pageStack.busy) {
             pendingWebSessions = true
             return
@@ -2155,8 +2159,11 @@ ApplicationWindow {
         callName = ""
         groupCallName = ""
         voiceFrom = ""
-        //% "This phone could not reach the server, so your linked devices stay linked to this ID."
-        if (linkedDevicesRemain) Notices.show(qsTrId("threesea-la-delete-data-linked-remain"), Notice.Long, Notice.Center)
+        if (linkedDevicesRemain) Notices.show(backend.linked
+                                              //% "This phone could not reach the server, so Threesea D may still be listed as linked. Remove it in your Threema app under Linked devices."
+                                              ? qsTrId("threesea-la-remove-device-remains")
+                                              //% "This phone could not reach the server, so your linked devices stay linked to this ID."
+                                              : qsTrId("threesea-la-delete-data-linked-remain"), Notice.Long, Notice.Center)
     }
 
     onOpenChatChanged: {

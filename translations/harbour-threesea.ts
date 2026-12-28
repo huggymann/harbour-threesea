@@ -5221,5 +5221,61 @@
             <source>Try again</source>
             <translation type="unfinished" />
         </message>
+        <message id="threesea-la-remove-device-remains">
+            <source>This phone could not reach the server, so Threesea D may still be listed as linked. Remove it in your Threema app under Linked devices.</source>
+            <translation type="unfinished" />
+        </message>
+        <message id="threesea-la-app-lock-about-linked">
+            <source>With a lock you can also make chats private: they are hidden from the chat list and are opened from its bottom menu. If you forget the app lock's PIN or passphrase, the way back in is to delete Threesea D's data folder .local/share/org.threesea/harbour-threesea-d with the chats and media in it, restart the phone and link Threesea D again in your Threema app, where you remove its old entry under Linked devices. A passphrase for the stored data stays set: Threesea D asks for it first.</source>
+            <translation type="unfinished" />
+        </message>
+        <message id="threesea-la-remove-device-goes">
+            <source>This removes Threesea D from your ID's linked devices and deletes your contacts, chats, media and settings from this device.</source>
+            <translation type="unfinished" />
+        </message>
+        <message id="threesea-la-remove-device-stays">
+            <source>Your ID, its chats and your other devices stay as they are in your Threema app. You can link Threesea D again later; messages from before that stay on your other devices.</source>
+            <translation type="unfinished" />
+        </message>
+        <message id="threesea-la-remove-device-stays-files">
+            <source>Pictures saved to the Threesea D folder in Pictures, and files you exported, stay on this device.</source>
+            <translation type="unfinished" />
+        </message>
+        <message id="threesea-la-remove-device-understood">
+            <source>Remove this device and its data</source>
+            <translation type="unfinished" />
+        </message>
+        <message id="threesea-la-data-passphrase-note-linked">
+            <source>If you forget it, Threesea D can start fresh only without what it has stored on this phone, and is then linked again in your Threema app.</source>
+            <translation type="unfinished" />
+        </message>
+        <message id="threesea-la-qr-main-app-only">
+            <source>Threesea D is a linked device. Link Threema Web or Threema for Desktop, or use an ID backup, in your Threema app.</source>
+            <translation type="unfinished" />
+        </message>
+        <message id="threesea-me-remove-this-device">
+            <source>Remove this device</source>
+            <translation type="unfinished" />
+        </message>
+        <message id="threesea-la-removing-this-device">
+            <source>Removing this device</source>
+            <translation type="unfinished" />
+        </message>
+        <message id="threesea-la-data-passphrase-about-linked">
+            <source>Your messages are stored encrypted with a key that is kept encrypted with this passphrase. Threesea D asks for it every time it starts, also after restarting the phone or deleting its data folder, and only this passphrase opens it. It receives messages once it is entered. If you forget it, pull down where it is asked for to start fresh, without what Threesea D has stored on this phone, and link it again in your Threema app.</source>
+            <translation type="unfinished" />
+        </message>
+        <message id="threesea-la-start-fresh-goes-linked">
+            <source>This deletes Threesea D's own data on this phone: chats, contacts, media and settings. Pictures saved to your folders stay.</source>
+            <translation type="unfinished" />
+        </message>
+        <message id="threesea-la-start-fresh-comes-back-linked">
+            <source>You can then link Threesea D again in your Threema app. Messages from before that stay on your other devices.</source>
+            <translation type="unfinished" />
+        </message>
+        <message id="threesea-la-start-fresh-listed-linked">
+            <source>Your Threema app still lists this device under Linked devices: remove it there.</source>
+            <translation type="unfinished" />
+        </message>
     </context>
 </TS>

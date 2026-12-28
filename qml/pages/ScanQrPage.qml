@@ -91,6 +91,11 @@ Page {
 
     // Why this scanner won't go on with the code, or nothing.
     function refusal(code, fromPicture) {
+        // Threesea D (ADR 0042) is a linked device: these codes are for the main app.
+        if (backend.linked && (code.kind === "web" || code.kind === "device" || code.kind === "idBackup")) {
+            //% "Threesea D is a linked device. Link Threema Web or Threema for Desktop, or use an ID backup, in your Threema app."
+            return qsTrId("threesea-la-qr-main-app-only")
+        }
         if (idBackup) {
             return code.kind === "idBackup" ? ""
                     //% "This is not an ID backup. Scan the QR code of your ID backup."
@@ -339,7 +344,7 @@ Page {
                   : page.webPair
                   //% "Point the camera at the QR code Threema Web shows."
                   ? qsTrId("threesea-la-scan-hint-web")
-                  : page.anyCode
+                  : page.anyCode && !backend.linked
                   //% "Point the camera at a contact's Threema QR code, or at the one Threema Web or Threema for Desktop shows."
                   ? qsTrId("threesea-la-scan-hint-any")
                   //% "Point the camera at the Threema QR code of the person next to you."

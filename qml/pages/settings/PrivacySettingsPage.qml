@@ -175,13 +175,17 @@ Page {
                 onClicked: page.setSetting("incognitoKeyboard", !checked)
             }
 
+            // Perfect Forward Secrecy is off on every linked device (the protocol's rule), and
+            // Threesea D is always one (ADR 0042): no switch there.
             SectionHeader {
+                visible: !backend.linked
                 //% "Encryption"
                 text: qsTrId("threesea-se-encryption")
             }
 
             TextSwitch {
                 id: fsSwitch
+                visible: !backend.linked
                 automaticCheck: false
                 // Multi-device needs it off (the protocol's rule): the switch rests then.
                 //% "Perfect Forward Secrecy"
@@ -194,6 +198,7 @@ Page {
                              : qsTrId("threesea-la-forward-secrecy-description")
                 Component.onCompleted: refresh()
                 function refresh() {
+                    if (backend.linked) return
                     backend.call("forwardSecurity", {}, function(ok, result) {
                         if (!ok) return
                         fsSwitch.checked = result.on
