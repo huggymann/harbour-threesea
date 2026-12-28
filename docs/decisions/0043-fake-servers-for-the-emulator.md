@@ -28,6 +28,11 @@ instead of Threema's pins is installed there by hand, never on another phone, ne
   and 5222). It checks nothing it would need Threema's secrets for, and nothing more: every
   license is good, a login's vouch and a mediator challenge's answer are taken as they come.
   `scripts/check.sh` lints and tests it, and lints the core as built for it.
+- **A contact to talk to:** `ECHOECHO`, an ID of the fake's own (its key `echo.key` in the same
+  folder, no forward secrecy). The chat server hands what is sent to it to `echo.rs` instead of
+  queueing it: a text is marked read and comes back as "Echo: …", as a message from someone else
+  would, so incoming messages, receipts and their reflection to a linked device can be tried
+  without a second phone. Everything else sent to it is dropped.
 - **The app's switch:** a build for the fake, `FAKE_SERVERS=1 scripts/sdk-build.sh <arch>` (i486
   for the emulator, aarch64 for the test phone; the core's feature `fake-servers`, nothing in
   C++ or QML; `scripts/emulator-deploy.sh` takes `FAKE_SERVERS=1` too), puts in a `Config` with

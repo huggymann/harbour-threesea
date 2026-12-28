@@ -14,6 +14,7 @@
 mod blobs;
 mod chat;
 mod directory;
+mod echo;
 mod http;
 mod keys;
 mod mediator;
@@ -100,9 +101,13 @@ fn tls(keys: &keys::Keys) -> io::Result<TlsAcceptor> {
 async fn serve(dir: PathBuf) -> io::Result<()> {
     let keys = keys::load_or_make(&dir)?;
     let state = Arc::new(state::State::load(&dir)?);
-    let chat = Arc::new(chat::Chat::new(libthreema::common::keys::ClientKey::from(
-        *keys.chat.as_bytes(),
-    )));
+    let echo = echo::Echo::load_or_make(&dir, &state)?;
+    let chat = Arc::new(
+        chat::Chat::new(libthreema::common::keys::ClientKey::from(
+            *keys.chat.as_bytes(),
+        ))
+        .with_echo(echo, Arc::clone(&state)),
+    );
     let servers = Arc::new(Servers {
         blobs: blobs::Blobs::new(dir.join("blobs"))?,
         mediator: Arc::new(mediator::Mediator::new(

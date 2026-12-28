@@ -12,6 +12,10 @@ use std::{
     time::{SystemTime, UNIX_EPOCH},
 };
 
+use crate::{
+    echo::{self, Echo},
+    state::State,
+};
 use crypto_secretbox::{KeyInit as _, XSalsa20Poly1305, aead::Aead as _};
 use libthreema::common::keys::{ClientKey, PublicKey};
 use tokio::{
@@ -75,6 +79,8 @@ struct Inner {
 pub struct Chat {
     key: ClientKey,
     inner: Mutex<Inner>,
+    /// The fake's own contact, answering what is sent to it (`echo.rs`).
+    echo: Option<(Echo, Arc<State>)>,
 }
 
 fn nonce(cookie: &[u8; COOKIE], sequence: &mut u64) -> [u8; 24] {
@@ -98,7 +104,36 @@ impl Chat {
         Self {
             key,
             inner: Mutex::default(),
+            echo: None,
         }
+    }
+
+    #[must_use]
+    pub fn with_echo(mut self, echo: Echo, state: Arc<State>) -> Self {
+        self.echo = Some((echo, state));
+        self
+    }
+
+    /// A message to the echo contact: answered a moment later, never queued for it.
+    fn to_echo(self: &Arc<Self>, body: &[u8]) {
+        let Some((echo, state)) = &self.echo else {
+            return;
+        };
+        let replies = echo.answer(state, body);
+        let chat = Arc::clone(self);
+        tokio::spawn(async move {
+            for reply in replies {
+                tokio::time::sleep(std::time::Duration::from_millis(700)).await;
+                chat.deliver(
+                    reply.receiver,
+                    Queued {
+                        sender: echo::ID,
+                        id: reply.id,
+                        body: reply.body,
+                    },
+                );
+            }
+        });
     }
 
     fn register(&self, identity: [u8; ID], tx: mpsc::UnboundedSender<Vec<u8>>) -> u64 {
@@ -278,14 +313,18 @@ impl Chat {
                     from_client::MESSAGE if body.len() >= 24 => {
                         let receiver: [u8; ID] = body[8..16].try_into().expect("8 bytes");
                         let id: [u8; 8] = body[16..24].try_into().expect("8 bytes");
-                        self.deliver(
-                            receiver,
-                            Queued {
-                                sender: identity,
-                                id,
-                                body: body.to_vec(),
-                            },
-                        );
+                        if receiver == echo::ID && self.echo.is_some() {
+                            self.to_echo(body);
+                        } else {
+                            self.deliver(
+                                receiver,
+                                Queued {
+                                    sender: identity,
+                                    id,
+                                    body: body.to_vec(),
+                                },
+                            );
+                        }
                         let _ = tx.send(payload(to_client::ACK, &body[8..24]));
                     }
                     from_client::ACK if body.len() >= 16 => {

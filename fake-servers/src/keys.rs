@@ -45,7 +45,7 @@ pub fn load_or_make(dir: &Path) -> io::Result<Keys> {
 }
 
 /// A private key: for the owner alone.
-fn secret(file: &Path, bytes: &[u8]) -> io::Result<()> {
+pub fn secret(file: &Path, bytes: &[u8]) -> io::Result<()> {
     use std::{io::Write as _, os::unix::fs::OpenOptionsExt as _};
     fs::OpenOptions::new()
         .write(true)

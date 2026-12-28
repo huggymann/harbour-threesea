@@ -38,7 +38,8 @@ joining as the new device, the role's first part in the core and the UI) is carr
   code scanned from a picture, matching emojis); a message sent in the emulator showed up on
   Threesea D as sent; removing Threesea D in the emulator dropped it, and it wiped its data and
   showed a new link code (DB6), while the main app, then alone, left multi-device as Android
-  does. Still to try: sending from Threesea D. Seen: Threesea D's setup header is cut off on the
+  does. Sending from Threesea D works too (the message reached the emulator as sent). The
+  contact `ECHOECHO` answers every text (marked read, “Echo: …” back), tried from the emulator. Seen: Threesea D's setup header is cut off on the
   phone; the scanner did not read the code from a full-size RGBA screenshot, a cropped grey one
   it did; the main app says “Threema for Desktop is linked” for Threesea D too.
 - DB7–DB8: open. No connection to Threema's servers with Threesea D before Threema has answered
