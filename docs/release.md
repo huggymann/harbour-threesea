@@ -27,12 +27,18 @@ hand. `main` is where work happens; `release` only ever receives merges from `ma
    - runs all of CI's checks and tests again (the same workflow, without its builds); nothing is
      built without them,
    - checks the version again (and that the tag `v<version>` doesn't exist yet),
-   - builds Full, Lite and Threesea D (ADR 0042, package `harbour-threesea-d`, the same version)
-     for aarch64, armv7hl and i486, and looks inside each RPM (`scripts/check-package.sh`: the
-     licence texts are there, no demo data in the aarch64 and armv7hl ones, the i486 builds being
-     the emulator's and carrying it on purpose; none of the main app's pages in Threesea D's),
+   - builds Full and Lite for aarch64, armv7hl and i486, and looks inside each RPM
+     (`scripts/check-package.sh`: the licence texts are there, and no demo data in the aarch64 and
+     armv7hl ones; the i486 builds are for the emulator and carry it on purpose),
    - writes `SHA256SUMS` and a build provenance attestation per RPM,
-   - creates the tag `v<version>` on the merged commit and the GitHub release with the 9 RPMs.
+   - creates the tag `v<version>` on the merged commit and the GitHub release with the 6 RPMs.
+
+Threesea D (ADR 0042) is not in releases for now (user decision 2026-12-30): CI builds and checks
+it on every push, but it waits for Threema's answer about a linked device on a phone, and in the
+same release Harpoon would offer its package beside Threesea's. To release it again, put `linked`
+back into the build matrix of `.github/workflows/release.yml` and count 9 RPMs there; first decide
+how Harpoon users keep the two apart (a release repository of its own for Threesea D, or a
+package filter in the README).
 
 Releases are never marked as pre-releases or drafts: the app's update check (ADR 0014) ignores
 those. Say "experimental" in the release notes instead.
@@ -90,7 +96,8 @@ home directory), then install the other.
 
 Threesea D (`harbour-threesea-d-….aarch64.rpm`, no flavour in its name) is a separate app beside
 Threesea, with its own data: a linked device of an ID whose Threema app runs elsewhere, set up by
-linking it from that app (ADR 0042).
+linking it from that app (ADR 0042). It is not in releases for now (see above); a build of it
+comes from `FLAVOUR=linked scripts/sdk-build.sh <arch>`.
 
 An app that keeps running notices a new or removed package by itself, by a file of the package in
 /usr/share: without a window it ends within minutes or at the next tap on its icon (a notification

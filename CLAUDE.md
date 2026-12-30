@@ -375,7 +375,9 @@ it as their working directory. Steps:
   (Backup, Threema Web, revocation, e-mail and phone links, linking and removing devices, PFS,
   Data backup, the Safe question), the Threesea D package without the main app's pages.
 - DB5: CI builds Threesea D for all three architectures and runs its SDK tests; releases carry
-  its RPMs beside Threesea's (same version).
+  its RPMs beside Threesea's (same version). Taken out of releases again for now (user decision
+  2026-12-30): not before Threema's answer, and Harpoon would offer it beside Threesea; CI still
+  builds it (docs/release.md).
 - DB6: being dropped from the group (by the main app or the mediator) wipes the data and returns
   to linking; device slot expiry as the mediator says.
 - DB7: live tests with Threema for Android and with Threesea as the existing device: only after

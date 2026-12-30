@@ -26,7 +26,9 @@ joining as the new device, the role's first part in the core and the UI) is carr
   LinkSetupPage in Threesea's; `scripts/check-qml.py` makes a page that opens one of them ask
   `backend.linked`, and `scripts/test-pages.sh` opens every page of the Threesea D package too.
 - DB5 (done): CI builds Threesea D for all three architectures and looks inside its RPMs;
-  releases carry its three RPMs beside Threesea's six, same version.
+  releases carried its three RPMs beside Threesea's six, same version, until 2026-12-30: taken
+  out of releases again for now (user decision), until Threema has answered and Harpoon users can
+  keep the two apps apart; CI still builds it.
 - DB6 (done): dropped from the group (close code 4113 or 4115), Threesea D marks it, never
   connects again (nor without a group: never straight to the chat server), and its data goes
   without the PIN, the core allowing that only with its own mark; the window says why, by a
