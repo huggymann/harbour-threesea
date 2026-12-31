@@ -71,8 +71,8 @@ impl Role {
     /// The folder in the user's Pictures that received media are saved to, if the user wants.
     pub(crate) const fn gallery_folder(self) -> &'static str {
         match self {
-            Self::MainApp => "Threesea",
-            Self::LinkedDevice => "Threesea D",
+            Self::MainApp => "Threesail",
+            Self::LinkedDevice => "Threesail D",
         }
     }
 }
@@ -1888,7 +1888,7 @@ impl App {
     fn write_log_package(&self, directory: &str) -> Result<Value, ApiError> {
         let now = crate::messages::now_ms();
         let header = format!(
-            "Threesea support package ({} UTC)\n\
+            "Threesail support package ({} UTC)\n\
              App {} (core {}), calls {}\n\
              Sailfish OS {}, {} ({})\n\
              Locale {}-{}\n\
@@ -1915,7 +1915,7 @@ impl App {
             self.connection_state.get(),
         );
         let name = format!(
-            "threesea-log-{}.txt",
+            "threesail-log-{}.txt",
             crate::android_backup::export::time_stamp(now)
         );
         let path = std::path::Path::new(directory).join(name);
@@ -3490,7 +3490,7 @@ mod tests {
             config(r#", "role": "linkedDevice""#),
             super::Role::LinkedDevice
         );
-        assert_eq!(super::Role::LinkedDevice.gallery_folder(), "Threesea D");
+        assert_eq!(super::Role::LinkedDevice.gallery_folder(), "Threesail D");
     }
 
     fn web_code(version: u16, options: u8, host: &str) -> String {

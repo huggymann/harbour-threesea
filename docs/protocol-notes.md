@@ -800,7 +800,7 @@ while they are hidden.
   for a file: the share sheet leaves Threesea out for it, and the chat's file picker still sends it. Nested maps reach
   QML unpacked, tried in the SDK (a probe with the map above answered over gdbus); a real Browser
   share is for the phone.
-- Test without Gallery: `gdbus call --session --dest org.threesea.harbour-threesea --object-path
+- Test without Gallery: `gdbus call --session --dest org.threesail.harbour-threesail --object-path
   /share/threesea --method org.sailfishos.share.share "{'resources': <['/path']>}"`.
 
 ## Contact verification (QR)

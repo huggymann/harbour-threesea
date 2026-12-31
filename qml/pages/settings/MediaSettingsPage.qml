@@ -206,7 +206,7 @@ Page {
                 checked: page.media.autoSave === true
                 //% "Save to Gallery"
                 text: qsTrId("threesea-la-auto-save")
-                //% "Received photos and videos are also saved, unencrypted, to the Threesea folder in Pictures."
+                //% "Received photos and videos are also saved, unencrypted, to the Threesail folder in Pictures."
                 description: qsTrId("threesea-la-auto-save-description")
                 onClicked: page.set({ autoSave: !checked })
             }

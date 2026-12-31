@@ -71,7 +71,7 @@ Page {
 
             InfoLabel {
                 visible: page.step === "starting" || page.step === "code"
-                //% "Threesea D works beside the Threema app you already use, with the same ID and chats, like Threema for Desktop. In that app, open Settings → Linked devices, tap Link device and scan this code."
+                //% "Threesail D works beside the Threema app you already use, with the same ID and chats, like Threema for Desktop. In that app, open Settings → Linked devices, tap Link device and scan this code."
                 text: qsTrId("threesea-la-link-setup-intro")
             }
 
@@ -89,7 +89,7 @@ Page {
                 visible: page.step === "verify"
                 wrapMode: Text.Wrap
                 color: Theme.highlightColor
-                //% "Check that your Threema app shows these emojis and confirm them there. Keep Threesea D open until your chats are here."
+                //% "Check that your Threema app shows these emojis and confirm them there. Keep Threesail D open until your chats are here."
                 text: qsTrId("threesea-la-link-setup-verify")
             }
 

@@ -13,11 +13,11 @@ DIR=$ROOT/RPMS/$FLAVOUR
 FAKE=
 [ "${FAKE_SERVERS:-0}" = 1 ] && { DIR=$DIR-fake; FAKE=-fake; }
 if [ "$FLAVOUR" = linked ]; then
-  PACKAGE=harbour-threesea-d
-  RPM=$(ls -t "$DIR"/harbour-threesea-d-[0-9]*.i486$FAKE.rpm | head -1)
+  PACKAGE=harbour-threesail-d
+  RPM=$(ls -t "$DIR"/harbour-threesail-d-[0-9]*.i486$FAKE.rpm | head -1)
 else
-  PACKAGE=harbour-threesea
-  RPM=$(ls -t "$DIR"/harbour-threesea-[0-9]*.i486-"$FLAVOUR"$FAKE.rpm | head -1)
+  PACKAGE=harbour-threesail
+  RPM=$(ls -t "$DIR"/harbour-threesail-[0-9]*.i486-"$FLAVOUR"$FAKE.rpm | head -1)
 fi
 scp -P 2223 $OPTS "$RPM" root@127.0.0.1:/tmp/threesea.rpm
 # Only this package's instance: Threesea and Threesea D can run side by side.

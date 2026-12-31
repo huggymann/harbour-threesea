@@ -91,7 +91,7 @@ pub const SETTING_FS_TERMINATE: &str = "md_fs_terminate";
 /// [`SETTING_DEVICE_LABEL`] the user can change (Settings → Linked devices).
 pub const DEVICE_LABEL: &str = "Sailfish OS";
 /// Threesea D's label (ADR 0042), set when it joins: the main app's list then tells the two apart.
-pub const JOINED_DEVICE_LABEL: &str = "Threesea D (Sailfish OS)";
+pub const JOINED_DEVICE_LABEL: &str = "Threesail D (Sailfish OS)";
 
 /// Settings key: this device's label, as other devices show it. It travels in the D2M
 /// client-hello, so a change needs a reconnect.

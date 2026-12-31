@@ -1,15 +1,15 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-TARGET = harbour-threesea
+TARGET = harbour-threesail
 # Threesea D (ADR 0042): `qmake CONFIG+=linked`, a linked device of an ID whose main app runs
 # elsewhere. Always the Full flavour; its own package, launcher entry, data folder and D-Bus name
 # (bridge/appidentity.h), so it can sit beside Threesea.
 linked {
     CONFIG += full
-    TARGET = harbour-threesea-d
+    TARGET = harbour-threesail-d
     DEFINES += THREESEA_LINKED
 }
-CALL_CATEGORY = x-threesea
-linked: CALL_CATEGORY = x-threesea-d
+CALL_CATEGORY = x-threesail
+linked: CALL_CATEGORY = x-threesail-d
 
 VERSION = 0.5.4
 DEFINES += APP_VERSION=\\\"$$VERSION\\\"
@@ -29,7 +29,7 @@ CORE_LIB = $$PWD/target/$$RUST_TRIPLE/release/libthreesea_core.a
 # Hardening beyond the SDK's optflags (plain -fstack-protector, no RELRO flags): full RELRO for the
 # binary, which parses network data and media through native libraries, the stronger stack
 # protection, and checked libc calls also where optflags don't reach (the AEC wrapper below). The
-# core (scripts/build-core.sh) and the bundled echo canceller (rpm/harbour-threesea.spec) get the same.
+# core (scripts/build-core.sh) and the bundled echo canceller (rpm/harbour-threesail.spec) get the same.
 HARDENING_FLAGS = -fstack-protector-strong -D_FORTIFY_SOURCE=2
 QMAKE_CXXFLAGS += $$HARDENING_FLAGS
 QMAKE_LFLAGS += -Wl,-z,relro,-z,now
@@ -108,19 +108,19 @@ HEADERS += \
     bridge/voicerecorder.h
 
 DISTFILES += \
-    notifications/x-threesea.call.conf \
-    notifications/x-threesea-d.call.conf \
-    qml/harbour-threesea.qml \
+    notifications/x-threesail.call.conf \
+    notifications/x-threesail-d.call.conf \
+    qml/harbour-threesail.qml \
     qml/cover/CoverPage.qml \
     qml/pages/*.qml \
     qml/pages/settings/*.qml \
     qml/components/*.qml \
     qml/components/*.js \
-    rpm/harbour-threesea.spec \
-    harbour-threesea.desktop \
-    harbour-threesea-d.desktop \
-    systemd/harbour-threesea.service \
-    systemd/harbour-threesea-d.service
+    rpm/harbour-threesail.spec \
+    harbour-threesail.desktop \
+    harbour-threesail-d.desktop \
+    systemd/harbour-threesail.service \
+    systemd/harbour-threesail-d.service
 
 SAILFISHAPP_ICONS = 86x86 108x108 128x128 172x172
 
@@ -182,7 +182,7 @@ full {
     isEmpty(WAP_PREFIX): WAP_PREFIX = $$PWD/target/wap
     WAP_PC = PKG_CONFIG_PATH=$$WAP_PREFIX/lib/pkgconfig pkg-config
     WAP_CFLAGS = $$system($$WAP_PC --cflags webrtc-audio-processing-2)
-    isEmpty(WAP_CFLAGS): error("webrtc-audio-processing missing in $$WAP_PREFIX (see rpm/harbour-threesea.spec)")
+    isEmpty(WAP_CFLAGS): error("webrtc-audio-processing missing in $$WAP_PREFIX (see rpm/harbour-threesail.spec)")
     AEC_SOURCES = bridge/aec/echocanceller.cpp
     aec.input = AEC_SOURCES
     aec.output = ${QMAKE_FILE_BASE}.o
@@ -196,9 +196,9 @@ DISTFILES += bridge/callwindow.cpp bridge/callwindow.h bridge/callengine.cpp bri
     bridge/earpieceplayer.cpp bridge/earpieceplayer.h bridge/videotranscoder.cpp bridge/videotranscoder.h \
     bridge/voicetranscoder.cpp bridge/voicetranscoder.h \
     bridge/callclass.cpp bridge/callclass.h bridge/callvolume.cpp bridge/callvolume.h bridge/headsetvolume.h bridge/systemkeys.h
-DISTFILES += systemd/harbour-threesea.service
+DISTFILES += systemd/harbour-threesail.service
 
-TRANSLATIONS += translations/harbour-threesea.ts \
-    translations/harbour-threesea-de.ts \
-    translations/harbour-threesea-fr.ts \
-    translations/harbour-threesea-fi.ts
+TRANSLATIONS += translations/harbour-threesail.ts \
+    translations/harbour-threesail-de.ts \
+    translations/harbour-threesail-fr.ts \
+    translations/harbour-threesail-fi.ts

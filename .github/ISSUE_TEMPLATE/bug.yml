@@ -14,7 +14,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: Threesea version and flavour
+      label: Threesail version and flavour
       description: Settings → About. Full or Lite?
       placeholder: 0.2.0, Full
     validations:
@@ -46,5 +46,5 @@ body:
       description: |
         Settings → Advanced → Log → "Detailed", then reproduce the problem. Settings → Advanced →
         View log, pull up at the bottom of the log and choose "Save support package": it goes to
-        Downloads as `threesea-log-….txt`. Threesea doesn't log message content, keys, phone
+        Downloads as `threesail-log-….txt`. Threesail doesn't log message content, keys, phone
         numbers or e-mail addresses, but please look through it before attaching it here.

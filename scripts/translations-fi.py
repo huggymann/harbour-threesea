@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-only
-# Finnish texts for translations/harbour-threesea-fi.ts, in the same form as translations-de.py:
+# Finnish texts for translations/harbour-threesail-fi.ts, in the same form as translations-de.py:
 # each entry holds the English it was translated from, then the Finnish. A text whose English
 # changed stays unfinished and is listed. Run as the last step, like the German and French.
 # Style: Sailfish OS Finnish (sinuttelu, imperatiivi), Threema-tunnus, keskustelu, yhdistetty laite,
@@ -170,11 +170,11 @@ FI = {
         ("Restore ID backup",
          "Palauta tunnuksen varmuuskopio"),
     "threesea-he-welcome":
-        ("Welcome to Threesea",
-         "Tervetuloa Threeseaan"),
+        ("Welcome to Threesail",
+         "Tervetuloa Threesailiin"),
     "threesea-la-license-intro":
-        ("Threesea is an unofficial Threema client for Sailfish OS. It needs a Threema Libre license key, which you can buy in the Threema Shop (shop.threema.ch).",
-         "Threesea on epävirallinen Threema-sovellus Sailfish OS:lle. Se tarvitsee Threema Libre -lisenssiavaimen, jonka voit ostaa Threema Shopista (shop.threema.ch)."),
+        ("Threesail is an unofficial Threema client for Sailfish OS. It needs a Threema Libre license key, which you can buy in the Threema Shop (shop.threema.ch).",
+         "Threesail on epävirallinen Threema-sovellus Sailfish OS:lle. Se tarvitsee Threema Libre -lisenssiavaimen, jonka voit ostaa Threema Shopista (shop.threema.ch)."),
     "threesea-la-license-key":
         ("License key",
          "Lisenssiavain"),
@@ -284,8 +284,8 @@ FI = {
         ("Export ID backup",
          "Vie tunnuksen varmuuskopio"),
     "threesea-la-startup-failed":
-        ("Threesea could not start",
-         "Threesean käynnistys epäonnistui"),
+        ("Threesail could not start",
+         "Threesailin käynnistys epäonnistui"),
     "threesea-la-location":
         ("Location",
          "Sijainti"),
@@ -320,8 +320,8 @@ FI = {
         ("Keep running in the background",
          "Pidä käynnissä taustalla"),
     "threesea-la-keep-running-description":
-        ("Threesea stays connected after you close it, so new messages arrive right away. After you turn on the phone, it connects once you open it. Uses more battery.",
-         "Threesea pysyy yhteydessä, vaikka suljet sen, joten uudet viestit tulevat heti. Kun käynnistät puhelimen, yhteys muodostuu vasta, kun avaat sovelluksen. Kuluttaa enemmän akkua."),
+        ("Threesail stays connected after you close it, so new messages arrive right away. After you turn on the phone, it connects once you open it. Uses more battery.",
+         "Threesail pysyy yhteydessä, vaikka suljet sen, joten uudet viestit tulevat heti. Kun käynnistät puhelimen, yhteys muodostuu vasta, kun avaat sovelluksen. Kuluttaa enemmän akkua."),
     "threesea-la-status-fs-established":
         ("Perfect Forward Secrecy is active for this chat.",
          "Perfect Forward Secrecy (PFS) on käytössä tässä keskustelussa."),
@@ -953,8 +953,8 @@ FI = {
         ("Lock the app",
          "Lukitse sovellus"),
     "threesea-la-lock-app-description":
-        ("Ask when Threesea starts, and when you come back to it after the time you choose. Private chats always ask.",
-         "Kysy, kun Threesea käynnistyy ja kun palaat siihen valitsemasi ajan jälkeen. Yksityiset keskustelut kysyvät aina."),
+        ("Ask when Threesail starts, and when you come back to it after the time you choose. Private chats always ask.",
+         "Kysy, kun Threesail käynnistyy ja kun palaat siihen valitsemasi ajan jälkeen. Yksityiset keskustelut kysyvät aina."),
     "threesea-la-lock-after":
         ("Lock",
          "Lukitse"),
@@ -983,8 +983,8 @@ FI = {
         ("Enter your PIN",
          "Syötä PIN-koodisi"),
     "threesea-la-locked-notification":
-        ("Threesea is locked",
-         "Threesea on lukittu"),
+        ("Threesail is locked",
+         "Threesail on lukittu"),
     "threesea-la-locked-notification-body":
         ("Open it and enter your PIN or passphrase to receive messages.",
          "Avaa se ja syötä PIN-koodisi tai tunnuslauseesi, jotta voit vastaanottaa viestejä."),
@@ -1392,8 +1392,8 @@ FI = {
         ("Save to Gallery",
          "Tallenna Galleriaan"),
     "threesea-la-auto-save-description":
-        ("Received photos and videos are also saved, unencrypted, to the Threesea folder in Pictures.",
-         "Vastaanotetut kuvat ja videot tallennetaan lisäksi salaamattomina Kuvat-kansion Threesea-kansioon."),
+        ("Received photos and videos are also saved, unencrypted, to the Threesail folder in Pictures.",
+         "Vastaanotetut kuvat ja videot tallennetaan lisäksi salaamattomina Kuvat-kansion Threesail-kansioon."),
     "threesea-se-storage":
         ("Storage",
          "Tallennustila"),
@@ -1461,8 +1461,8 @@ FI = {
         ("IPv6",
          "IPv6"),
     "threesea-la-ipv6-description":
-        ("Messages, files and calls use IPv6 where the network has it. Off: Threesea uses IPv4 for them.",
-         "Viestit, tiedostot ja puhelut käyttävät IPv6:ta, jos verkossa on se. Pois: Threesea käyttää niille IPv4:ää."),
+        ("Messages, files and calls use IPv6 where the network has it. Off: Threesail uses IPv4 for them.",
+         "Viestit, tiedostot ja puhelut käyttävät IPv6:ta, jos verkossa on se. Pois: Threesail käyttää niille IPv4:ää."),
     "threesea-la-error-not-gif":
         ("This picture is not a GIF.",
          "Tämä kuva ei ole GIF."),
@@ -1539,8 +1539,8 @@ FI = {
         ("Which emojis does the computer show?",
          "Mitkä emojit tietokone näyttää?"),
     "threesea-la-link-linking":
-        ("Linking. Keep Threesea open until the computer is ready.",
-         "Yhdistetään. Pidä Threesea auki, kunnes tietokone on valmis."),
+        ("Linking. Keep Threesail open until the computer is ready.",
+         "Yhdistetään. Pidä Threesail auki, kunnes tietokone on valmis."),
     "threesea-la-link-done":
         ("Threema for Desktop is linked.",
          "Threema Desktop on yhdistetty."),
@@ -1841,8 +1841,8 @@ FI = {
         ("Detailed",
          "Yksityiskohtainen"),
     "threesea-la-log-level-description":
-        ("How much Threesea logs, to help find the cause of a problem.",
-         "Kuinka paljon Threesea kirjaa lokiin ongelman syyn selvittämiseksi."),
+        ("How much Threesail logs, to help find the cause of a problem.",
+         "Kuinka paljon Threesail kirjaa lokiin ongelman syyn selvittämiseksi."),
     "threesea-se-disclaimer":
         ("Disclaimer",
          "Vastuuvapauslauseke"),
@@ -1850,11 +1850,11 @@ FI = {
         ("Made with Claude Code (Anthropic) and audited with OpenAI Codex, directed and tested by a human maintainer. A research and experimentation project.",
          "Tehty Claude Codella (Anthropic) ja auditoitu OpenAI Codexilla ihmisylläpitäjän ohjauksessa ja testaamana. Tutkimus- ja kokeiluprojekti."),
     "threesea-la-disclaimer-warranty":
-        ("AI makes mistakes, also in security-relevant code. There is no warranty: you use Threesea at your own risk.",
-         "Tekoäly tekee virheitä, myös tietoturvan kannalta olennaisessa koodissa. Takuuta ei ole: käytät Threeseaa omalla vastuullasi."),
+        ("AI makes mistakes, also in security-relevant code. There is no warranty: you use Threesail at your own risk.",
+         "Tekoäly tekee virheitä, myös tietoturvan kannalta olennaisessa koodissa. Takuuta ei ole: käytät Threesailia omalla vastuullasi."),
     "threesea-la-disclaimer-threema":
-        ("Unofficial: not affiliated with, endorsed or supported by Threema AG. Threema doesn't actively block third-party apps that play fair, as Threesea aims to, but that isn't a permission. Keep a backup of your ID.",
-         "Epävirallinen: ei sidoksissa Threema AG:hen eikä sen hyväksymä tai tukema. Threema ei aktiivisesti estä kolmannen osapuolen sovelluksia, jotka toimivat reilusti, kuten Threesea pyrkii toimimaan, mutta se ei ole lupa. Pidä tunnuksestasi varmuuskopio."),
+        ("Unofficial: not affiliated with, endorsed or supported by Threema AG. Threema doesn't actively block third-party apps that play fair, as Threesail aims to, but that isn't a permission. Keep a backup of your ID.",
+         "Epävirallinen: ei sidoksissa Threema AG:hen eikä sen hyväksymä tai tukema. Threema ei aktiivisesti estä kolmannen osapuolen sovelluksia, jotka toimivat reilusti, kuten Threesail pyrkii toimimaan, mutta se ei ole lupa. Pidä tunnuksestasi varmuuskopio."),
     "threesea-se-credits":
         ("Credits",
          "Kiitokset"),
@@ -1886,8 +1886,8 @@ FI = {
         ("The “AI generated” label is the European Commission's icon for AI-generated content.",
          "”AI generated” -merkintä on Euroopan komission kuvake tekoälyn tuottamalle sisällölle."),
     "threesea-la-update-notification":
-        ("Threesea %1 is available",
-         "Threesea %1 on saatavilla"),
+        ("Threesail %1 is available",
+         "Threesail %1 on saatavilla"),
     "threesea-la-update-notification-body":
         ("Tap for details and the download page.",
          "Napauta nähdäksesi tiedot ja lataussivun."),
@@ -1895,8 +1895,8 @@ FI = {
         ("Check for updates now",
          "Tarkista päivitykset nyt"),
     "threesea-la-keep-running-description-full":
-        ("Threesea starts when you turn on the phone and stays connected after you close it, so new messages arrive right away. Uses more battery.",
-         "Threesea käynnistyy, kun käynnistät puhelimen, ja pysyy yhteydessä sen sulkemisen jälkeen, joten uudet viestit saapuvat heti. Kuluttaa enemmän akkua."),
+        ("Threesail starts when you turn on the phone and stays connected after you close it, so new messages arrive right away. Uses more battery.",
+         "Threesail käynnistyy, kun käynnistät puhelimen, ja pysyy yhteydessä sen sulkemisen jälkeen, joten uudet viestit saapuvat heti. Kuluttaa enemmän akkua."),
     "threesea-se-updates":
         ("Updates",
          "Päivitykset"),
@@ -1904,8 +1904,8 @@ FI = {
         ("Check for updates",
          "Päivitystarkistus"),
     "threesea-la-update-check-description":
-        ("Once a day, Threesea asks GitHub whether a newer version has been released, and tells you. GitHub sees your IP address; nothing else about you is sent.",
-         "Kerran päivässä Threesea kysyy GitHubilta, onko uudempi versio julkaistu, ja kertoo sinulle. GitHub näkee IP-osoitteesi; muuta tietoa sinusta ei lähetetä."),
+        ("Once a day, Threesail asks GitHub whether a newer version has been released, and tells you. GitHub sees your IP address; nothing else about you is sent.",
+         "Kerran päivässä Threesail kysyy GitHubilta, onko uudempi versio julkaistu, ja kertoo sinulle. GitHub näkee IP-osoitteesi; muuta tietoa sinusta ei lähetetä."),
     "threesea-la-update-open":
         ("Open download page",
          "Avaa lataussivu"),
@@ -1919,8 +1919,8 @@ FI = {
         ("Check for updates?",
          "Tarkistetaanko päivitykset?"),
     "threesea-la-update-ask-text":
-        ("This version of Threesea comes from GitHub, so it isn't updated by a store. Once a day, Threesea can ask GitHub whether a newer version has been released and tell you; you install it yourself. GitHub sees your IP address; nothing else about you is sent. You can change this in Settings, Advanced.",
-         "Tämä Threesea-versio on peräisin GitHubista, joten mikään sovelluskauppa ei päivitä sitä. Threesea voi kerran päivässä kysyä GitHubista, onko uudempi versio julkaistu, ja kertoa siitä sinulle; asennat sen itse. GitHub näkee IP-osoitteesi; muuta sinusta ei lähetetä. Voit muuttaa tätä kohdassa Asetukset, Lisäasetukset."),
+        ("This version of Threesail comes from GitHub, so it isn't updated by a store. Once a day, Threesail can ask GitHub whether a newer version has been released and tell you; you install it yourself. GitHub sees your IP address; nothing else about you is sent. You can change this in Settings, Advanced.",
+         "Tämä Threesail-versio on peräisin GitHubista, joten mikään sovelluskauppa ei päivitä sitä. Threesail voi kerran päivässä kysyä GitHubista, onko uudempi versio julkaistu, ja kertoa siitä sinulle; asennat sen itse. GitHub näkee IP-osoitteesi; muuta sinusta ei lähetetä. Voit muuttaa tätä kohdassa Asetukset, Lisäasetukset."),
     "threesea-la-update-newest":
         ("Newest version",
          "Uusin versio"),
@@ -2172,8 +2172,8 @@ FI = {
         ("No entries",
          "Ei merkintöjä"),
     "threesea-la-log-empty-hint":
-        ("What Threesea logs appears here. Settings → Advanced sets how much that is.",
-         "Threesean lokiin kirjaamat tiedot näkyvät tässä. Kohdassa Asetukset → Lisäasetukset määritetään, kuinka paljon niitä on."),
+        ("What Threesail logs appears here. Settings → Advanced sets how much that is.",
+         "Threesailin lokiin kirjaamat tiedot näkyvät tässä. Kohdassa Asetukset → Lisäasetukset määritetään, kuinka paljon niitä on."),
     "threesea-se-encryption":
         ("Encryption",
          "Salaus"),
@@ -2379,17 +2379,17 @@ FI = {
         ("Add to favourite stickers",
          "Lisää tarrasuosikkeihin"),
     "threesea-la-license-notification":
-        ("Threesea is offline",
-         "Threesea on offline-tilassa"),
+        ("Threesail is offline",
+         "Threesail on offline-tilassa"),
     "threesea-la-license-notification-body":
-        ("Threema no longer accepts this license key. Open Threesea to check it.",
-         "Threema ei enää hyväksy tätä lisenssiavainta. Avaa Threesea tarkistaaksesi sen."),
+        ("Threema no longer accepts this license key. Open Threesail to check it.",
+         "Threema ei enää hyväksy tätä lisenssiavainta. Avaa Threesail tarkistaaksesi sen."),
     "threesea-he-license-key":
         ("License key",
          "Lisenssiavain"),
     "threesea-la-license-refused":
-        ("Threesea stays offline until a license key is accepted. Your chats stay on this device.",
-         "Threesea pysyy offline-tilassa, kunnes lisenssiavain hyväksytään. Keskustelusi säilyvät tällä laitteella."),
+        ("Threesail stays offline until a license key is accepted. Your chats stay on this device.",
+         "Threesail pysyy offline-tilassa, kunnes lisenssiavain hyväksytään. Keskustelusi säilyvät tällä laitteella."),
     "threesea-la-spam-reported":
         ("Reported to Threema as spam.",
          "Ilmoitettu Threemalle roskaviestiksi."),
@@ -2602,8 +2602,8 @@ FI = {
         ("No emoji found",
          "Emojeja ei löytynyt"),
     "threesea-la-upgrading-hint":
-        ("Updating the stored chats. This can take a moment; keep Threesea open.",
-         "Tallennettuja keskusteluja päivitetään. Tämä voi kestää hetken; pidä Threesea auki."),
+        ("Updating the stored chats. This can take a moment; keep Threesail open.",
+         "Tallennettuja keskusteluja päivitetään. Tämä voi kestää hetken; pidä Threesail auki."),
     "threesea-la-error-text-too-long":
         ("The text is too long. Shorten it and try again.",
          "Teksti on liian pitkä. Lyhennä sitä ja yritä uudelleen."),
@@ -2692,26 +2692,26 @@ FI = {
         ("Link to your Threema app",
          "Yhdistä Threema-sovellukseesi"),
     "threesea-la-link-setup-intro":
-        ("Threesea D works beside the Threema app you already use, with the same ID and chats, like Threema for Desktop. In that app, open Settings → Linked devices, tap Link device and scan this code.",
-         "Threesea D toimii jo käyttämäsi Threema-sovelluksen rinnalla samalla ID:llä ja samoilla keskusteluilla, kuten Threema Desktop. Avaa siinä sovelluksessa Asetukset → Yhdistetyt laitteet, napauta Yhdistä laite ja skannaa tämä koodi."),
+        ("Threesail D works beside the Threema app you already use, with the same ID and chats, like Threema for Desktop. In that app, open Settings → Linked devices, tap Link device and scan this code.",
+         "Threesail D toimii jo käyttämäsi Threema-sovelluksen rinnalla samalla ID:llä ja samoilla keskusteluilla, kuten Threema Desktop. Avaa siinä sovelluksessa Asetukset → Yhdistetyt laitteet, napauta Yhdistä laite ja skannaa tämä koodi."),
     "threesea-la-link-setup-verify":
-        ("Check that your Threema app shows these emojis and confirm them there. Keep Threesea D open until your chats are here.",
-         "Tarkista, että Threema-sovelluksesi näyttää nämä emojit, ja vahvista ne siellä. Pidä Threesea D auki, kunnes keskustelusi ovat täällä."),
+        ("Check that your Threema app shows these emojis and confirm them there. Keep Threesail D open until your chats are here.",
+         "Tarkista, että Threema-sovelluksesi näyttää nämä emojit, ja vahvista ne siellä. Pidä Threesail D auki, kunnes keskustelusi ovat täällä."),
     "threesea-bt-link-setup-again":
         ("Try again",
          "Yritä uudelleen"),
     "threesea-la-error-main-app-only":
-        ("Threesea D is a linked device: do this in your Threema app.",
-         "Threesea D on yhdistetty laite: tee tämä Threema-sovelluksessasi."),
+        ("Threesail D is a linked device: do this in your Threema app.",
+         "Threesail D on yhdistetty laite: tee tämä Threema-sovelluksessasi."),
     "threesea-la-error-linked-device-only":
         ("This is done only on a linked device.",
          "Tämä onnistuu vain yhdistetyllä laitteella."),
     "threesea-la-dropped-from-group":
-        ("Threesea D was removed from your ID's linked devices, so its data on this phone was deleted. To use it again, link it in your Threema app.",
-         "Threesea D poistettiin tunnuksesi yhdistetyistä laitteista, joten sen tiedot tästä puhelimesta poistettiin. Jos haluat käyttää sitä taas, yhdistä se Threema-sovelluksessasi."),
+        ("Threesail D was removed from your ID's linked devices, so its data on this phone was deleted. To use it again, link it in your Threema app.",
+         "Threesail D poistettiin tunnuksesi yhdistetyistä laitteista, joten sen tiedot tästä puhelimesta poistettiin. Jos haluat käyttää sitä taas, yhdistä se Threema-sovelluksessasi."),
     "threesea-la-dropped-from-group-notification":
-        ("Threesea D is no longer linked",
-         "Threesea D ei ole enää yhdistetty"),
+        ("Threesail D is no longer linked",
+         "Threesail D ei ole enää yhdistetty"),
     "threesea-me-remove-this-device":
         ("Remove this device",
          "Poista tämä laite"),
@@ -2719,38 +2719,38 @@ FI = {
         ("Removing this device",
          "Poistetaan tätä laitetta"),
     "threesea-la-remove-device-goes":
-        ("This removes Threesea D from your ID's linked devices and deletes your contacts, chats, media and settings from this device.",
-         "Tämä poistaa Threesea D:n tunnuksesi yhdistetyistä laitteista ja poistaa yhteystietosi, keskustelusi, mediasi ja asetuksesi tältä laitteelta."),
+        ("This removes Threesail D from your ID's linked devices and deletes your contacts, chats, media and settings from this device.",
+         "Tämä poistaa Threesail D:n tunnuksesi yhdistetyistä laitteista ja poistaa yhteystietosi, keskustelusi, mediasi ja asetuksesi tältä laitteelta."),
     "threesea-la-remove-device-stays":
-        ("Your ID, its chats and your other devices stay as they are in your Threema app. You can link Threesea D again later; messages from before that stay on your other devices.",
-         "Tunnuksesi, sen keskustelut ja muut laitteesi pysyvät ennallaan Threema-sovelluksessasi. Voit yhdistää Threesea D:n myöhemmin uudelleen; sitä aiemmat viestit jäävät muille laitteillesi."),
+        ("Your ID, its chats and your other devices stay as they are in your Threema app. You can link Threesail D again later; messages from before that stay on your other devices.",
+         "Tunnuksesi, sen keskustelut ja muut laitteesi pysyvät ennallaan Threema-sovelluksessasi. Voit yhdistää Threesail D:n myöhemmin uudelleen; sitä aiemmat viestit jäävät muille laitteillesi."),
     "threesea-la-remove-device-stays-files":
-        ("Pictures saved to the Threesea D folder in Pictures, and files you exported, stay on this device.",
-         "Kuvien Threesea D -kansioon tallennetut kuvat ja viemäsi tiedostot jäävät tälle laitteelle."),
+        ("Pictures saved to the Threesail D folder in Pictures, and files you exported, stay on this device.",
+         "Kuvien Threesail D -kansioon tallennetut kuvat ja viemäsi tiedostot jäävät tälle laitteelle."),
     "threesea-la-remove-device-understood":
         ("Remove this device and its data",
          "Poista tämä laite ja sen tiedot"),
     "threesea-la-remove-device-remains":
-        ("This phone could not reach the server, so Threesea D may still be listed as linked. Remove it in your Threema app under Linked devices.",
-         "Tämä puhelin ei tavoittanut palvelinta, joten Threesea D voi yhä näkyä yhdistettynä. Poista se Threema-sovelluksessasi kohdassa Yhdistetyt laitteet."),
+        ("This phone could not reach the server, so Threesail D may still be listed as linked. Remove it in your Threema app under Linked devices.",
+         "Tämä puhelin ei tavoittanut palvelinta, joten Threesail D voi yhä näkyä yhdistettynä. Poista se Threema-sovelluksessasi kohdassa Yhdistetyt laitteet."),
     "threesea-la-qr-main-app-only":
-        ("Threesea D is a linked device. Link Threema Web or Threema for Desktop, or use an ID backup, in your Threema app.",
-         "Threesea D on yhdistetty laite. Yhdistä Threema Web tai Threema for Desktop tai käytä tunnuksen varmuuskopiota Threema-sovelluksessasi."),
+        ("Threesail D is a linked device. Link Threema Web or Threema for Desktop, or use an ID backup, in your Threema app.",
+         "Threesail D on yhdistetty laite. Yhdistä Threema Web tai Threema for Desktop tai käytä tunnuksen varmuuskopiota Threema-sovelluksessasi."),
     "threesea-la-app-lock-about-linked":
-        ("With a lock you can also make chats private: they are hidden from the chat list and are opened from its bottom menu. If you forget the app lock's PIN or passphrase, the way back in is to delete Threesea D's data folder .local/share/org.threesea/harbour-threesea-d with the chats and media in it, restart the phone and link Threesea D again in your Threema app, where you remove its old entry under Linked devices. A passphrase for the stored data stays set: Threesea D asks for it first.",
-         "Lukon avulla voit myös tehdä keskusteluista yksityisiä: ne piilotetaan keskusteluluettelosta ja avataan sen alavalikosta. Jos unohdat sovelluslukon PIN-koodin tai tunnuslauseen, ainoa keino päästä takaisin sisään on poistaa Threesea D:n tietokansio .local/share/org.threesea/harbour-threesea-d siinä olevine keskusteluineen ja mediatiedostoineen, käynnistää puhelin uudelleen ja yhdistää Threesea D uudelleen Threema-sovelluksessasi, jossa poistat myös sen vanhan merkinnän kohdassa Yhdistetyt laitteet. Tallennettujen tietojen tunnuslause pysyy asetettuna: Threesea D kysyy sitä ensin."),
+        ("With a lock you can also make chats private: they are hidden from the chat list and are opened from its bottom menu. If you forget the app lock's PIN or passphrase, the way back in is to delete Threesail D's data folder .local/share/org.threesail/harbour-threesail-d with the chats and media in it, restart the phone and link Threesail D again in your Threema app, where you remove its old entry under Linked devices. A passphrase for the stored data stays set: Threesail D asks for it first.",
+         "Lukon avulla voit myös tehdä keskusteluista yksityisiä: ne piilotetaan keskusteluluettelosta ja avataan sen alavalikosta. Jos unohdat sovelluslukon PIN-koodin tai tunnuslauseen, ainoa keino päästä takaisin sisään on poistaa Threesail D:n tietokansio .local/share/org.threesail/harbour-threesail-d siinä olevine keskusteluineen ja mediatiedostoineen, käynnistää puhelin uudelleen ja yhdistää Threesail D uudelleen Threema-sovelluksessasi, jossa poistat myös sen vanhan merkinnän kohdassa Yhdistetyt laitteet. Tallennettujen tietojen tunnuslause pysyy asetettuna: Threesail D kysyy sitä ensin."),
     "threesea-la-data-passphrase-note-linked":
-        ("If you forget it, Threesea D can start fresh only without what it has stored on this phone, and is then linked again in your Threema app.",
-         "Jos unohdat sen, Threesea D voi aloittaa alusta vain ilman tähän puhelimeen tallentamiaan tietoja, ja se yhdistetään sitten uudelleen Threema-sovelluksessasi."),
+        ("If you forget it, Threesail D can start fresh only without what it has stored on this phone, and is then linked again in your Threema app.",
+         "Jos unohdat sen, Threesail D voi aloittaa alusta vain ilman tähän puhelimeen tallentamiaan tietoja, ja se yhdistetään sitten uudelleen Threema-sovelluksessasi."),
     "threesea-la-data-passphrase-about-linked":
-        ("Your messages are stored encrypted with a key that is kept encrypted with this passphrase. Threesea D asks for it every time it starts, also after restarting the phone or deleting its data folder, and only this passphrase opens it. It receives messages once it is entered. If you forget it, pull down where it is asked for to start fresh, without what Threesea D has stored on this phone, and link it again in your Threema app.",
-         "Viestisi tallennetaan salattuina avaimella, joka on salattu tällä tunnuslauseella. Threesea D kysyy sitä joka kerta käynnistyessään, myös puhelimen uudelleenkäynnistyksen tai datakansionsa poistamisen jälkeen, ja vain tämä tunnuslause avaa sen. Viestejä vastaanotetaan, kun se on syötetty. Jos unohdat sen, vedä alas kohdassa, jossa sitä kysytään, aloittaaksesi alusta ilman tietoja, jotka Threesea D on tallentanut tähän puhelimeen, ja yhdistä se uudelleen Threema-sovelluksessasi."),
+        ("Your messages are stored encrypted with a key that is kept encrypted with this passphrase. Threesail D asks for it every time it starts, also after restarting the phone or deleting its data folder, and only this passphrase opens it. It receives messages once it is entered. If you forget it, pull down where it is asked for to start fresh, without what Threesail D has stored on this phone, and link it again in your Threema app.",
+         "Viestisi tallennetaan salattuina avaimella, joka on salattu tällä tunnuslauseella. Threesail D kysyy sitä joka kerta käynnistyessään, myös puhelimen uudelleenkäynnistyksen tai datakansionsa poistamisen jälkeen, ja vain tämä tunnuslause avaa sen. Viestejä vastaanotetaan, kun se on syötetty. Jos unohdat sen, vedä alas kohdassa, jossa sitä kysytään, aloittaaksesi alusta ilman tietoja, jotka Threesail D on tallentanut tähän puhelimeen, ja yhdistä se uudelleen Threema-sovelluksessasi."),
     "threesea-la-start-fresh-goes-linked":
-        ("This deletes Threesea D's own data on this phone: chats, contacts, media and settings. Pictures saved to your folders stay.",
-         "Tämä poistaa Threesea D:n omat tiedot tästä puhelimesta: keskustelut, yhteystiedot, median ja asetukset. Kansioihisi tallennetut kuvat säilyvät."),
+        ("This deletes Threesail D's own data on this phone: chats, contacts, media and settings. Pictures saved to your folders stay.",
+         "Tämä poistaa Threesail D:n omat tiedot tästä puhelimesta: keskustelut, yhteystiedot, median ja asetukset. Kansioihisi tallennetut kuvat säilyvät."),
     "threesea-la-start-fresh-comes-back-linked":
-        ("You can then link Threesea D again in your Threema app. Messages from before that stay on your other devices.",
-         "Voit sen jälkeen yhdistää Threesea D:n uudelleen Threema-sovelluksessasi. Sitä aiemmat viestit jäävät muille laitteillesi."),
+        ("You can then link Threesail D again in your Threema app. Messages from before that stay on your other devices.",
+         "Voit sen jälkeen yhdistää Threesail D:n uudelleen Threema-sovelluksessasi. Sitä aiemmat viestit jäävät muille laitteillesi."),
     "threesea-la-start-fresh-listed-linked":
         ("Your Threema app still lists this device under Linked devices: remove it there.",
          "Threema-sovelluksesi näyttää tämän laitteen yhä kohdassa Yhdistetyt laitteet: poista se sieltä."),
@@ -2782,14 +2782,14 @@ FI = {
         ("Updating the stored chats needs more free space. Free some space; the chats stay as they were until then.",
          "Tallennettujen keskustelujen päivitys tarvitsee enemmän vapaata tilaa. Vapauta tilaa; keskustelut säilyvät ennallaan siihen asti."),
     "threesea-la-error-store-too-new":
-        ("This version of Threesea is older than your stored data. Install the newest version.",
-         "Tämä Threesean versio on tallennettuja tietojasi vanhempi. Asenna uusin versio."),
+        ("This version of Threesail is older than your stored data. Install the newest version.",
+         "Tämä Threesailin versio on tallennettuja tietojasi vanhempi. Asenna uusin versio."),
     "threesea-la-error-store-key":
-        ("The stored data could not be opened: the key does not fit, or the file is damaged. Threesea leaves the data as it is. It is worth closing Threesea and opening it again, then restarting the phone.",
-         "Tallennettuja tietoja ei voitu avata: avain ei sovi tai tiedosto on vioittunut. Threesea jättää tiedot ennalleen. Kannattaa sulkea Threesea ja avata se uudelleen ja sitten käynnistää puhelin uudelleen."),
+        ("The stored data could not be opened: the key does not fit, or the file is damaged. Threesail leaves the data as it is. It is worth closing Threesail and opening it again, then restarting the phone.",
+         "Tallennettuja tietoja ei voitu avata: avain ei sovi tai tiedosto on vioittunut. Threesail jättää tiedot ennalleen. Kannattaa sulkea Threesail ja avata se uudelleen ja sitten käynnistää puhelin uudelleen."),
     "threesea-la-error-store-damaged":
-        ("Part of the stored data could not be read. It may be damaged. Threesea leaves the data as it is. It is worth closing Threesea and opening it again, then restarting the phone.",
-         "Osaa tallennetuista tiedoista ei voitu lukea. Ne voivat olla vioittuneet. Threesea jättää tiedot ennalleen. Kannattaa sulkea Threesea ja avata se uudelleen ja sitten käynnistää puhelin uudelleen."),
+        ("Part of the stored data could not be read. It may be damaged. Threesail leaves the data as it is. It is worth closing Threesail and opening it again, then restarting the phone.",
+         "Osaa tallennetuista tiedoista ei voitu lukea. Ne voivat olla vioittuneet. Threesail jättää tiedot ennalleen. Kannattaa sulkea Threesail ja avata se uudelleen ja sitten käynnistää puhelin uudelleen."),
     "threesea-la-error-store-unreadable":
         ("The stored data could not be read. Check that the phone has free storage.",
          "Tallennettuja tietoja ei voitu lukea. Tarkista, että puhelimessa on vapaata tallennustilaa."),
@@ -2797,11 +2797,11 @@ FI = {
         ("The stored data could not be opened.",
          "Tallennettuja tietoja ei voitu avata."),
     "threesea-la-error-key-missing":
-        ("The key to the stored data was not found in the phone's key storage, so the data could not be opened. Threesea leaves the data as it is. It is worth closing Threesea and opening it again, then restarting the phone.",
-         "Tallennettujen tietojen avainta ei löytynyt puhelimen avainsäilöstä, joten tietoja ei voitu avata. Threesea jättää tiedot ennalleen. Kannattaa sulkea Threesea ja avata se uudelleen ja sitten käynnistää puhelin uudelleen."),
+        ("The key to the stored data was not found in the phone's key storage, so the data could not be opened. Threesail leaves the data as it is. It is worth closing Threesail and opening it again, then restarting the phone.",
+         "Tallennettujen tietojen avainta ei löytynyt puhelimen avainsäilöstä, joten tietoja ei voitu avata. Threesail jättää tiedot ennalleen. Kannattaa sulkea Threesail ja avata se uudelleen ja sitten käynnistää puhelin uudelleen."),
     "threesea-la-error-secrets":
-        ("Threesea could not get the key to its data from the phone's key storage. Allow the access if the phone asks for it.",
-         "Threesea ei saanut tietojensa avainta puhelimen avainsäilöstä. Salli käyttö, jos puhelin kysyy sitä."),
+        ("Threesail could not get the key to its data from the phone's key storage. Allow the access if the phone asks for it.",
+         "Threesail ei saanut tietojensa avainta puhelimen avainsäilöstä. Salli käyttö, jos puhelin kysyy sitä."),
     "threesea-la-error-internal-plain":
         ("Something went wrong.",
          "Jokin meni vikaan."),
@@ -2879,8 +2879,8 @@ FI = {
         ("The file could not be downloaded. It may no longer be on the server.",
          "Tiedostoa ei voitu ladata. Se ei ehkä ole enää palvelimella."),
     "threesea-la-send-in-turn-failed":
-        ("Threesea did not send everything",
-         "Threesea ei lähettänyt kaikkea"),
+        ("Threesail did not send everything",
+         "Threesail ei lähettänyt kaikkea"),
     "threesea-la-not-sent-to-chats":
         ("Not everything went to %n chat(s)",
          ("Kaikki ei mennyt perille %n keskusteluun",
@@ -2909,11 +2909,11 @@ FI = {
         ("Threema's server keeps closing the connection during login.",
          "Threeman palvelin sulkee yhteyden toistuvasti kirjautumisen aikana."),
     "threesea-la-reason-another-connection":
-        ("Another device keeps taking over this Threema ID. An ID works on one phone at a time, so Threesea tries again every 10 minutes.",
-         "Toinen laite ottaa toistuvasti tämän Threema-tunnuksen haltuunsa. Tunnus toimii yhdessä puhelimessa kerrallaan, joten Threesea yrittää uudelleen 10 minuutin välein."),
+        ("Another device keeps taking over this Threema ID. An ID works on one phone at a time, so Threesail tries again every 10 minutes.",
+         "Toinen laite ottaa toistuvasti tämän Threema-tunnuksen haltuunsa. Tunnus toimii yhdessä puhelimessa kerrallaan, joten Threesail yrittää uudelleen 10 minuutin välein."),
     "threesea-la-reason-mediator-version":
-        ("Threema's server for linked devices no longer accepts this version of Threesea.",
-         "Threeman yhdistettyjen laitteiden palvelin ei enää hyväksy tätä Threesean versiota."),
+        ("Threema's server for linked devices no longer accepts this version of Threesail.",
+         "Threeman yhdistettyjen laitteiden palvelin ei enää hyväksy tätä Threesailin versiota."),
     "threesea-la-reason-mediator-device-limit":
         ("Threema's server for linked devices turned this device away: this Threema ID has reached its limit of linked devices.",
          "Threeman yhdistettyjen laitteiden palvelin torjui tämän laitteen: tämä Threema-tunnus on saavuttanut yhdistettyjen laitteiden enimmäismäärän."),
@@ -2939,14 +2939,14 @@ FI = {
         ("Phone number confirmed",
          "Puhelinnumero vahvistettu"),
     "threesea-la-share-before-setup":
-        ("Set up Threesea first, then share this again",
-         "Ota Threesea ensin käyttöön ja jaa tämä sitten uudelleen"),
+        ("Set up Threesail first, then share this again",
+         "Ota Threesail ensin käyttöön ja jaa tämä sitten uudelleen"),
     "threesea-la-storage-problem-title":
         ("Saving messages failed",
          "Viestien tallennus epäonnistui"),
     "threesea-la-storage-problem-body":
-        ("Threesea can't write to its data, so new messages wait on the server, for a limited time. Check that this device has free storage. The log in Settings, Advanced has the error code.",
-         "Threesea ei pysty kirjoittamaan tietoihinsa, joten uudet viestit odottavat palvelimella rajoitetun ajan. Tarkista, että tällä laitteella on vapaata tallennustilaa. Virhekoodi löytyy lokista kohdasta Asetukset, Lisäasetukset."),
+        ("Threesail can't write to its data, so new messages wait on the server, for a limited time. Check that this device has free storage. The log in Settings, Advanced has the error code.",
+         "Threesail ei pysty kirjoittamaan tietoihinsa, joten uudet viestit odottavat palvelimella rajoitetun ajan. Tarkista, että tällä laitteella on vapaata tallennustilaa. Virhekoodi löytyy lokista kohdasta Asetukset, Lisäasetukset."),
     "threesea-la-web-connected-notification":
         ("Connected to Threema Web",
          "Yhdistetty Threema Webiin"),
@@ -2970,11 +2970,11 @@ FI = {
         ("Open it and enter your PIN or passphrase to send your reply.",
          "Avaa sovellus ja syötä PIN-koodisi tai tunnuslauseesi, jotta vastauksesi lähetetään."),
     "threesea-la-updated":
-        ("Threesea was updated",
-         "Threesea päivitettiin"),
+        ("Threesail was updated",
+         "Threesail päivitettiin"),
     "threesea-la-removed":
-        ("Threesea was removed from this device",
-         "Threesea poistettiin tältä laitteelta"),
+        ("Threesail was removed from this device",
+         "Threesail poistettiin tältä laitteelta"),
     "threesea-la-reply-not-sent":
         ("Your reply was not sent",
          "Vastaustasi ei lähetetty"),
@@ -2994,32 +2994,32 @@ FI = {
         ("Open it to receive messages again.",
          "Avaa sovellus, niin viestit saapuvat taas."),
     "threesea-la-reply-not-sent-ended-kept":
-        ("Threesea ended before sending it. Your text is kept as a draft in its chat.",
-         "Threesea sulkeutui ennen lähettämistä. Tekstisi on tallessa luonnoksena keskustelussaan."),
+        ("Threesail ended before sending it. Your text is kept as a draft in its chat.",
+         "Threesail sulkeutui ennen lähettämistä. Tekstisi on tallessa luonnoksena keskustelussaan."),
     "threesea-la-reply-not-sent-ended":
-        ("Threesea ended before sending it. Write it again in the chat.",
-         "Threesea sulkeutui ennen lähettämistä. Kirjoita se uudelleen keskusteluun."),
+        ("Threesail ended before sending it. Write it again in the chat.",
+         "Threesail sulkeutui ennen lähettämistä. Kirjoita se uudelleen keskusteluun."),
     "threesea-la-delete-data-linked-remain":
         ("This phone could not reach the server, so your linked devices stay linked to this ID.",
          "Tämä puhelin ei saanut yhteyttä palvelimeen, joten yhdistetyt laitteesi pysyvät yhdistettyinä tähän tunnukseen."),
     "threesea-la-reply-not-sent-body":
-        ("Threesea could not start. Open it to see why.",
-         "Threesea ei käynnistynyt. Avaa se nähdäksesi syyn."),
+        ("Threesail could not start. Open it to see why.",
+         "Threesail ei käynnistynyt. Avaa se nähdäksesi syyn."),
     "threesea-la-reply-not-sent-yet":
-        ("It is sent when you next open Threesea.",
-         "Se lähetetään, kun avaat Threesean seuraavan kerran."),
+        ("It is sent when you next open Threesail.",
+         "Se lähetetään, kun avaat Threesailin seuraavan kerran."),
     "threesea-la-reply-not-sent-kept":
         ("%1 Your text is kept as a draft in the chat.",
          "%1 Tekstisi on tallessa luonnoksena keskustelussa."),
     "threesea-la-reply-not-sent-late":
-        ("It reached Threesea too late. Write it again in the chat.",
-         "Se saapui Threesealle liian myöhään. Kirjoita se uudelleen keskusteluun."),
+        ("It reached Threesail too late. Write it again in the chat.",
+         "Se saapui Threesailille liian myöhään. Kirjoita se uudelleen keskusteluun."),
     "threesea-la-share-empty":
         ("What was shared holds nothing to send",
          "Jaetussa sisällössä ei ole mitään lähetettävää"),
     "threesea-la-share-own-files":
-        ("Files of Threesea's own were left out of what was shared",
-         "Threesean omat tiedostot jätettiin pois jaetusta sisällöstä"),
+        ("Files of Threesail's own were left out of what was shared",
+         "Threesailin omat tiedostot jätettiin pois jaetusta sisällöstä"),
     "threesea-la-call-route-failed":
         ("The sound could not be switched",
          "Ääntä ei voitu vaihtaa"),
@@ -3054,8 +3054,8 @@ FI = {
         ("Emoji search terms from threema-android (AGPL-3.0).",
          "Emojien hakusanat threema-androidista (AGPL-3.0)."),
     "threesea-la-license-copyright":
-        ("Copyright © 2026 the Threesea developers. libthreema and the code taken from threema-android: copyright Threema AG.",
-         "Copyright © 2026 Threesean kehittäjät. libthreema ja threema-androidista otettu koodi: copyright Threema AG."),
+        ("Copyright © 2026 the Threesail developers. libthreema and the code taken from threema-android: copyright Threema AG.",
+         "Copyright © 2026 Threesailin kehittäjät. libthreema ja threema-androidista otettu koodi: copyright Threema AG."),
     "threesea-la-license-source":
         ("Source code and bug reports: %1",
          "Lähdekoodi ja vikailmoitukset: %1"),
@@ -3069,8 +3069,8 @@ FI = {
         ("Adds this Threema ID to your contacts with the key from Threema's directory. To verify it, scan the QR code in the other person's app.",
          "Lisää tämän Threema-tunnuksen yhteystietoihisi Threeman hakemiston avaimella. Vahvista se skannaamalla QR-koodi toisen henkilön sovelluksesta."),
     "threesea-la-app-lock-about":
-        ("With a lock you can also make chats private: they are hidden from the chat list and are opened from its bottom menu. If you forget the app lock's PIN or passphrase, the way back in is to delete Threesea's data folder .local/share/org.threesea/harbour-threesea with the chats and media in it, restart the phone and restore from a backup. A passphrase for the stored data stays set: Threesea asks for it first.",
-         "Lukon avulla voit myös tehdä keskusteluista yksityisiä: ne piilotetaan keskusteluluettelosta ja avataan sen alavalikosta. Jos unohdat sovelluslukon PIN-koodin tai tunnuslauseen, ainoa keino päästä takaisin sisään on poistaa Threesean tietokansio .local/share/org.threesea/harbour-threesea siinä olevine keskusteluineen ja mediatiedostoineen, käynnistää puhelin uudelleen ja palauttaa tiedot varmuuskopiosta. Tallennettujen tietojen tunnuslause pysyy asetettuna: Threesea kysyy sitä ensin."),
+        ("With a lock you can also make chats private: they are hidden from the chat list and are opened from its bottom menu. If you forget the app lock's PIN or passphrase, the way back in is to delete Threesail's data folder .local/share/org.threesail/harbour-threesail with the chats and media in it, restart the phone and restore from a backup. A passphrase for the stored data stays set: Threesail asks for it first.",
+         "Lukon avulla voit myös tehdä keskusteluista yksityisiä: ne piilotetaan keskusteluluettelosta ja avataan sen alavalikosta. Jos unohdat sovelluslukon PIN-koodin tai tunnuslauseen, ainoa keino päästä takaisin sisään on poistaa Threesailin tietokansio .local/share/org.threesail/harbour-threesail siinä olevine keskusteluineen ja mediatiedostoineen, käynnistää puhelin uudelleen ja palauttaa tiedot varmuuskopiosta. Tallennettujen tietojen tunnuslause pysyy asetettuna: Threesail kysyy sitä ensin."),
     "threesea-la-call-interrupted":
         ("Connection interrupted…",
          "Yhteys katkesi…"),
@@ -3213,8 +3213,8 @@ FI = {
         ("Restore from Data backup",
          "Palauta tietojen varmuuskopiosta"),
     "threesea-la-restore-data-backup-intro":
-        ("Choose a Data backup from Threema for Android or Threesea and enter its password. It brings your ID, contacts, groups, chats and media. The password stays on this device.",
-         "Valitse Threema for Androidin tai Threesean tietojen varmuuskopio ja syötä sen salasana. Se palauttaa tunnuksesi, yhteystietosi, ryhmäsi, keskustelusi ja mediatiedostosi. Salasana pysyy tällä laitteella."),
+        ("Choose a Data backup from Threema for Android or Threesail and enter its password. It brings your ID, contacts, groups, chats and media. The password stays on this device.",
+         "Valitse Threema for Androidin tai Threesailin tietojen varmuuskopio ja syötä sen salasana. Se palauttaa tunnuksesi, yhteystietosi, ryhmäsi, keskustelusi ja mediatiedostosi. Salasana pysyy tällä laitteella."),
     "threesea-la-restore-one-phone":
         ("An ID works on one phone at a time: new messages go only to the phone that connected last.",
          "Tunnus toimii yhdessä puhelimessa kerrallaan: uudet viestit menevät vain puhelimeen, joka yhdisti viimeksi."),
@@ -3294,8 +3294,8 @@ FI = {
         ("Your ID itself is not revoked: you can restore it later from Threema Safe, an ID backup or a Data backup — without one of them, the ID is lost. Chats and media come back only from a Data backup.",
          "Itse tunnustasi ei mitätöidä: voit palauttaa sen myöhemmin Threema Safesta, tunnuksen varmuuskopiosta tai tietojen varmuuskopiosta – ilman jotakin niistä tunnus menetetään. Keskustelut ja media palautuvat vain tietojen varmuuskopiosta."),
     "threesea-la-delete-data-stays":
-        ("Pictures saved to the Threesea folder in Pictures, and backups and files you exported, stay on this device. A Threema Safe backup stays on the server.",
-         "Kuvat-kansion Threesea-kansioon tallennetut kuvat sekä viemäsi varmuuskopiot ja tiedostot jäävät tälle laitteelle. Threema Safe -varmuuskopio jää palvelimelle."),
+        ("Pictures saved to the Threesail folder in Pictures, and backups and files you exported, stay on this device. A Threema Safe backup stays on the server.",
+         "Kuvat-kansion Threesail-kansioon tallennetut kuvat sekä viemäsi varmuuskopiot ja tiedostot jäävät tälle laitteelle. Threema Safe -varmuuskopio jää palvelimelle."),
     "threesea-la-delete-data-linked":
         ("Your linked devices are removed from this ID first, which takes a connection. If this phone can't reach the server then, they stay linked and keep the ID.",
          "Yhdistetyt laitteesi poistetaan ensin tästä tunnuksesta, mihin tarvitaan yhteys. Jos tämä puhelin ei silloin saa yhteyttä palvelimeen, laitteet jäävät yhdistetyiksi ja säilyttävät tunnuksen."),
@@ -3378,8 +3378,8 @@ FI = {
         ("Text",
          "Teksti"),
     "threesea-la-data-passphrase-note":
-        ("If you forget it, Threesea can start fresh only without what it has stored on this phone. Your ID and chats can then come back from a backup, if you have one.",
-         "Jos unohdat sen, Threesea voi aloittaa alusta vain ilman tähän puhelimeen tallentamiaan tietoja. Tunnuksesi ja keskustelusi voidaan silloin palauttaa varmuuskopiosta, jos sinulla on sellainen."),
+        ("If you forget it, Threesail can start fresh only without what it has stored on this phone. Your ID and chats can then come back from a backup, if you have one.",
+         "Jos unohdat sen, Threesail voi aloittaa alusta vain ilman tähän puhelimeen tallentamiaan tietoja. Tunnuksesi ja keskustelusi voidaan silloin palauttaa varmuuskopiosta, jos sinulla on sellainen."),
     "threesea-me-try-again":
         ("Try again",
          "Yritä uudelleen"),
@@ -3644,8 +3644,8 @@ FI = {
         ("Not checked yet",
          "Ei vielä tarkistettu"),
     "threesea-la-data-passphrase-about":
-        ("Your messages are stored encrypted with a key that is kept encrypted with this passphrase. Threesea asks for it every time it starts, also after restarting the phone or deleting its data folder, and only this passphrase opens it. It receives messages once it is entered. If you forget it, pull down where it is asked for to start fresh, without what Threesea has stored on this phone: Threema Safe or an ID backup brings your ID back, a Data backup your chats.",
-         "Viestisi tallennetaan salattuina avaimella, joka on salattu tällä tunnuslauseella. Threesea kysyy sitä joka kerta käynnistyessään, myös puhelimen uudelleenkäynnistyksen tai datakansionsa poistamisen jälkeen, ja vain tämä tunnuslause avaa sen. Viestejä vastaanotetaan, kun se on syötetty. Jos unohdat sen, vedä alas kohdassa, jossa sitä kysytään, aloittaaksesi alusta ilman tietoja, jotka Threesea on tallentanut tähän puhelimeen: Threema Safe tai tunnuksen varmuuskopio palauttaa tunnuksesi, tietojen varmuuskopio keskustelusi."),
+        ("Your messages are stored encrypted with a key that is kept encrypted with this passphrase. Threesail asks for it every time it starts, also after restarting the phone or deleting its data folder, and only this passphrase opens it. It receives messages once it is entered. If you forget it, pull down where it is asked for to start fresh, without what Threesail has stored on this phone: Threema Safe or an ID backup brings your ID back, a Data backup your chats.",
+         "Viestisi tallennetaan salattuina avaimella, joka on salattu tällä tunnuslauseella. Threesail kysyy sitä joka kerta käynnistyessään, myös puhelimen uudelleenkäynnistyksen tai datakansionsa poistamisen jälkeen, ja vain tämä tunnuslause avaa sen. Viestejä vastaanotetaan, kun se on syötetty. Jos unohdat sen, vedä alas kohdassa, jossa sitä kysytään, aloittaaksesi alusta ilman tietoja, jotka Threesail on tallentanut tähän puhelimeen: Threema Safe tai tunnuksen varmuuskopio palauttaa tunnuksesi, tietojen varmuuskopio keskustelusi."),
     "threesea-la-web-pair-grants":
         ("This code connects a browser to your Threema ID. That browser can read your contacts and chats and send messages in your name.",
          "Tämä koodi yhdistää selaimen Threema-tunnukseesi. Selain voi lukea yhteystietojasi ja keskustelujasi sekä lähettää viestejä sinun nimissäsi."),
@@ -3716,8 +3716,8 @@ FI = {
         ("Removing the ID did not finish",
          "Tunnuksen poisto ei valmistunut"),
     "threesea-la-removal-stuck-hint":
-        ("Pull down to try again, or close Threesea and open it again (%1).",
-         "Yritä uudelleen vetämällä alas tai sulje Threesea ja avaa se uudelleen (%1)."),
+        ("Pull down to try again, or close Threesail and open it again (%1).",
+         "Yritä uudelleen vetämällä alas tai sulje Threesail ja avaa se uudelleen (%1)."),
     "threesea-he-enter-data-passphrase":
         ("Enter the passphrase of your stored data",
          "Syötä tallennettujen tietojesi tunnuslause"),
@@ -3734,14 +3734,14 @@ FI = {
         ("This picture keeps what its file says about it",
          "Tämä kuva säilyttää tiedostonsa sisältämät tiedot itsestään"),
     "threesea-la-video-keeps-metadata-description":
-        ("Threesea can't remove the metadata of this file. It can hold where and when the video was made and on what device, and the recipient gets all of it, along with the file's name: %1. Sent as it is, it goes out as a plain file.",
-         "Threesea ei voi poistaa tämän tiedoston metatietoja. Ne voivat kertoa, missä, milloin ja millä laitteella video on tehty, ja vastaanottaja saa ne kaikki sekä tiedoston nimen: %1. Sellaisenaan lähetettynä se lähtee tavallisena tiedostona."),
+        ("Threesail can't remove the metadata of this file. It can hold where and when the video was made and on what device, and the recipient gets all of it, along with the file's name: %1. Sent as it is, it goes out as a plain file.",
+         "Threesail ei voi poistaa tämän tiedoston metatietoja. Ne voivat kertoa, missä, milloin ja millä laitteella video on tehty, ja vastaanottaja saa ne kaikki sekä tiedoston nimen: %1. Sellaisenaan lähetettynä se lähtee tavallisena tiedostona."),
     "threesea-la-picture-keeps-metadata-description":
-        ("Threesea can't remove the metadata of this file. It can hold where and when the picture was made and on what device, and the recipient gets all of it, along with the file's name: %1. Sent as it is, it goes out as a plain file.",
-         "Threesea ei voi poistaa tämän tiedoston metatietoja. Ne voivat kertoa, missä, milloin ja millä laitteella kuva on otettu, ja vastaanottaja saa ne kaikki sekä tiedoston nimen: %1. Sellaisenaan lähetettynä se lähtee tavallisena tiedostona."),
+        ("Threesail can't remove the metadata of this file. It can hold where and when the picture was made and on what device, and the recipient gets all of it, along with the file's name: %1. Sent as it is, it goes out as a plain file.",
+         "Threesail ei voi poistaa tämän tiedoston metatietoja. Ne voivat kertoa, missä, milloin ja millä laitteella kuva on otettu, ja vastaanottaja saa ne kaikki sekä tiedoston nimen: %1. Sellaisenaan lähetettynä se lähtee tavallisena tiedostona."),
     "threesea-la-ended-early":
-        ("Threesea ended before it was done",
-         "Threesea sulkeutui ennen kuin oli valmis"),
+        ("Threesail ended before it was done",
+         "Threesail sulkeutui ennen kuin oli valmis"),
     "threesea-la-ended-early-body":
         ("Your last files or draft did not reach the chat. Add them again there.",
          "Viimeisimmät tiedostosi tai luonnoksesi eivät päätyneet keskusteluun. Lisää ne sinne uudelleen."),
@@ -3791,8 +3791,8 @@ FI = {
         ("Start fresh",
          "Aloita alusta"),
     "threesea-la-start-fresh-goes":
-        ("This deletes Threesea's own data on this phone: chats, contacts, media, settings and your Threema ID. Backups and pictures saved to your folders stay.",
-         "Tämä poistaa Threesean omat tiedot tästä puhelimesta: keskustelut, yhteystiedot, median, asetukset ja Threema-tunnuksesi. Varmuuskopiot ja kansioihisi tallennetut kuvat säilyvät."),
+        ("This deletes Threesail's own data on this phone: chats, contacts, media, settings and your Threema ID. Backups and pictures saved to your folders stay.",
+         "Tämä poistaa Threesailin omat tiedot tästä puhelimesta: keskustelut, yhteystiedot, median, asetukset ja Threema-tunnuksesi. Varmuuskopiot ja kansioihisi tallennetut kuvat säilyvät."),
     "threesea-la-start-fresh-comes-back":
         ("You can then restore your ID from Threema Safe, an ID backup or a Data backup, and your chats from a Data backup. Without one of them, the ID is lost.",
          "Voit sen jälkeen palauttaa tunnuksesi Threema Safesta, tunnuksen varmuuskopiosta tai tietojen varmuuskopiosta, ja keskustelusi tietojen varmuuskopiosta. Ilman jotakin niistä tunnus menetetään."),
@@ -3821,11 +3821,11 @@ FI = {
         ("Map data © OpenMapTiles © OpenStreetMap contributors (ODbL), from Threema's map server.",
          "Karttatiedot © OpenMapTiles © OpenStreetMap-tekijät (ODbL), Threeman karttapalvelimelta."),
     "threesea-la-key-confirmation-notification":
-        ("Threesea is waiting for your OK",
-         "Threesea odottaa vahvistustasi"),
+        ("Threesail is waiting for your OK",
+         "Threesail odottaa vahvistustasi"),
     "threesea-la-key-confirmation-notification-body":
-        ("After a restart the phone asks once whether Threesea may read the key to its data. Confirm that to receive messages.",
-         "Uudelleenkäynnistyksen jälkeen puhelin kysyy kerran, saako Threesea lukea tietojensa avaimen. Vahvista se, jotta voit vastaanottaa viestejä."),
+        ("After a restart the phone asks once whether Threesail may read the key to its data. Confirm that to receive messages.",
+         "Uudelleenkäynnistyksen jälkeen puhelin kysyy kerran, saako Threesail lukea tietojensa avaimen. Vahvista se, jotta voit vastaanottaa viestejä."),
     "threesea-la-starting-video-call":
         ("Starting video call",
          "Aloitetaan videopuhelu"),
@@ -3936,10 +3936,10 @@ def fill(path, table, plurals_only=False):
     return missing, stale
 
 
-PATH = "translations/harbour-threesea-fi.ts"
+PATH = "translations/harbour-threesail-fi.ts"
 if not os.path.exists(PATH):
     # First run: start from the base file (lupdate keeps it up to date after that).
-    base = ET.parse("translations/harbour-threesea.ts")
+    base = ET.parse("translations/harbour-threesail.ts")
     base.getroot().set("language", "fi")
     base.write(PATH, encoding="utf-8")
 missing, stale = fill(PATH, FI)

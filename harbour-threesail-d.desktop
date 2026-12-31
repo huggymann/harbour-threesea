@@ -1,16 +1,17 @@
 [Desktop Entry]
 Type=Application
 X-Nemo-Application-Type=silica-qt5
-Icon=harbour-threesea
-Exec=harbour-threesea
-Name=Threesea
-Comment=Unofficial Threema client
-# Launch through D-Bus: if Threesea is still running without a window (it keeps the chat
+Icon=harbour-threesail-d
+Exec=harbour-threesail-d
+Name=Threesail D
+Comment=Unofficial Threema client, linked to the main app on another device
+# Threesea D (ADR 0042), a linked device; otherwise as harbour-threesail.desktop.
+# Launch through D-Bus: if Threesea D is still running without a window (it keeps the chat
 # connection), the launcher asks it to show its window instead of trying to start it again.
-X-Maemo-Service=org.threesea.harbour-threesea
+X-Maemo-Service=org.threesail.harbour-threesail-d
 X-Maemo-Object-Path=/
-X-Maemo-Method=org.threesea.harbourthreesea.activate
-# Threema links (threema://…, https://threema.id/…, https://go.threema.ch/…) open in Threesea:
+X-Maemo-Method=org.threesail.harbourthreesail.activate
+# Threema links (threema://…, https://threema.id/…, https://go.threema.ch/…) open in Threesea D:
 # libcontentaction calls activate(as) with the URL.
 MimeType=x-scheme-handler/threema;x-url-handler/threema.id;x-url-handler/go.threema.ch;
 # "Share" from other apps (Sailfish.Share's app share methods): D-Bus object /share/threesea.
@@ -31,6 +32,6 @@ SupportsMultipleFiles=false
 [X-Sailjail]
 # The Full flavour appends Sensors (voice messages at the ear; not Harbour-allowed, spec).
 Permissions=Internet;Secrets;Pictures;Videos;Music;Documents;Downloads;RemovableMedia;MediaIndexing;Microphone;Camera;Contacts;Location
-OrganizationName=org.threesea
-ApplicationName=harbour-threesea
-ExecDBus=harbour-threesea
+OrganizationName=org.threesail
+ApplicationName=harbour-threesail-d
+ExecDBus=harbour-threesail-d

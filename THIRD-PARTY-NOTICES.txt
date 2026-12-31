@@ -1,8 +1,8 @@
-Threesea: third-party notices
+Threesail: third-party notices
 
-Threesea is free software under the GNU Affero General Public License, version 3
+Threesail is free software under the GNU Affero General Public License, version 3
 (AGPL-3.0-only), in the file LICENSE next to this one. Its source code:
-https://github.com/huggymann/harbour-threesea
+https://github.com/huggymann/threesail
 It contains libthreema and code adapted from threema-android, both by Threema AG
 (https://github.com/threema-ch/threema-android), under the same licence.
 
@@ -567,11 +567,11 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
 ==============================================================================
-The map renderer, bundled under /usr/share/harbour-threesea/lib. Its exact source:
+The map renderer, bundled under /usr/share/harbour-threesail/lib. Its exact source:
 https://github.com/rinigus/pkg-maplibre-gl-native at 3.0.0+git2 (b0f203d517135c60c30ca99c6e8c2e0a5af5b4d1)
 with its submodules (maplibre-native-qt, maplibre-native), and
 https://github.com/rinigus/mapbox-gl-qml at 3.2.2 (79e0cccea5720b6937c39ce33dc7159df63225fa),
-with harbour-threesea's patches to both in its source repository, scripts/maplibre/patches,
+with harbour-threesail's patches to both in its source repository, scripts/maplibre/patches,
 built by scripts/maplibre/build.sh.
 
 ----------------------------------------------------------------------

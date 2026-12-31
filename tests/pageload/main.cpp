@@ -116,12 +116,12 @@ int main(int argc, char **argv)
         app.installTranslator(&texts);
     }
 
-    qmlRegisterType<JsonListModel>("harbour.threesea", 1, 0, "JsonListModel");
-    qmlRegisterType<ListFilter>("harbour.threesea", 1, 0, "ListFilter");
-    qmlRegisterType<EnterKeyFilter>("harbour.threesea", 1, 0, "EnterKeyFilter");
-    qmlRegisterType<EmojiHighlighter>("harbour.threesea", 1, 0, "EmojiHighlighter");
-    qmlRegisterType(QUrl::fromLocalFile(dir + QStringLiteral("/fakes/AnimatedMedia.qml")), "harbour.threesea", 1, 0, "AnimatedMedia");
-    qmlRegisterType(QUrl::fromLocalFile(dir + QStringLiteral("/fakes/CallVideo.qml")), "harbour.threesea", 1, 0, "CallVideo");
+    qmlRegisterType<JsonListModel>("harbour.threesail", 1, 0, "JsonListModel");
+    qmlRegisterType<ListFilter>("harbour.threesail", 1, 0, "ListFilter");
+    qmlRegisterType<EnterKeyFilter>("harbour.threesail", 1, 0, "EnterKeyFilter");
+    qmlRegisterType<EmojiHighlighter>("harbour.threesail", 1, 0, "EmojiHighlighter");
+    qmlRegisterType(QUrl::fromLocalFile(dir + QStringLiteral("/fakes/AnimatedMedia.qml")), "harbour.threesail", 1, 0, "AnimatedMedia");
+    qmlRegisterType(QUrl::fromLocalFile(dir + QStringLiteral("/fakes/CallVideo.qml")), "harbour.threesail", 1, 0, "CallVideo");
 
     QQmlApplicationEngine engine;
     engine.addImageProvider(QStringLiteral("threesea"), new AnyImage);
@@ -149,7 +149,7 @@ int main(int argc, char **argv)
 
     // The bundled map renderer's QML module, laid out as in the package (scripts/test-pages.sh).
     engine.addImportPath(dir + QStringLiteral("/lib/qml"));
-    engine.load(QUrl::fromLocalFile(dir + QStringLiteral("/qml/harbour-threesea.qml")));
+    engine.load(QUrl::fromLocalFile(dir + QStringLiteral("/qml/harbour-threesail.qml")));
     if (engine.rootObjects().isEmpty()) {
         return 2;
     }

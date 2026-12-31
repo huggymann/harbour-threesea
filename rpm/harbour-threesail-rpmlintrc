@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # rpmlint's known noise for this package (the Jolla Store's own check, rpmvalidation, passes).
 from Config import *
-# The map renderer's libraries, private under /usr/share/harbour-threesea/lib like Pure Maps' (ADR
+# The map renderer's libraries, private under /usr/share/harbour-threesail/lib like Pure Maps' (ADR
 # 0032): Harbour wants them there, unregistered with ldconfig and not as a library package.
 addFilter("arch-dependent-file-in-usr-share")
 addFilter("library-without-ldconfig-postin")

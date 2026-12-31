@@ -8,7 +8,7 @@ Note per step: OK, or what you saw or heard. A screenshot helps for the screens;
 line of the log is often enough (Settings → Advanced → View log → "Save support package" writes
 it to Downloads). The log never holds message text.
 
-Install the fresh **Full** RPM: `devel-su pkcon install-local harbour-threesea-…-full.rpm`.
+Install the fresh **Full** RPM: `devel-su pkcon install-local harbour-threesail-…-full.rpm`.
 (Lite has no sensor permission and no GStreamer, so at-the-ear playback and video scaling are
 not in it at all — that is on purpose.)
 
@@ -87,7 +87,7 @@ Settings → Media & storage → Video size: "Small (480 px)".
      `video scaling: no H.264 encoder on this system` if the phone has none (then videos are
      sent unchanged, which is the intended fallback).
 2. Send a video taken in the app (attachment menu → camera) with "Medium (848 px)".
-   - Expect: the same, and no leftover files: `ls ~/.cache/org.threesea/harbour-threesea/capture`
+   - Expect: the same, and no leftover files: `ls ~/.cache/org.threesail/harbour-threesail/capture`
      is empty after sending.
 3. Set it back to "Original size" and send once more.
    - Expect: the same size as in the Gallery (the video itself isn't re-encoded; its metadata goes).
@@ -391,7 +391,7 @@ Lock screen icon: lock the phone, send two messages to one chat within 30 second
      Expect: the app starts without a window, the reply is sent, the chat is read.
    - Both from the lock screen of a locked phone.
      Expect: the same after unlocking.
-   - With a notification showing, end the app (`pkill harbour-threesea` over SSH) and open it
+   - With a notification showing, end the app (`pkill harbour-threesail` over SSH) and open it
      again, leave it running in the background, wait more than 12 hours, then Reply from that
      notification.
      Expect: the reply is sent.
@@ -416,7 +416,7 @@ Lock screen icon: lock the phone, send two messages to one chat within 30 second
      Expect: the chat's text is gone within about 30 seconds.
    - Keep running off, app lock on: close the window with a notification showing.
      Expect: its text is gone from Events too.
-   - "Encrypt stored data" on, a notification showing: `pkill -9 harbour-threesea`, then start it.
+   - "Encrypt stored data" on, a notification showing: `pkill -9 harbour-threesail`, then start it.
      Expect: before the passphrase, name and text are gone from Events; "Threesea is locked" stands
      for them. After a restart of the phone nothing can do this until the app is started, so the
      last text stays until then.
@@ -424,7 +424,7 @@ Lock screen icon: lock the phone, send two messages to one chat within 30 second
      unlocking the phone.
      Expect: "Threesea is locked" says that the reply waits, its text is in the chat's draft in the
      chat list; it goes out after the PIN and leaves the draft.
-   - The same, then `pkill harbour-threesea` (and again with `-9`) before the PIN, then start it.
+   - The same, then `pkill harbour-threesail` (and again with `-9`) before the PIN, then start it.
      Expect: "Your reply was not sent", its text in the chat's draft. With "Encrypt stored data"
      before the passphrase the same notice, without a draft. No "to send your reply" stays behind,
      and nothing goes out.
@@ -510,7 +510,7 @@ device; what is left here is the real cover, the real window manager and the rea
    - Expect: coming back, the chat is closed.
 9. A forgotten PIN, the way the app lock page and the README describe it, on a test ID with a
    backup, in both flavours. Lock on with a PIN, close the window, then in a terminal
-   `rm -rf ~/.local/share/org.threesea/harbour-threesea`, and open the app again before restarting.
+   `rm -rf ~/.local/share/org.threesail/harbour-threesail`, and open the app again before restarting.
    - Expect: the same lock page (the process is still running). This is why the restart is a step.
    Now restart the phone and open the app.
    - Expect: the license page, no lock; in Full the login service has started the app in the
@@ -692,7 +692,7 @@ Full, unless it says otherwise. With a second phone calling.
    - Expect: the sound stays where it is; only the speaker button moves it (user decision
      2026-11-10: no automatism. Until then a camera coming on moved the call to the loudspeaker).
 10. After a call on the loudspeaker: make a normal phone call; and once kill the process during such
-    a call first (`pkill -9 harbour-threesea`), play some music, then start the app again.
+    a call first (`pkill -9 harbour-threesail`), play some music, then start the app again.
     - Expect: the phone call is on the earpiece. After the kill the music is on the loudspeaker
       also with a headset in, until the app has started again (it takes its preference back; the
       log says so). Say if it stays there after that.
@@ -761,7 +761,7 @@ Voice recording:
    - Expect: the microphone is free for the call. If the call only took the focus, back in the
      chat "Recording stopped. Send it or discard it."; if it left the app (the cover showed, or the
      display went off), "Recording stopped and discarded", and
-     `ls ~/.cache/org.threesea/harbour-threesea/` shows no `voice-recording.m4a`. Nothing is sent
+     `ls ~/.cache/org.threesail/harbour-threesail/` shows no `voice-recording.m4a`. Nothing is sent
      by itself; the bar still records if the call took no focus.
 5. Record, then close the window (Full), or let the app lock engage.
    - Expect: the microphone is free at once (Jolla's Voice Recorder can record) and no message goes
@@ -794,7 +794,7 @@ Camera and QR scanner:
     - Expect: the page doesn't go while recording; the shutter stops it and attaches the video.
 11. Record a video and go to the home screen.
     - Expect: back in the app the viewfinder shows, "Recording stopped and discarded" comes up, and
-      `ls ~/.cache/org.threesea/harbour-threesea/capture` is empty.
+      `ls ~/.cache/org.threesail/harbour-threesail/capture` is empty.
 12. Leave a video running without touching the phone for two minutes.
     - Expect: the screen stays on and the video is complete.
 13. Take a photo, tap send and go straight back to the chat list; the same with a video.
@@ -1534,7 +1534,7 @@ Needs a watch paired through Amazfish. Settings → Notifications → "Pictures 
    - Expect: each time the file is gone at once; the watch shows no picture for the text.
 3. A photo in a private chat; a photo with "Show message content" off; the setting off.
    - Expect: no file.
-4. Kill the app (`pkill -9 harbour-threesea`) with a picture's notification shown, start it again.
+4. Kill the app (`pkill -9 harbour-threesail`) with a picture's notification shown, start it again.
    - Expect: the file is there until the start, then gone.
 
 # Added 2026-11-29 (sending stickers, issue #38)
@@ -1636,6 +1636,6 @@ carry no content.
    - Expect: `voice message: AAC encoding failed, sending MP3: …`, the message arrives as MP3
      (`audio/mpeg` in the details), and the app does not hang or crash.
 10. No plaintext on the flash: while a long message is being prepared, `ls -la
-    ~/.cache/org.threesea/harbour-threesea/` and `ls /tmp /dev/shm`.
+    ~/.cache/org.threesail/harbour-threesail/` and `ls /tmp /dev/shm`.
     - Expect: no voice file anywhere (the memfd is in memory only; `ls -l /proc/$(pidof
-      harbour-threesea)/fd` shows it as `/memfd:threesea-voice (deleted)` while it runs).
+      harbour-threesail)/fd` shows it as `/memfd:threesea-voice (deleted)` while it runs).

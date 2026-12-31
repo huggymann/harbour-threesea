@@ -1,4 +1,4 @@
-# Android → harbour-threesea mapping
+# Android → harbour-threesail mapping
 
 Upstream paths are relative to `third_party/threema-android`. "lt" = provided by libthreema
 (`domain/libthreema/lib/src`). Status: ✅ done · 🔨 in progress · ⏳ planned.
@@ -45,10 +45,10 @@ Upstream paths are relative to `third_party/threema-android`. "lt" = provided by
 | Distribution lists | `services/DistributionListServiceImpl.java` | — | `core::distribution_lists`, `qml/pages/DistributionListPage.qml` | ✅ |
 | Polls | `services/poll/PollServiceImpl.java`, `poll/` | lt messages | `core::polls`, `qml/pages/PollPage.qml`, `PollResultsPage.qml`, `CreatePollDialog.qml` | ✅ |
 | Reactions | `emojireactions/`, `MessageServiceImpl` (legacy thumbs for old clients) | lt messages | `core::reactions`, chips and "Reactions" in `MessageDetailsPage.qml` | ✅ |
-| Reaction notifications (6.6.1) | `services/notification/ConversationReactionNotification.kt`, `NotificationServiceImpl.showEmojiReactionNotification`, `notifications/ConversationNotificationUpdaterMonitor.kt`, `Incoming{Contact,Group}ReactionMessageTask.handleNotification`, the two preferences in `preference_notifications.xml` | — | `core::reactions::ReactionNews` and the `reaction` event (`core::providers`, `core::groups`); the notification itself in `qml/harbour-threesea.qml` (`reactionArrived`), the switches in `NotificationSettingsPage.qml`, tap over D-Bus `openMessage` | ✅ |
+| Reaction notifications (6.6.1) | `services/notification/ConversationReactionNotification.kt`, `NotificationServiceImpl.showEmojiReactionNotification`, `notifications/ConversationNotificationUpdaterMonitor.kt`, `Incoming{Contact,Group}ReactionMessageTask.handleNotification`, the two preferences in `preference_notifications.xml` | — | `core::reactions::ReactionNews` and the `reaction` event (`core::providers`, `core::groups`); the notification itself in `qml/harbour-threesail.qml` (`reactionArrived`), the switches in `NotificationSettingsPage.qml`, tap over D-Bus `openMessage` | ✅ |
 | Profile pictures | `services/AvatarService.java`, `ProfilePictureRecipientsServiceImpl.java`, `profilepicture/` | — | `core::profile_pictures`, `qml/components/PictureChooser.qml`; one gate for showing them (ADR 0023), asked for after a restore (ADR 0026) | ✅ |
 | App lock and private chats | `applock/`, `services/LockAppServiceImpl.kt`, `pinlock/` | — | `core::applock`, `qml/pages/AppLockPage.qml`, `UnlockPage.qml`, `PinSetupPage.qml` (ADR 0009) | ✅ |
-| Notifications | `services/notification/` (`NotificationServiceImpl.kt`, `NotificationActionService.kt`) | — | `core::chat_notifications`, `qml/harbour-threesea.qml` and `qml/components/NotificationActions.js` (Nemo.Notifications) with actions over D-Bus (`bridge/dbusinterface.cpp`, per-chat tokens) | ✅ |
+| Notifications | `services/notification/` (`NotificationServiceImpl.kt`, `NotificationActionService.kt`) | — | `core::chat_notifications`, `qml/harbour-threesail.qml` and `qml/components/NotificationActions.js` (Nemo.Notifications) with actions over D-Bus (`bridge/dbusinterface.cpp`, per-chat tokens) | ✅ |
 | Chat export | `backuprestore/ExportConversationServiceImpl.java` | — | `core::app_chat_export`, `qml/pages/ExportChatDialog.qml` | ✅ |
 | Group calls | `voip/groupcall/` | lt call messages | `core::group_calls`, `core::app_group_calls`, `core::group_call_frames`, `core::group_call_sdp`; media `bridge/groupcallengine`, `bridge/groupcallmanager`; `qml/pages/GroupCallPage.qml` (ADR 0012, `docs/research/group-calls.md`) | ✅ (Full; phone tests pending) |
 | Threema Web | `webclient/` | — | `core::web` (SaltyRTC, chunks, images), `core::app_web*`, `qml/pages/settings/WebSessionsPage.qml` (ADR 0013, `docs/research/threema-web.md`) | ✅ |

@@ -93,7 +93,7 @@ Page {
     function refusal(code, fromPicture) {
         // Threesea D (ADR 0042) is a linked device: these codes are for the main app.
         if (backend.linked && (code.kind === "web" || code.kind === "device" || code.kind === "idBackup")) {
-            //% "Threesea D is a linked device. Link Threema Web or Threema for Desktop, or use an ID backup, in your Threema app."
+            //% "Threesail D is a linked device. Link Threema Web or Threema for Desktop, or use an ID backup, in your Threema app."
             return qsTrId("threesea-la-qr-main-app-only")
         }
         if (idBackup) {

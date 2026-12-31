@@ -1,6 +1,6 @@
 # Security
 
-Threesea handles private keys, messages and a paid license, so security reports are very
+Threesail handles private keys, messages and a paid license, so security reports are very
 welcome. Please read the [disclaimer](README.md#disclaimer--please-read) first: this is an
 experimental, AI-assisted project without warranty.
 
@@ -22,8 +22,8 @@ This is a spare-time project: replies may take a few days. Fixes go into a new r
 - In scope: this repository (the Rust core, the Qt bridge, the QML app, the build and release
   scripts), including our changes to the vendored `third_party/libthreema`.
 - Out of scope here: Threema's own apps, servers and protocols, and the unmodified upstream
-  code. Report those to [Threema](https://threema.ch/en/contact) instead. Threesea is not made by
-  or affiliated with Threema AG, so please don't send Threesea issues to them.
+  code. Report those to [Threema](https://threema.ch/en/contact) instead. Threesail is not made by
+  or affiliated with Threema AG, so please don't send Threesail issues to them.
 
 ## Reviews so far
 
@@ -44,10 +44,10 @@ The audits of 2026-10-27 say at their top what has been fixed since.
 
 ## What a data backup's password protects
 
-Android's data backup format, which Threesea reads and writes, authenticates each entry's content
+Android's data backup format, which Threesail reads and writes, authenticates each entry's content
 but not the entry names or which entries there are. Someone who can write to a backup file without
 knowing its password can't read or change the contents, but can swap or remove whole entries: put
-one chat's messages under another contact's name, or take out the list of used nonces. Threesea
+one chat's messages under another contact's name, or take out the list of used nonces. Threesail
 refuses duplicate and overlapping entries, says on the result page when that list is missing and
 points out some crude copies and swaps, but it can't notice every such change. Keep backups where
 others can't write to them. Details: [docs/android-backup-design.md](docs/android-backup-design.md).
@@ -55,5 +55,5 @@ others can't write to them. Details: [docs/android-backup-design.md](docs/androi
 ## Verifying a release
 
 Each release lists `SHA256SUMS`, and every RPM has a build provenance attestation:
-`gh attestation verify <file>.rpm --repo huggymann/harbour-threesea` shows that it was built by
+`gh attestation verify <file>.rpm --repo huggymann/threesail` shows that it was built by
 this repository's release workflow from the tagged source.

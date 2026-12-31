@@ -1,12 +1,12 @@
-<img src="icons/172x172/harbour-threesea.png" width="96" alt="Threesea's icon: a speech bubble afloat in a green sea">
+<img src="icons/172x172/harbour-threesail.png" width="96" alt="Threesail's icon: a speech bubble afloat in a green sea">
 
-# Threesea
+# Threesail
 
 **An unofficial [Threema](https://threema.ch) client for Sailfish OS.** Native, private, no Google.
 
-[![CI](https://github.com/huggymann/harbour-threesea/actions/workflows/ci.yml/badge.svg)](https://github.com/huggymann/harbour-threesea/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/huggymann/harbour-threesea?label=release)](https://github.com/huggymann/harbour-threesea/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/huggymann/harbour-threesea/total)](https://github.com/huggymann/harbour-threesea/releases)
+[![CI](https://github.com/huggymann/threesail/actions/workflows/ci.yml/badge.svg)](https://github.com/huggymann/threesail/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/huggymann/threesail?label=release)](https://github.com/huggymann/threesail/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/huggymann/threesail/total)](https://github.com/huggymann/threesail/releases)
 [![Sailfish OS 5.1+](https://img.shields.io/badge/Sailfish%20OS-5.1%2B-1b9ac2)](#install)
 [![Get it with Harpoon](https://img.shields.io/badge/get%20it%20with-Harpoon-2e7d32)](#install)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
@@ -22,8 +22,13 @@
 - 🔑 **Needs a Threema Libre license key** from the [Threema Shop](https://shop.threema.ch)
 
 > [!IMPORTANT]
-> Threesea is **made with AI**, **comes with no warranty**, and is **not affiliated with Threema**.
+> Threesail is **made with AI**, **comes with no warranty**, and is **not affiliated with Threema**.
 > Please read the [disclaimer](#disclaimer) before you use it.
+
+> [!NOTE]
+> Threesail is a fork of [Threesea](https://github.com/penttimus/harbour-threesea) and had the same
+> name up to 0.5.4. It is now an app of its own (`harbour-threesail`) and doesn't take over the
+> data of Threesea by itself: see [Moving from Threesea](#moving-from-threesea).
 
 ## Screenshots
 
@@ -52,41 +57,53 @@
 releases and keeps them up to date, picking the right package for your phone
 ([forum thread](https://forum.sailfishos.org/t/obtainium-like-installer-for-sailfish-harpoon/34515)).
 
-<img src="docs/assets/harpoon-qr.svg" width="160" align="right" alt="QR code: github.com/huggymann/harbour-threesea">
+<img src="docs/assets/harpoon-qr.svg" width="160" align="right" alt="QR code: github.com/huggymann/threesail">
 
 1. Install Harpoon from its [latest release](https://github.com/JuhaniLehtimaeki/Harpoon/releases/latest)
    (Sailfish OS 5.0+, allow untrusted software in Settings).
 2. In Harpoon, add an app: **scan the QR code**, or paste
-   `https://github.com/huggymann/harbour-threesea`.
+   `https://github.com/huggymann/threesail`.
 3. Pick **full** when Harpoon asks which build you want (see [below](#full-or-lite)). Releases
    up to 0.3.1 name their files so that it can't ask: in the same dialog, set
    **Package filter (regular expression)** to `full` (or `lite`). The filter keeps working later.
 
 That's it: new versions come to you through Harpoon. From 0.4.0 on it also
-recognises a Threesea you installed by hand, and shows its icon.
+recognises a Threesail you installed by hand, and shows its icon.
 
 ### By hand
 
-Download the RPM for your phone from the [releases](https://github.com/huggymann/harbour-threesea/releases/latest)
+Download the RPM for your phone from the [releases](https://github.com/huggymann/threesail/releases/latest)
 (`aarch64` for current phones, `armv7hl` for older ones) and open it on the phone
 ([details](docs/release.md#installing-a-release-on-a-phone)). Every release is built by GitHub
 Actions from the tagged source, with checksums and [build attestations](SECURITY.md#verifying-a-release).
+
+### Moving from Threesea
+
+Also from this fork's releases up to 0.5.4. The two apps can be installed side by side, but only one
+of them may use your ID at a time. **Don't uninstall Threesea before the last step.**
+
+1. In Threesea, create a backup in Settings → Backup → Data backup, and note its password.
+2. In Threesea, switch off "Keep running in the background" and close the app.
+3. Install Threesail, enter your license key and choose "Restore from Data backup".
+4. Check your chats in Threesail, then uninstall Threesea.
+
+New pictures are saved to the folder `Threesail` in Pictures; those in `Threesea` stay there.
 
 ### Full or Lite?
 
 |  | **Full** (recommended) | **Lite** |
 |---|---|---|
-| Messages arrive | always, connects at login | while Threesea runs |
+| Messages arrive | always, connects at login | while Threesail runs |
 | Calls (1:1 and group) | ✅ | — |
 | Voice messages at the ear | ✅ | — |
 | Follows the Jolla Store's rules | — | ✅ |
 
 Install one of the two ([why](docs/decisions/0014-lite-full-github-updates.md)).
 
-### Threesea D (in development)
+### Threesail D (in development)
 
-**Threesea D** (`harbour-threesea-d`) is being built from this repository as a second app: a
-*linked device* of a Threema ID whose licensed main app (Threema, or Threesea) runs on another
+**Threesail D** (`harbour-threesail-d`) is being built from this repository as a second app: a
+*linked device* of a Threema ID whose licensed main app (Threema, or Threesail) runs on another
 phone, like Threema for Desktop. It needs no license and no ID of its own; it is set up by
 linking it to the main app. Full flavour only, on GitHub only. It is not released yet, and it
 won't be connected to Threema's servers before Threema has answered our question about it
@@ -112,7 +129,7 @@ Not fully tested yet: calls on a phone, a data backup restored on Android, and a
 report. What's new is in the [CHANGELOG](CHANGELOG.md).
 
 <details>
-<summary><b>What Threesea connects to</b></summary>
+<summary><b>What Threesail connects to</b></summary>
 
 Only Threema's servers: chat, directory, blobs, Threema Safe, the multi-device mediator, calls,
 Threema Web and the map server. Two exceptions, both only if you say yes:
@@ -128,12 +145,12 @@ Threema Web and the map server. Two exceptions, both only if you say yes:
 
 This deletes the chats and media on this phone. What comes back is what your backups hold.
 
-1. Delete `~/.local/share/org.threesea/harbour-threesea`.
-2. Restart the phone (Threesea keeps running in the background otherwise).
-3. Open Threesea, enter the license key and restore your ID from Threema Safe, an ID backup or a
+1. Delete `~/.local/share/org.threesail/harbour-threesail`.
+2. Restart the phone (Threesail keeps running in the background otherwise).
+3. Open Threesail, enter the license key and restore your ID from Threema Safe, an ID backup or a
    data backup.
 
-With "Encrypt stored data" on, Threesea asks for that passphrase first. Nothing else gets past it.
+With "Encrypt stored data" on, Threesail asks for that passphrase first. Nothing else gets past it.
 
 </details>
 
@@ -142,10 +159,10 @@ With "Encrypt stored data" on, Threesea asks for that passphrase first. Nothing 
 - **Made with AI.** Developed with [Claude Code](https://claude.com/claude-code) (Anthropic) and
   audited with [OpenAI Codex](https://openai.com/codex/), directed and tested by a human
   maintainer. A research and experimentation project.
-- **No warranty.** AI makes mistakes, also in security-relevant code. You use Threesea at your own
+- **No warranty.** AI makes mistakes, also in security-relevant code. You use Threesail at your own
   risk (sections 15 and 16 of the [license](LICENSE)).
 - **Unofficial.** Not affiliated with, endorsed or supported by Threema AG: please ask for help
-  here, not there. Threesea plays fair: it needs a license from the Threema Shop, checks it like
+  here, not there. Threesail plays fair: it needs a license from the Threema Shop, checks it like
   Threema's apps, and names itself to Threema's servers. Threema told us (November 2026) that it
   doesn't actively block third-party apps that cause no trouble, are clearly unofficial and don't
   get around the licensing. That isn't a permission, and it can change.
@@ -153,7 +170,7 @@ With "Encrypt stored data" on, Threesea asks for that passphrase first. Nothing 
 
 ## Contributing
 
-Bug reports and pull requests are welcome in the [issues](https://github.com/huggymann/harbour-threesea/issues).
+Bug reports and pull requests are welcome in the [issues](https://github.com/huggymann/threesail/issues).
 
 Everything the AI was told and learned is in the repository, so anyone can pick up the work:
 [CLAUDE.md](CLAUDE.md) is the standing brief, [docs/](docs) has the decisions, protocol notes,
@@ -162,8 +179,8 @@ audits and the [status log](docs/STATUS.md). `scripts/check.sh` runs all checks.
 Build with Docker ([details](docs/build.md)):
 
 ```sh
-git clone --recurse-submodules --shallow-submodules https://github.com/huggymann/harbour-threesea
-cd harbour-threesea && scripts/sdk-build.sh aarch64
+git clone --recurse-submodules --shallow-submodules https://github.com/huggymann/threesail
+cd threesail && scripts/sdk-build.sh aarch64
 ```
 
 ## Contributors
@@ -176,7 +193,7 @@ cd harbour-threesea && scripts/sdk-build.sh aarch64
 
 ## Credits
 
-Threesea stands on the work of others. Thank you!
+Threesail stands on the work of others. Thank you!
 
 - **[Threema AG](https://threema.ch)**: [threema-android](https://github.com/threema-ch/threema-android)
   and `libthreema` (AGPL-3.0, vendored with our changes), the protocols of Threema, Threema for

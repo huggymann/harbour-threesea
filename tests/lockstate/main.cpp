@@ -77,7 +77,7 @@ int main(int argc, char **argv)
     Harness harness;
     engine.rootContext()->setContextProperty(QStringLiteral("harness"), &harness);
 
-    engine.load(QUrl::fromLocalFile(dir + QStringLiteral("/harbour-threesea.qml")));
+    engine.load(QUrl::fromLocalFile(dir + QStringLiteral("/harbour-threesail.qml")));
     if (engine.rootObjects().isEmpty()) {
         return 2;
     }

@@ -69,7 +69,7 @@ Page {
             }
 
             InfoLabel {
-                //% "Choose a Data backup from Threema for Android or Threesea and enter its password. It brings your ID, contacts, groups, chats and media. The password stays on this device."
+                //% "Choose a Data backup from Threema for Android or Threesail and enter its password. It brings your ID, contacts, groups, chats and media. The password stays on this device."
                 text: qsTrId("threesea-la-restore-data-backup-intro")
             }
 

@@ -8,7 +8,7 @@ PKGCONFIG += gstreamer-1.0 gstreamer-sdp-1.0 gstreamer-webrtc-1.0 gstreamer-app-
 INCLUDEPATH += ../../bridge ../../core/include
 SOURCES += main.cpp core-stub.cpp callvolume-stub.cpp ../../bridge/callengine.cpp ../../bridge/dtlscertificate.cpp
 HEADERS += ../../bridge/callengine.h ../../bridge/callvolume.h ../../bridge/headsetvolume.h ../../bridge/dtlscertificate.h ../../bridge/vp8filter.h ../../bridge/camerabranch.h
-# As in harbour-threesea.pro (full).
+# As in harbour-threesail.pro (full).
 WAP_PC = PKG_CONFIG_PATH=$$WAP_PREFIX/lib/pkgconfig pkg-config
 AEC_SOURCES = ../../bridge/aec/echocanceller.cpp
 aec.input = AEC_SOURCES

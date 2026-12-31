@@ -311,7 +311,7 @@ pub mod keys {
     /// absent: Android's defaults.
     pub const AUTO_DOWNLOAD_WIFI: &str = "auto_download_wifi";
     pub const AUTO_DOWNLOAD_MOBILE: &str = "auto_download_mobile";
-    /// "1": received photos and videos are also saved to Pictures/Threesea.
+    /// "1": received photos and videos are also saved to Pictures/Threesail.
     /// Largest file that downloads by itself, in MiB; "0" (or unset): any size.
     pub const AUTO_DOWNLOAD_LIMIT: &str = "auto_download_limit";
     pub const AUTO_SAVE_MEDIA: &str = "auto_save_media";

@@ -3,7 +3,7 @@
 # Run Jolla's Harbour validator (rpmvalidation, the Jolla Store's own check) on a built RPM,
 # inside the SDK image that scripts/sdk-build.sh uses. Fails if the validation fails.
 #
-# Usage: scripts/validate-rpm.sh RPMS/lite/harbour-threesea-0.1.0-1.i486.rpm
+# Usage: scripts/validate-rpm.sh RPMS/lite/harbour-threesail-0.1.0-1.i486.rpm
 #
 # The Lite flavour is the one the Jolla Store takes (Harbour rules: no system services, only
 # allowed libraries). Build it with the plain file name the validator insists on:

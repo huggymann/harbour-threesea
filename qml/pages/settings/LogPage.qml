@@ -94,7 +94,7 @@ Page {
             enabled: page.loaded && page.text.length === 0
             //% "No entries"
             text: qsTrId("threesea-la-log-empty")
-            //% "What Threesea logs appears here. Settings → Advanced sets how much that is."
+            //% "What Threesail logs appears here. Settings → Advanced sets how much that is."
             hintText: qsTrId("threesea-la-log-empty-hint")
         }
 

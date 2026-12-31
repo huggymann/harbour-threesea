@@ -89,10 +89,10 @@ Page {
             text: backend.dataRemovalStuck
                   //% "Removing the ID did not finish"
                   ? qsTrId("threesea-la-removal-stuck")
-                  //% "Threesea could not start"
+                  //% "Threesail could not start"
                   : qsTrId("threesea-la-startup-failed")
             hintText: backend.dataRemovalStuck
-                      //% "Pull down to try again, or close Threesea and open it again (%1)."
+                      //% "Pull down to try again, or close Threesail and open it again (%1)."
                       ? qsTrId("threesea-la-removal-stuck-hint").arg(backend.errorText)
                       : (enabled ? failureHint() : "")
         }

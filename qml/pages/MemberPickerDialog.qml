@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import QtQuick 2.6
 import Sailfish.Silica 1.0
-import harbour.threesea 1.0
+import harbour.threesail 1.0
 import "../components"
 
 // Pick group members from the contacts (multi-select, like Jolla's contact pickers): tap to

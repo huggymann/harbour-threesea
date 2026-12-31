@@ -2,7 +2,7 @@
 import QtQuick 2.6
 import Sailfish.Silica 1.0
 import Sailfish.Pickers 1.0
-import harbour.threesea 1.0
+import harbour.threesail 1.0
 import "EmojiPickerData.js" as EmojiData
 import "EmojiSearch.js" as EmojiSearch
 import "Errors.js" as Errors

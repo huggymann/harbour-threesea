@@ -38,7 +38,7 @@ Dialog {
             // with the main app.
             InfoLabel {
                 text: backend.linked
-                      //% "This removes Threesea D from your ID's linked devices and deletes your contacts, chats, media and settings from this device."
+                      //% "This removes Threesail D from your ID's linked devices and deletes your contacts, chats, media and settings from this device."
                       ? qsTrId("threesea-la-remove-device-goes")
                       //% "This removes your Threema ID, contacts, chats, media and settings from this device."
                       : qsTrId("threesea-la-delete-data-goes")
@@ -46,14 +46,14 @@ Dialog {
 
             Repeater {
                 model: backend.linked ? [
-                    //% "Your ID, its chats and your other devices stay as they are in your Threema app. You can link Threesea D again later; messages from before that stay on your other devices."
+                    //% "Your ID, its chats and your other devices stay as they are in your Threema app. You can link Threesail D again later; messages from before that stay on your other devices."
                     qsTrId("threesea-la-remove-device-stays"),
-                    //% "Pictures saved to the Threesea D folder in Pictures, and files you exported, stay on this device."
+                    //% "Pictures saved to the Threesail D folder in Pictures, and files you exported, stay on this device."
                     qsTrId("threesea-la-remove-device-stays-files")
                 ] : [
                     //% "Your ID itself is not revoked: you can restore it later from Threema Safe, an ID backup or a Data backup — without one of them, the ID is lost. Chats and media come back only from a Data backup."
                     qsTrId("threesea-la-delete-data-comes-back-data-backup"),
-                    //% "Pictures saved to the Threesea folder in Pictures, and backups and files you exported, stay on this device. A Threema Safe backup stays on the server."
+                    //% "Pictures saved to the Threesail folder in Pictures, and backups and files you exported, stay on this device. A Threema Safe backup stays on the server."
                     qsTrId("threesea-la-delete-data-stays")
                 ]
                 Label {

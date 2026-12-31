@@ -55,7 +55,7 @@ jobs:
         flavour: [full, lite]
         arch: [aarch64, armv7hl, i486]
     env:
-      FILE: ${{ matrix.flavour == 'linked' && format('harbour-threesea-d-{0}-*.{1}.rpm', needs.version.outputs.version, matrix.arch) || format('harbour-threesea-{0}-*.{1}-{2}.rpm', needs.version.outputs.version, matrix.arch, matrix.flavour) }}
+      FILE: ${{ matrix.flavour == 'linked' && format('harbour-threesail-d-{0}-*.{1}.rpm', needs.version.outputs.version, matrix.arch) || format('harbour-threesail-{0}-*.{1}-{2}.rpm', needs.version.outputs.version, matrix.arch, matrix.flavour) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -114,7 +114,7 @@ jobs:
           ---
           Install **one** flavour for your phone's architecture (`aarch64` for current devices,
           `armv7hl` for older ones), e.g. `devel-su pkcon install-local
-          harbour-threesea-….aarch64-full.rpm` in developer mode. `SHA256SUMS` lists the files' checksums; `gh attestation verify
+          harbour-threesail-….aarch64-full.rpm` in developer mode. `SHA256SUMS` lists the files' checksums; `gh attestation verify
           <file> --repo ${{ github.repository }}` checks that a file was built here from this
           release's source.
           EOF
@@ -124,4 +124,4 @@ jobs:
       - name: Tag and release
         run: |
           gh release create "v$VERSION" dist/*.rpm dist/SHA256SUMS \
-            --target "$GITHUB_SHA" --title "Threesea $VERSION" --notes-file notes.md
+            --target "$GITHUB_SHA" --title "Threesail $VERSION" --notes-file notes.md

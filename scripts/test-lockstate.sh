@@ -11,7 +11,7 @@ docker run --rm -i -e ONLY="${ONLY:-}" -v "$ROOT:/src:ro" "harbour-threesea-sdk:
     B=$HOME/lockstate
     mkdir -p $B/app/pages $B/app/imports
     # The real window, its components and the pages under test; plain pages for the rest.
-    cp /src/qml/harbour-threesea.qml $B/app/
+    cp /src/qml/harbour-threesail.qml $B/app/
     cp -r /src/qml/components /src/qml/cover $B/app/
     cp /src/tests/lockstate/pages/*.qml $B/app/pages/
     for page in ConfirmSendDialog ChatPickerDialog CallPage GroupCallPage DataBackupImportPage StartupPage StartFreshDialog PinSetupPage CameraPage ScanQrPage ImageViewerPage EditPhotoPage PhotoTextDialog VideoMetadataDialog; do cp /src/qml/pages/$page.qml $B/app/pages/; done

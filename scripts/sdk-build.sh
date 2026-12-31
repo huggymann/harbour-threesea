@@ -5,9 +5,9 @@
 # 2. cross-builds the Rust core per arch (scripts/build-core.sh, as the host user), and the map
 #    renderer once per arch (scripts/maplibre/build.sh, kept in target/maplibre),
 # 3. packages with mb2 inside the SDK (as the SDK user, on a private copy of the tree),
-# and drops the RPMs into ./RPMS/<flavour>, named harbour-threesea-<flavour>-<version>…rpm (the
-# package itself is harbour-threesea in both: one or the other is installed; Threesea D's is
-# harbour-threesea-d, which can sit beside either).
+# and drops the RPMs into ./RPMS/<flavour>, named harbour-threesail-<flavour>-<version>…rpm (the
+# package itself is harbour-threesail in both: one or the other is installed; Threesea D's is
+# harbour-threesail-d, which can sit beside either).
 #
 # Usage: scripts/sdk-build.sh [aarch64|armv7hl|i486 ...]   (default: all three)
 # FLAVOUR_SUFFIX=0 keeps the plain RPM name (for a Jolla Store submission).
@@ -15,7 +15,7 @@
 # the core's `store` feature). scripts/check-package.sh --store checks one.
 # FLAVOUR=full (default): background service and calls; FLAVOUR=lite: Jolla Store rules
 # (ADR 0004); FLAVOUR=linked: Threesea D, the linked device (ADR 0042), Full, package
-# harbour-threesea-d, its RPMs in ./RPMS/linked.
+# harbour-threesail-d, its RPMs in ./RPMS/linked.
 # FAKE_SERVERS=1: a build for the fake servers on the laptop (ADR 0043), for the emulator and the
 # maintainer's test phone alone, never released: its RPMs in ./RPMS/<flavour>-fake, named …-fake.rpm.
 set -eu
@@ -24,10 +24,10 @@ IMAGE=harbour-threesea-sdk:$SFOS
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 ARCHES=${*:-aarch64 armv7hl i486}
 FLAVOUR=${FLAVOUR:-full}
-# linked: Threesea D, the linked device (ADR 0042), always Full; package harbour-threesea-d.
+# linked: Threesea D, the linked device (ADR 0042), always Full; package harbour-threesail-d.
 case $FLAVOUR in lite|full|linked) OUT=$ROOT/RPMS/$FLAVOUR ;; *) echo "FLAVOUR: lite|full|linked" >&2; exit 1 ;; esac
-PACKAGE=harbour-threesea
-[ "$FLAVOUR" = linked ] && PACKAGE=harbour-threesea-d
+PACKAGE=harbour-threesail
+[ "$FLAVOUR" = linked ] && PACKAGE=harbour-threesail-d
 STORE=${STORE:-0}
 case $STORE in 0|1) ;; *) echo "STORE: 0|1" >&2; exit 1 ;; esac
 FAKE_SERVERS=${FAKE_SERVERS:-0}
@@ -59,32 +59,32 @@ for ARCH in $ARCHES; do
       mkdir -p $B/target/maplibre
       cp -a $M/core/usr/lib*/libQMapLibre.so.3* $M/qml/MapboxMap $B/target/maplibre/
       if [ "$FLAVOUR" = full ]; then
-        sed -i "s/^%bcond_with full$/%bcond_without full/" $B/rpm/harbour-threesea.spec
+        sed -i "s/^%bcond_with full$/%bcond_without full/" $B/rpm/harbour-threesail.spec
       fi
       if [ "$FLAVOUR" = linked ]; then
-        sed -i "s/^%bcond_with linked$/%bcond_without linked/" $B/rpm/harbour-threesea.spec
+        sed -i "s/^%bcond_with linked$/%bcond_without linked/" $B/rpm/harbour-threesail.spec
       fi
       if [ "$STORE" = 1 ]; then
-        sed -i "s/^%bcond_with store$/%bcond_without store/" $B/rpm/harbour-threesea.spec
+        sed -i "s/^%bcond_with store$/%bcond_without store/" $B/rpm/harbour-threesail.spec
       fi
       # The demo chats come with the emulator build only (i486), like the core feature.
       if [ "$ARCH" = i486 ]; then
-        sed -i "s/^%bcond_with demo$/%bcond_without demo/" $B/rpm/harbour-threesea.spec
+        sed -i "s/^%bcond_with demo$/%bcond_without demo/" $B/rpm/harbour-threesail.spec
       fi
-      # The known rpmlint noise (rpm/harbour-threesea-rpmlintrc): mb2 runs rpmlint without -f,
+      # The known rpmlint noise (rpm/harbour-threesail-rpmlintrc): mb2 runs rpmlint without -f,
       # which then reads the one rpmlintrc beside the package.
-      mkdir -p $B/RPMS && cp $B/rpm/harbour-threesea-rpmlintrc $B/RPMS/$PACKAGE-rpmlintrc
+      mkdir -p $B/RPMS && cp $B/rpm/harbour-threesail-rpmlintrc $B/RPMS/$PACKAGE-rpmlintrc
       cd $B && mb2 -t SailfishOS-$SFOS-$ARCH build >&2
       tar cf - -C $B/RPMS --exclude=$PACKAGE-rpmlintrc .' | tar xf - -C "$OUT"
 done
-# The flavour into the file names, after the architecture (harbour-threesea-0.1.0-1.aarch64.rpm →
-# harbour-threesea-0.1.0-1.aarch64-full.rpm), so both can sit side by side in a release. Not before
+# The flavour into the file names, after the architecture (harbour-threesail-0.1.0-1.aarch64.rpm →
+# harbour-threesail-0.1.0-1.aarch64-full.rpm), so both can sit side by side in a release. Not before
 # the version: installers that read the package from the file name (Harpoon) take what stands there
-# for its name, and the package is harbour-threesea in both flavours.
+# for its name, and the package is harbour-threesail in both flavours.
 # FLAVOUR_SUFFIX=0 keeps the plain name: the Jolla Store requires the file to be called
 # <package>-<version>-<release>.<arch>.rpm (scripts/validate-rpm.sh says so too).
 # Threesea D's package has a name of its own and one flavour: no suffix either.
-# A build for the fake servers says so last: …aarch64-full-fake.rpm, harbour-threesea-d-…-fake.rpm.
+# A build for the fake servers says so last: …aarch64-full-fake.rpm, harbour-threesail-d-…-fake.rpm.
 SUFFIX=-$FLAVOUR
 if [ "${FLAVOUR_SUFFIX:-1}" = 0 ] || [ "$FLAVOUR" = linked ]; then SUFFIX=; fi
 [ "$FAKE_SERVERS" = 1 ] && SUFFIX=$SUFFIX-fake

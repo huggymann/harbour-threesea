@@ -127,7 +127,7 @@ Page {
                         //% "Which emojis does the computer show?"
                         ? qsTrId("threesea-la-link-verify")
                         : page.step === "linking"
-                          //% "Linking. Keep Threesea open until the computer is ready."
+                          //% "Linking. Keep Threesail open until the computer is ready."
                           ? qsTrId("threesea-la-link-linking")
                           : page.step === "done"
                             //% "Threema for Desktop is linked."

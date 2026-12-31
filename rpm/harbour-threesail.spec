@@ -25,16 +25,16 @@
 %define demo_config %{nil}
 %endif
 %if %{with linked}
-Name:       harbour-threesea-d
+Name:       harbour-threesail-d
 Summary:    Unofficial Threema client for Sailfish OS, a linked device
 %else
-Name:       harbour-threesea
+Name:       harbour-threesail
 Summary:    Unofficial Threema client for Sailfish OS
 %endif
 Version:    0.5.4
 Release:    1
 License:    AGPLv3
-URL:        https://github.com/huggymann/harbour-threesea
+URL:        https://github.com/huggymann/threesail
 Source0:    %{name}-%{version}.tar.bz2
 Source1:    %{name}-rpmlintrc
 Requires:   sailfishsilica-qt5 >= 0.10.9
@@ -75,7 +75,7 @@ Requires:   libnice
 %endif
 
 # Harbour: the only shared libraries of our own are the map renderer's, private under
-# /usr/share/harbour-threesea/lib: nothing to provide, and nothing to require from elsewhere for them.
+# /usr/share/harbour-threesail/lib: nothing to provide, and nothing to require from elsewhere for them.
 %define __provides_exclude_from ^%{_datadir}/.*$
 %define __requires_exclude ^libQMapLibre.*$
 
@@ -143,9 +143,9 @@ rm %{buildroot}%{_datadir}/%{name}/qml/pages/UpdateCheckDialog.qml
 %if %{with linked}
 # The translations are named after the binary (SailfishApp loads <binary>-<language>.qm); the
 # .ts files keep Threesea's names.
-for f in %{buildroot}%{_datadir}/%{name}/translations/harbour-threesea*.qm; do
+for f in %{buildroot}%{_datadir}/%{name}/translations/harbour-threesail*.qm; do
     b=${f##*/}
-    mv "$f" "${f%%/*}/harbour-threesea-d${b#harbour-threesea}"
+    mv "$f" "${f%%/*}/harbour-threesail-d${b#harbour-threesail}"
 done
 # A linked device's core refuses the main app's work: its pages stay out (rpm/main-app-pages.txt).
 grep -v -e '^#' -e '^$' rpm/main-app-pages.txt | while read -r p; do
@@ -202,8 +202,8 @@ if [ -n "$pids" ]; then
         [ -S "$bus" ] || continue
         (runuser -u "$user" -- env XDG_RUNTIME_DIR=/run/user/$uid \
             DBUS_SESSION_BUS_ADDRESS=unix:path=$bus \
-            /usr/bin/gdbus call --session --timeout 60 --dest org.threesea.%{name} \
-            --object-path / --method org.threesea.harbourthreesea.background \
+            /usr/bin/gdbus call --session --timeout 60 --dest org.threesail.%{name} \
+            --object-path / --method org.threesail.harbourthreesail.background \
             >/dev/null 2>&1 &) || :
     done
 fi
@@ -231,9 +231,9 @@ exit 0
 %if %{with full}
 /usr/lib/systemd/user/%{name}.service
 %if %{with linked}
-/usr/share/lipstick/notificationcategories/x-threesea-d.call.conf
+/usr/share/lipstick/notificationcategories/x-threesail-d.call.conf
 %else
-/usr/share/lipstick/notificationcategories/x-threesea.call.conf
+/usr/share/lipstick/notificationcategories/x-threesail.call.conf
 %endif
 /usr/lib/systemd/user/post-user-session.target.wants/%{name}.service
 %endif

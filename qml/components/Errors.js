@@ -3,7 +3,7 @@
 
 // While the core brings the stored data up to date (`backend.upgrading`).
 function upgradingHint() {
-    //% "Updating the stored chats. This can take a moment; keep Threesea open."
+    //% "Updating the stored chats. This can take a moment; keep Threesail open."
     return qsTrId("threesea-la-upgrading-hint")
 }
 
@@ -192,7 +192,7 @@ function text(kind, message) {
         //% "This group is no longer on this device."
         return qsTrId("threesea-la-error-group-not-found")
     case "mainAppOnly":
-        //% "Threesea D is a linked device: do this in your Threema app."
+        //% "Threesail D is a linked device: do this in your Threema app."
         return qsTrId("threesea-la-error-main-app-only")
     case "linkedDeviceOnly":
         //% "This is done only on a linked device."
@@ -259,14 +259,14 @@ function text(kind, message) {
         //% "Updating the stored chats needs more free space. Free some space; the chats stay as they were until then."
         return qsTrId("threesea-la-error-upgrade-no-room")
     case "storeTooNew":
-        //% "This version of Threesea is older than your stored data. Install the newest version."
+        //% "This version of Threesail is older than your stored data. Install the newest version."
         return qsTrId("threesea-la-error-store-too-new")
     case "storeKey":
         // With SQLCipher a wrong key and a damaged first page are the same error.
-        //% "The stored data could not be opened: the key does not fit, or the file is damaged. Threesea leaves the data as it is. It is worth closing Threesea and opening it again, then restarting the phone."
+        //% "The stored data could not be opened: the key does not fit, or the file is damaged. Threesail leaves the data as it is. It is worth closing Threesail and opening it again, then restarting the phone."
         return qsTrId("threesea-la-error-store-key")
     case "storeDamaged":
-        //% "Part of the stored data could not be read. It may be damaged. Threesea leaves the data as it is. It is worth closing Threesea and opening it again, then restarting the phone."
+        //% "Part of the stored data could not be read. It may be damaged. Threesail leaves the data as it is. It is worth closing Threesail and opening it again, then restarting the phone."
         return qsTrId("threesea-la-error-store-damaged")
     case "storeUnreadable":
         //% "The stored data could not be read. Check that the phone has free storage."
@@ -275,10 +275,10 @@ function text(kind, message) {
         //% "The stored data could not be opened."
         return qsTrId("threesea-la-error-store")
     case "keyMissing":
-        //% "The key to the stored data was not found in the phone's key storage, so the data could not be opened. Threesea leaves the data as it is. It is worth closing Threesea and opening it again, then restarting the phone."
+        //% "The key to the stored data was not found in the phone's key storage, so the data could not be opened. Threesail leaves the data as it is. It is worth closing Threesail and opening it again, then restarting the phone."
         return qsTrId("threesea-la-error-key-missing")
     case "secrets":
-        //% "Threesea could not get the key to its data from the phone's key storage. Allow the access if the phone asks for it."
+        //% "Threesail could not get the key to its data from the phone's key storage. Allow the access if the phone asks for it."
         return qsTrId("threesea-la-error-secrets")
     case "server":
         // Message from the Threema server, possibly already localized. Stored errors keep only

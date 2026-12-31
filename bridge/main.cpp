@@ -79,7 +79,7 @@ void forwardMessageToLog(QtMsgType type, const QMessageLogContext &context, cons
     }
 }
 
-// SIGTERM (a package update stops the running instance, rpm/harbour-threesea.spec) quits
+// SIGTERM (a package update stops the running instance, rpm/harbour-threesail.spec) quits
 // through the event loop, so the core thread stops and the store closes like on a normal
 // quit. The handler only writes to a socket (async-signal-safe); Qt reads it.
 int termSocket[2] = {-1, -1};
@@ -177,7 +177,7 @@ int main(int argc, char *argv[])
 {
     QScopedPointer<QGuiApplication> app(SailfishApp::application(argc, argv));
     previousMessageHandler = qInstallMessageHandler(forwardMessageToLog);
-    app->setOrganizationName(QStringLiteral("org.threesea"));
+    app->setOrganizationName(QStringLiteral("org.threesail"));
     app->setApplicationName(QStringLiteral(THREESEA_APP_ID));
     app->setApplicationVersion(QStringLiteral(APP_VERSION));
     // Sailjail only lets us write in ~/.config/<org>/<app>/, but QSettings() files go to
@@ -202,12 +202,12 @@ int main(int argc, char *argv[])
     const bool keepRunning = QSettings().value(QStringLiteral("keepRunning"), true).toBool();
     app->setQuitOnLastWindowClosed(!keepRunning);
 
-    qmlRegisterType<JsonListModel>("harbour.threesea", 1, 0, "JsonListModel");
-    qmlRegisterType<ListFilter>("harbour.threesea", 1, 0, "ListFilter");
-    qmlRegisterType<EnterKeyFilter>("harbour.threesea", 1, 0, "EnterKeyFilter");
-    qmlRegisterType<EmojiHighlighter>("harbour.threesea", 1, 0, "EmojiHighlighter");
-    qmlRegisterType<AnimatedImage>("harbour.threesea", 1, 0, "AnimatedMedia");
-    qmlRegisterType<CallVideo>("harbour.threesea", 1, 0, "CallVideo");
+    qmlRegisterType<JsonListModel>("harbour.threesail", 1, 0, "JsonListModel");
+    qmlRegisterType<ListFilter>("harbour.threesail", 1, 0, "ListFilter");
+    qmlRegisterType<EnterKeyFilter>("harbour.threesail", 1, 0, "EnterKeyFilter");
+    qmlRegisterType<EmojiHighlighter>("harbour.threesail", 1, 0, "EmojiHighlighter");
+    qmlRegisterType<AnimatedImage>("harbour.threesail", 1, 0, "AnimatedMedia");
+    qmlRegisterType<CallVideo>("harbour.threesail", 1, 0, "CallVideo");
 
     applyMapPolicy();
     QScopedPointer<QQuickView> view(SailfishApp::createView());

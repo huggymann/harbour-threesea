@@ -69,9 +69,9 @@ Page {
                 //% "Keep running in the background"
                 text: qsTrId("threesea-la-keep-running")
                 description: backend.full
-                             //% "Threesea starts when you turn on the phone and stays connected after you close it, so new messages arrive right away. Uses more battery."
+                             //% "Threesail starts when you turn on the phone and stays connected after you close it, so new messages arrive right away. Uses more battery."
                              ? qsTrId("threesea-la-keep-running-description-full")
-                             //% "Threesea stays connected after you close it, so new messages arrive right away. After you turn on the phone, it connects once you open it. Uses more battery."
+                             //% "Threesail stays connected after you close it, so new messages arrive right away. After you turn on the phone, it connects once you open it. Uses more battery."
                              : qsTrId("threesea-la-keep-running-description")
                 onClicked: backend.keepRunning = !checked
             }
@@ -88,7 +88,7 @@ Page {
                 checked: page.updates.enabled === true
                 //% "Check for updates"
                 text: qsTrId("threesea-la-update-check")
-                //% "Once a day, Threesea asks GitHub whether a newer version has been released, and tells you. GitHub sees your IP address; nothing else about you is sent."
+                //% "Once a day, Threesail asks GitHub whether a newer version has been released, and tells you. GitHub sees your IP address; nothing else about you is sent."
                 description: qsTrId("threesea-la-update-check-description")
                 onClicked: backend.call("setUpdateCheck", { enabled: !checked }, function(ok, result) {
                     if (ok) page.updates = result
@@ -147,7 +147,7 @@ Page {
                 checked: page.network.ipv6 !== false
                 //% "IPv6"
                 text: qsTrId("threesea-la-ipv6")
-                //% "Messages, files and calls use IPv6 where the network has it. Off: Threesea uses IPv4 for them."
+                //% "Messages, files and calls use IPv6 where the network has it. Off: Threesail uses IPv4 for them."
                 description: qsTrId("threesea-la-ipv6-description")
                 onClicked: backend.call("setNetworkSettings", { ipv6: !checked }, function(ok, result) {
                     if (ok) page.network = result
@@ -170,7 +170,7 @@ Page {
                           //% "Detailed"
                           qsTrId("threesea-la-log-level-debug")]
                 choice: Math.max(0, ["warn", "info", "debug"].indexOf(backend.logLevel))
-                //% "How much Threesea logs, to help find the cause of a problem."
+                //% "How much Threesail logs, to help find the cause of a problem."
                 description: qsTrId("threesea-la-log-level-description")
                 onChosen: backend.logLevel = ["warn", "info", "debug"][index]
             }

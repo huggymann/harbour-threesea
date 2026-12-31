@@ -453,7 +453,7 @@ mod tests {
                 .setting(crate::multidevice::SETTING_DEVICE_LABEL)
                 .unwrap()
                 .unwrap(),
-            "Threesea D (Sailfish OS)"
+            "Threesail D (Sailfish OS)"
         );
         assert_eq!(nd.store.setting(keys::NICKNAME).unwrap().unwrap(), "Me");
         let app: crate::safe::backup::Settings =

@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 name: Feature request
-description: Something Threema can do that Threesea can't yet, or an idea.
+description: Something Threema can do that Threesail can't yet, or an idea.
 labels: [enhancement]
 body:
   - type: textarea

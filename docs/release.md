@@ -5,8 +5,8 @@ hand. `main` is where work happens; `release` only ever receives merges from `ma
 
 ## Making a release
 
-1. On `main`: raise the version in all three places, `rpm/harbour-threesea.spec` (`Version:`),
-   `Cargo.toml` (`[workspace.package] version`) and `harbour-threesea.pro` (`VERSION`), and add a
+1. On `main`: raise the version in all three places, `rpm/harbour-threesail.spec` (`Version:`),
+   `Cargo.toml` (`[workspace.package] version`) and `harbour-threesail.pro` (`VERSION`), and add a
    section `## [<version>] - <date>` to `CHANGELOG.md` (it becomes the release notes; every entry
    says who did it, "by [name](https://github.com/name)", with the pull request if there is one).
    `scripts/release-version.sh --new-tag` checks all of this locally.
@@ -90,11 +90,11 @@ pushes).
 Developer mode on (Settings → Developer tools), and "Allow untrusted software" (Settings →
 Untrusted software). Download the RPM for the phone's architecture (`aarch64` for current
 devices, `armv7hl` for older ones), then in the terminal:
-`devel-su pkcon install-local harbour-threesea-…-full.rpm`. To switch between Full and Lite,
-remove the installed one first (`devel-su pkcon remove harbour-threesea`; the data stays in the
+`devel-su pkcon install-local harbour-threesail-…-full.rpm`. To switch between Full and Lite,
+remove the installed one first (`devel-su pkcon remove harbour-threesail`; the data stays in the
 home directory), then install the other.
 
-Threesea D (`harbour-threesea-d-….aarch64.rpm`, no flavour in its name) is a separate app beside
+Threesea D (`harbour-threesail-d-….aarch64.rpm`, no flavour in its name) is a separate app beside
 Threesea, with its own data: a linked device of an ID whose Threema app runs elsewhere, set up by
 linking it from that app (ADR 0042). It is not in releases for now (see above); a build of it
 comes from `FLAVOUR=linked scripts/sdk-build.sh <arch>`.
@@ -117,16 +117,16 @@ Harbour allows. Jolla's own validator says it is in order
 
 ```sh
 STORE=1 FLAVOUR=lite FLAVOUR_SUFFIX=0 scripts/sdk-build.sh aarch64 armv7hl
-scripts/validate-rpm.sh RPMS/lite/harbour-threesea-<version>-1.aarch64.rpm
-scripts/check-package.sh --store RPMS/lite/harbour-threesea-<version>-1.aarch64.rpm
+scripts/validate-rpm.sh RPMS/lite/harbour-threesail-<version>-1.aarch64.rpm
+scripts/check-package.sh --store RPMS/lite/harbour-threesail-<version>-1.aarch64.rpm
 ```
 
 `STORE=1` leaves out the GitHub update check (ADR 0014): a store brings its own updates.
 `check-package.sh --store` makes sure of it (no GitHub host in the package, no dialog asking for
 it) and that no demo data is in it. `FLAVOUR_SUFFIX=0` keeps the plain file name: the store
-insists on `harbour-threesea-<version>-<release>.<arch>.rpm`, while a release on GitHub carries
+insists on `harbour-threesail-<version>-<release>.<arch>.rpm`, while a release on GitHub carries
 the flavour after the architecture (`…aarch64-lite.rpm`) so both can sit side by side, and so
-that Harpoon reads the package's name, `harbour-threesea`, from the file's. CI builds Lite for all
+that Harpoon reads the package's name, `harbour-threesail`, from the file's. CI builds Lite for all
 three architectures on every push and runs the validator on each, so a change that would be refused
 shows up at once; those are builds for GitHub (with the update check), and the store's build
 above is made and validated by hand.
@@ -144,10 +144,10 @@ Still to be done by hand, and only by the maintainer:
    page and the README already say so).
 3. The store reviews by hand as well; expect questions about the Threema name. The launcher
    name is "Threesea" for exactly that reason.
-4. Decide the Sailjail `OrganizationName` before the first store release. It is `org.threesea`
-   today (`harbour-threesea.desktop`, `bridge/main.cpp`, the D-Bus names in
+4. Decide the Sailjail `OrganizationName` before the first store release. It is `org.threesail`
+   today (`harbour-threesail.desktop`, `bridge/main.cpp`, the D-Bus names in
    `bridge/dbusinterface.cpp`, the systemd unit and the spec's scriptlets), and Sailjail derives the
-   app's data folder (`~/.local/share/org.threesea/harbour-threesea`) and its Secrets access from
+   app's data folder (`~/.local/share/org.threesail/harbour-threesail`) and its Secrets access from
    it. Keeping it costs nothing. Changing it would make every installed copy start empty, without
    its ID, chats or database key, unless the update moves the data folder and the key in Secrets
    over first; the D-Bus names and the notifications' actions change with it. The question is open

@@ -10,10 +10,10 @@ most). Never share the backup password or the ZIP file.
 ## Before you start
 
 1. Build fresh RPMs from the current `HEAD` (the ones in `RPMS/` can be older than the backup
-   work) and install on the phone: `devel-su pkcon install-local harbour-threesea-…-full.rpm`.
+   work) and install on the phone: `devel-su pkcon install-local harbour-threesail-…-full.rpm`.
 2. Back up the app's data on the phone, because an import merges into the running identity:
-   close the app, then copy `~/.local/share/org.threesea/harbour-threesea/` (the database and
-   `media/`) somewhere safe, e.g. `cp -a ~/.local/share/org.threesea/harbour-threesea
+   close the app, then copy `~/.local/share/org.threesail/harbour-threesail/` (the database and
+   `media/`) somewhere safe, e.g. `cp -a ~/.local/share/org.threesail/harbour-threesail
    ~/Documents/threesea-copy`. To go back: close the app and copy it back.
 3. For a log while testing (optional, in a terminal on the phone or over SSH):
    `devel-su journalctl -f | grep -i threesea`. The log never contains message text or the

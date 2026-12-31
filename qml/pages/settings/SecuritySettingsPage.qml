@@ -84,9 +84,9 @@ Page {
                 //% "Passphrase"
                 text: qsTrId("threesea-la-lock-passphrase")
                 description: backend.linked
-                             //% "Your messages are stored encrypted with a key that is kept encrypted with this passphrase. Threesea D asks for it every time it starts, also after restarting the phone or deleting its data folder, and only this passphrase opens it. It receives messages once it is entered. If you forget it, pull down where it is asked for to start fresh, without what Threesea D has stored on this phone, and link it again in your Threema app."
+                             //% "Your messages are stored encrypted with a key that is kept encrypted with this passphrase. Threesail D asks for it every time it starts, also after restarting the phone or deleting its data folder, and only this passphrase opens it. It receives messages once it is entered. If you forget it, pull down where it is asked for to start fresh, without what Threesail D has stored on this phone, and link it again in your Threema app."
                              ? qsTrId("threesea-la-data-passphrase-about-linked")
-                             //% "Your messages are stored encrypted with a key that is kept encrypted with this passphrase. Threesea asks for it every time it starts, also after restarting the phone or deleting its data folder, and only this passphrase opens it. It receives messages once it is entered. If you forget it, pull down where it is asked for to start fresh, without what Threesea has stored on this phone: Threema Safe or an ID backup brings your ID back, a Data backup your chats."
+                             //% "Your messages are stored encrypted with a key that is kept encrypted with this passphrase. Threesail asks for it every time it starts, also after restarting the phone or deleting its data folder, and only this passphrase opens it. It receives messages once it is entered. If you forget it, pull down where it is asked for to start fresh, without what Threesail has stored on this phone: Threema Safe or an ID backup brings your ID back, a Data backup your chats."
                              : qsTrId("threesea-la-data-passphrase-about")
                 onClicked: {
                     if (checked) page.askPassphrase(function() {

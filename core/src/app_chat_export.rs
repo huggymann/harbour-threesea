@@ -90,7 +90,7 @@ impl Shared {
 
         let result = async {
             let mut text = format!(
-                "{title}\nThreesea, {} (UTC{})\n\n",
+                "{title}\nThreesail, {} (UTC{})\n\n",
                 stamp(now, offset),
                 offset_text(offset)
             );

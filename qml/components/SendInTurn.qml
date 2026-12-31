@@ -192,7 +192,7 @@ Item {
         if (Qt.application.state === Qt.ApplicationActive) {
             Notices.show(text, Notice.Long, Notice.Center)
         } else {
-            //% "Threesea did not send everything"
+            //% "Threesail did not send everything"
             window.plainNotification("sendInTurn", qsTrId("threesea-la-send-in-turn-failed"), text)
         }
     }

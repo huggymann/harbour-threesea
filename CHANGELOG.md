@@ -5,6 +5,14 @@ All notable changes. Versions follow `MAJOR.MINOR.PATCH`; each release is built 
 
 ## [Unreleased]
 
+Changed:
+
+- This fork is now called Threesail, and its repository is huggymann/threesail. It is an app of its
+  own, `harbour-threesail`, which can be installed beside Threesea and doesn't take over its data by
+  itself: move your ID and chats with a Data backup (see the README, "Moving from Threesea"). Received
+  pictures are saved to the folder `Threesail`. Versions up to 0.5.4 don't find this one by
+  themselves, by [huggymann](https://github.com/huggymann).
+
 ## [0.5.4] - 2026-12-24
 
 Swipe a message to quote it, and a message's menu stays open when the finger lifts.

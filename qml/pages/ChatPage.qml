@@ -6,7 +6,7 @@ import Sailfish.Pickers 1.0
 // Registers the image://nemoThumbnail provider (video frames for sending). Its Thumbnail item is
 // not used: on SFOS 5.1 it repeats statusChanged without end (main thread at 100 %).
 import Nemo.Thumbnailer 1.0 as Nemo
-import harbour.threesea 1.0
+import harbour.threesail 1.0
 import "../components"
 import "../components/Errors.js" as Errors
 import "../components/Format.js" as Fmt

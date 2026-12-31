@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-//! Application core of harbour-threesea.
+//! Application core of harbour-threesail.
 //!
 //! Everything that touches keys, network bytes or plaintext at rest lives here. The Qt side only
 //! talks to this crate through the C ABI in [`ffi`] (protocol: docs/ffi.md).

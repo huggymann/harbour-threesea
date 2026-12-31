@@ -7,14 +7,14 @@
 #   trace of the demo data in `strings` of the binary, in the installed QML or in the .qm files;
 # - with --store (STORE=1 builds, ADR 0014): no GitHub update check (its host in any file, its
 #   dialog);
-# - Threesea D (harbour-threesea-d, ADR 0042): none of the main app's pages (rpm/main-app-pages.txt)
+# - Threesea D (harbour-threesail-d, ADR 0042): none of the main app's pages (rpm/main-app-pages.txt)
 #   and the setup page by linking; Threesea: no setup page by linking;
 # - a build for the fake servers (FAKE_SERVERS=1, ADR 0043) only under a name ending in -fake.rpm:
 #   their domain in no other package's binary, and in that one's.
 # Fails, naming the file and the marker, on anything found.
 #
-# Usage: scripts/check-package.sh [--store] RPMS/full/harbour-threesea-0.2.0-1.aarch64-full.rpm ...
-#        (RPMS/linked/harbour-threesea-d-0.2.0-1.aarch64.rpm for Threesea D)
+# Usage: scripts/check-package.sh [--store] RPMS/full/harbour-threesail-0.2.0-1.aarch64-full.rpm ...
+#        (RPMS/linked/harbour-threesail-d-0.2.0-1.aarch64.rpm for Threesea D)
 set -eu
 SFOS=${SFOS_VERSION:-5.1.0.11}
 IMAGE=harbour-threesea-sdk:$SFOS
@@ -39,8 +39,8 @@ for RPM in "$@"; do
     *) echo "cannot tell the architecture from $NAME" >&2; exit 2 ;;
   esac
   case "$NAME" in
-    harbour-threesea-d-[0-9]*) PACKAGE=harbour-threesea-d ;;
-    harbour-threesea-[0-9]*) PACKAGE=harbour-threesea ;;
+    harbour-threesail-d-[0-9]*) PACKAGE=harbour-threesail-d ;;
+    harbour-threesail-[0-9]*) PACKAGE=harbour-threesail ;;
     *) echo "cannot tell the package from $NAME" >&2; exit 2 ;;
   esac
   case "$NAME" in *-fake.rpm) FAKE=1 ;; *) FAKE=0 ;; esac
@@ -81,7 +81,7 @@ for RPM in "$@"; do
       [ -z "$found" ] || { echo "update check host in: $found"; bad=1; }
       [ ! -e "$S/qml/pages/UpdateCheckDialog.qml" ] || { echo "update check dialog installed"; bad=1; }
     fi
-    if [ "$PACKAGE" = harbour-threesea-d ]; then
+    if [ "$PACKAGE" = harbour-threesail-d ]; then
       for p in $(grep -v -e "^#" -e "^\$" /in/main-app-pages.txt); do
         [ ! -e "$S/qml/$p" ] || { echo "main app page installed: /$S/qml/$p"; bad=1; }
       done

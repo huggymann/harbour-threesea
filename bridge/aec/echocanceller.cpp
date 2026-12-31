@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Compiled as C++17 (harbour-threesea.pro, `aec` compiler): webrtc-audio-processing needs it.
+// Compiled as C++17 (harbour-threesail.pro, `aec` compiler): webrtc-audio-processing needs it.
 #include "echocanceller.h"
 
 #include <atomic>

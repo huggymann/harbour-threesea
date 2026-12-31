@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-only
-# French texts for translations/harbour-threesea-fr.ts. Fills in what this table knows, keeps
+# French texts for translations/harbour-threesail-fr.ts. Fills in what this table knows, keeps
 # everything else as it is, so lupdate's new entries can be added here. Run after
 # scripts/update-translations.sh, as the last step (it writes the file in the repository's
 # layout). Style: Sailfish OS French (vouvoiement, typographie française: fill() puts a
@@ -176,11 +176,11 @@ FR = {
         ("Restore ID backup",
          "Restaurer une sauvegarde d’ID"),
     "threesea-he-welcome":
-        ("Welcome to Threesea",
-         "Bienvenue dans Threesea"),
+        ("Welcome to Threesail",
+         "Bienvenue dans Threesail"),
     "threesea-la-license-intro":
-        ("Threesea is an unofficial Threema client for Sailfish OS. It needs a Threema Libre license key, which you can buy in the Threema Shop (shop.threema.ch).",
-         "Threesea est un client Threema non officiel pour Sailfish OS. Il lui faut une clé de licence Threema Libre, que vous pouvez acheter dans la boutique Threema (shop.threema.ch)."),
+        ("Threesail is an unofficial Threema client for Sailfish OS. It needs a Threema Libre license key, which you can buy in the Threema Shop (shop.threema.ch).",
+         "Threesail est un client Threema non officiel pour Sailfish OS. Il lui faut une clé de licence Threema Libre, que vous pouvez acheter dans la boutique Threema (shop.threema.ch)."),
     "threesea-la-license-key":
         ("License key",
          "Clé de licence"),
@@ -290,8 +290,8 @@ FR = {
         ("Export ID backup",
          "Exporter la sauvegarde d’ID"),
     "threesea-la-startup-failed":
-        ("Threesea could not start",
-         "Threesea n’a pas pu démarrer"),
+        ("Threesail could not start",
+         "Threesail n’a pas pu démarrer"),
     "threesea-la-location":
         ("Location",
          "Position"),
@@ -326,8 +326,8 @@ FR = {
         ("Keep running in the background",
          "Garder actif en arrière-plan"),
     "threesea-la-keep-running-description":
-        ("Threesea stays connected after you close it, so new messages arrive right away. After you turn on the phone, it connects once you open it. Uses more battery.",
-         "Threesea reste connecté après sa fermeture, pour que les nouveaux messages arrivent tout de suite. Après l’allumage du téléphone, il se connecte dès que vous l’ouvrez. Consomme davantage de batterie."),
+        ("Threesail stays connected after you close it, so new messages arrive right away. After you turn on the phone, it connects once you open it. Uses more battery.",
+         "Threesail reste connecté après sa fermeture, pour que les nouveaux messages arrivent tout de suite. Après l’allumage du téléphone, il se connecte dès que vous l’ouvrez. Consomme davantage de batterie."),
     "threesea-la-status-fs-established":
         ("Perfect Forward Secrecy is active for this chat.",
          "La confidentialité persistante est active pour cette discussion."),
@@ -959,8 +959,8 @@ FR = {
         ("Lock the app",
          "Verrouiller l’application"),
     "threesea-la-lock-app-description":
-        ("Ask when Threesea starts, and when you come back to it after the time you choose. Private chats always ask.",
-         "Déverrouillage demandé au démarrage de Threesea, et quand vous y revenez après le délai choisi. Les discussions privées le demandent toujours."),
+        ("Ask when Threesail starts, and when you come back to it after the time you choose. Private chats always ask.",
+         "Déverrouillage demandé au démarrage de Threesail, et quand vous y revenez après le délai choisi. Les discussions privées le demandent toujours."),
     "threesea-la-lock-after":
         ("Lock",
          "Verrouiller"),
@@ -989,8 +989,8 @@ FR = {
         ("Enter your PIN",
          "Saisissez votre code PIN"),
     "threesea-la-locked-notification":
-        ("Threesea is locked",
-         "Threesea est verrouillé"),
+        ("Threesail is locked",
+         "Threesail est verrouillé"),
     "threesea-la-locked-notification-body":
         ("Open it and enter your PIN or passphrase to receive messages.",
          "Ouvrez-le et saisissez votre code PIN ou votre phrase secrète pour recevoir les messages."),
@@ -1398,8 +1398,8 @@ FR = {
         ("Save to Gallery",
          "Enregistrer dans la galerie"),
     "threesea-la-auto-save-description":
-        ("Received photos and videos are also saved, unencrypted, to the Threesea folder in Pictures.",
-         "Les photos et vidéos reçues sont aussi enregistrées, non chiffrées, dans le dossier Threesea des images."),
+        ("Received photos and videos are also saved, unencrypted, to the Threesail folder in Pictures.",
+         "Les photos et vidéos reçues sont aussi enregistrées, non chiffrées, dans le dossier Threesail des images."),
     "threesea-se-storage":
         ("Storage",
          "Stockage"),
@@ -1467,8 +1467,8 @@ FR = {
         ("IPv6",
          "IPv6"),
     "threesea-la-ipv6-description":
-        ("Messages, files and calls use IPv6 where the network has it. Off: Threesea uses IPv4 for them.",
-         "Les messages, les fichiers et les appels utilisent IPv6 là où le réseau le propose. Désactivé : Threesea utilise IPv4 pour eux."),
+        ("Messages, files and calls use IPv6 where the network has it. Off: Threesail uses IPv4 for them.",
+         "Les messages, les fichiers et les appels utilisent IPv6 là où le réseau le propose. Désactivé : Threesail utilise IPv4 pour eux."),
     "threesea-la-error-not-gif":
         ("This picture is not a GIF.",
          "Cette image n’est pas un GIF."),
@@ -1545,8 +1545,8 @@ FR = {
         ("Which emojis does the computer show?",
          "Quels émojis l’ordinateur affiche-t-il ?"),
     "threesea-la-link-linking":
-        ("Linking. Keep Threesea open until the computer is ready.",
-         "Association en cours. Laissez Threesea ouvert jusqu’à ce que l’ordinateur soit prêt."),
+        ("Linking. Keep Threesail open until the computer is ready.",
+         "Association en cours. Laissez Threesail ouvert jusqu’à ce que l’ordinateur soit prêt."),
     "threesea-la-link-done":
         ("Threema for Desktop is linked.",
          "Threema for Desktop est associé."),
@@ -1775,7 +1775,7 @@ FR = {
          "Ce serveur Threema Web présente un certificat différent de la dernière fois. Ne lui faites confiance que si vous savez que son certificat a été renouvelé ; sinon, revenez en arrière."),
     "threesea-la-web-self-hosted":
         ("This code is for a Threema Web server run by someone other than Threema. Your chats go through it end-to-end encrypted. Allow it only if you run it yourself or trust who does. Its certificate is remembered and you'll be asked if it changes.",
-         "Ce code est celui d’un serveur Threema Web exploité par quelqu’un d’autre que Threema. Vos discussions y transitent chiffrées de bout en bout. Ne l’autorisez que si vous l’exploitez vous-même ou si vous faites confiance à celui qui l’exploite. Son certificat est mémorisé et Threesea vous demandera votre accord s’il change."),
+         "Ce code est celui d’un serveur Threema Web exploité par quelqu’un d’autre que Threema. Vos discussions y transitent chiffrées de bout en bout. Ne l’autorisez que si vous l’exploitez vous-même ou si vous faites confiance à celui qui l’exploite. Son certificat est mémorisé et Threesail vous demandera votre accord s’il change."),
     "threesea-la-web-connecting":
         ("Connecting…",
          "Connexion…"),
@@ -1847,8 +1847,8 @@ FR = {
         ("Detailed",
          "Détaillé"),
     "threesea-la-log-level-description":
-        ("How much Threesea logs, to help find the cause of a problem.",
-         "Quantité d’informations que Threesea consigne, pour aider à trouver la cause d’un problème."),
+        ("How much Threesail logs, to help find the cause of a problem.",
+         "Quantité d’informations que Threesail consigne, pour aider à trouver la cause d’un problème."),
     "threesea-se-disclaimer":
         ("Disclaimer",
          "Avertissement"),
@@ -1856,11 +1856,11 @@ FR = {
         ("Made with Claude Code (Anthropic) and audited with OpenAI Codex, directed and tested by a human maintainer. A research and experimentation project.",
          "Réalisé avec Claude Code (Anthropic) et audité avec OpenAI Codex, sous la direction d’un mainteneur humain qui l’a aussi testé. Un projet de recherche et d’expérimentation."),
     "threesea-la-disclaimer-warranty":
-        ("AI makes mistakes, also in security-relevant code. There is no warranty: you use Threesea at your own risk.",
-         "L’IA se trompe, y compris dans le code lié à la sécurité. Il n’y a aucune garantie : vous utilisez Threesea à vos propres risques."),
+        ("AI makes mistakes, also in security-relevant code. There is no warranty: you use Threesail at your own risk.",
+         "L’IA se trompe, y compris dans le code lié à la sécurité. Il n’y a aucune garantie : vous utilisez Threesail à vos propres risques."),
     "threesea-la-disclaimer-threema":
-        ("Unofficial: not affiliated with, endorsed or supported by Threema AG. Threema doesn't actively block third-party apps that play fair, as Threesea aims to, but that isn't a permission. Keep a backup of your ID.",
-         "Non officiel : ni affilié à Threema AG, ni approuvé ni soutenu par elle. Threema ne bloque pas activement les applications tierces qui jouent franc jeu, ce que Threesea s’efforce de faire, mais ce n’est pas une autorisation. Conservez une sauvegarde de votre ID."),
+        ("Unofficial: not affiliated with, endorsed or supported by Threema AG. Threema doesn't actively block third-party apps that play fair, as Threesail aims to, but that isn't a permission. Keep a backup of your ID.",
+         "Non officiel : ni affilié à Threema AG, ni approuvé ni soutenu par elle. Threema ne bloque pas activement les applications tierces qui jouent franc jeu, ce que Threesail s’efforce de faire, mais ce n’est pas une autorisation. Conservez une sauvegarde de votre ID."),
     "threesea-se-credits":
         ("Credits",
          "Remerciements"),
@@ -1892,8 +1892,8 @@ FR = {
         ("The “AI generated” label is the European Commission's icon for AI-generated content.",
          "Le label « AI generated » est l’icône de la Commission européenne pour les contenus générés par IA."),
     "threesea-la-update-notification":
-        ("Threesea %1 is available",
-         "Threesea %1 est disponible"),
+        ("Threesail %1 is available",
+         "Threesail %1 est disponible"),
     "threesea-la-update-notification-body":
         ("Tap for details and the download page.",
          "Touchez pour les détails et la page de téléchargement."),
@@ -1901,8 +1901,8 @@ FR = {
         ("Check for updates now",
          "Rechercher les mises à jour maintenant"),
     "threesea-la-keep-running-description-full":
-        ("Threesea starts when you turn on the phone and stays connected after you close it, so new messages arrive right away. Uses more battery.",
-         "Threesea démarre à l’allumage du téléphone et reste connecté après sa fermeture, pour que les nouveaux messages arrivent tout de suite. Consomme davantage de batterie."),
+        ("Threesail starts when you turn on the phone and stays connected after you close it, so new messages arrive right away. Uses more battery.",
+         "Threesail démarre à l’allumage du téléphone et reste connecté après sa fermeture, pour que les nouveaux messages arrivent tout de suite. Consomme davantage de batterie."),
     "threesea-se-updates":
         ("Updates",
          "Mises à jour"),
@@ -1910,8 +1910,8 @@ FR = {
         ("Check for updates",
          "Rechercher les mises à jour"),
     "threesea-la-update-check-description":
-        ("Once a day, Threesea asks GitHub whether a newer version has been released, and tells you. GitHub sees your IP address; nothing else about you is sent.",
-         "Une fois par jour, Threesea demande à GitHub si une version plus récente est parue, et vous le dit. GitHub voit votre adresse IP ; rien d’autre vous concernant n’est envoyé."),
+        ("Once a day, Threesail asks GitHub whether a newer version has been released, and tells you. GitHub sees your IP address; nothing else about you is sent.",
+         "Une fois par jour, Threesail demande à GitHub si une version plus récente est parue, et vous le dit. GitHub voit votre adresse IP ; rien d’autre vous concernant n’est envoyé."),
     "threesea-la-update-open":
         ("Open download page",
          "Ouvrir la page de téléchargement"),
@@ -1925,8 +1925,8 @@ FR = {
         ("Check for updates?",
          "Rechercher les mises à jour ?"),
     "threesea-la-update-ask-text":
-        ("This version of Threesea comes from GitHub, so it isn't updated by a store. Once a day, Threesea can ask GitHub whether a newer version has been released and tell you; you install it yourself. GitHub sees your IP address; nothing else about you is sent. You can change this in Settings, Advanced.",
-         "Cette version de Threesea vient de GitHub : aucune boutique ne la met à jour. Une fois par jour, Threesea peut demander à GitHub si une version plus récente est parue et vous le dire ; vous l’installez vous-même. GitHub voit votre adresse IP ; rien d’autre vous concernant n’est envoyé. Vous pouvez changer cela dans Paramètres, Avancé."),
+        ("This version of Threesail comes from GitHub, so it isn't updated by a store. Once a day, Threesail can ask GitHub whether a newer version has been released and tell you; you install it yourself. GitHub sees your IP address; nothing else about you is sent. You can change this in Settings, Advanced.",
+         "Cette version de Threesail vient de GitHub : aucune boutique ne la met à jour. Une fois par jour, Threesail peut demander à GitHub si une version plus récente est parue et vous le dire ; vous l’installez vous-même. GitHub voit votre adresse IP ; rien d’autre vous concernant n’est envoyé. Vous pouvez changer cela dans Paramètres, Avancé."),
     "threesea-la-update-newest":
         ("Newest version",
          "Version la plus récente"),
@@ -2178,8 +2178,8 @@ FR = {
         ("No entries",
          "Aucune entrée"),
     "threesea-la-log-empty-hint":
-        ("What Threesea logs appears here. Settings → Advanced sets how much that is.",
-         "Ce que Threesea consigne apparaît ici. Paramètres → Avancé règle la quantité."),
+        ("What Threesail logs appears here. Settings → Advanced sets how much that is.",
+         "Ce que Threesail consigne apparaît ici. Paramètres → Avancé règle la quantité."),
     "threesea-se-encryption":
         ("Encryption",
          "Chiffrement"),
@@ -2385,17 +2385,17 @@ FR = {
         ("Add to favourite stickers",
          "Ajouter aux autocollants favoris"),
     "threesea-la-license-notification":
-        ("Threesea is offline",
-         "Threesea est hors ligne"),
+        ("Threesail is offline",
+         "Threesail est hors ligne"),
     "threesea-la-license-notification-body":
-        ("Threema no longer accepts this license key. Open Threesea to check it.",
-         "Threema n’accepte plus cette clé de licence. Ouvrez Threesea pour la vérifier."),
+        ("Threema no longer accepts this license key. Open Threesail to check it.",
+         "Threema n’accepte plus cette clé de licence. Ouvrez Threesail pour la vérifier."),
     "threesea-he-license-key":
         ("License key",
          "Clé de licence"),
     "threesea-la-license-refused":
-        ("Threesea stays offline until a license key is accepted. Your chats stay on this device.",
-         "Threesea reste hors ligne jusqu’à ce qu’une clé de licence soit acceptée. Vos discussions restent sur cet appareil."),
+        ("Threesail stays offline until a license key is accepted. Your chats stay on this device.",
+         "Threesail reste hors ligne jusqu’à ce qu’une clé de licence soit acceptée. Vos discussions restent sur cet appareil."),
     "threesea-la-spam-reported":
         ("Reported to Threema as spam.",
          "Signalé à Threema comme spam."),
@@ -2608,8 +2608,8 @@ FR = {
         ("No emoji found",
          "Aucun émoji trouvé"),
     "threesea-la-upgrading-hint":
-        ("Updating the stored chats. This can take a moment; keep Threesea open.",
-         "Mise à jour des discussions enregistrées. Cela peut prendre un moment ; laissez Threesea ouvert."),
+        ("Updating the stored chats. This can take a moment; keep Threesail open.",
+         "Mise à jour des discussions enregistrées. Cela peut prendre un moment ; laissez Threesail ouvert."),
     "threesea-la-error-text-too-long":
         ("The text is too long. Shorten it and try again.",
          "Le texte est trop long. Raccourcissez-le et réessayez."),
@@ -2698,26 +2698,26 @@ FR = {
         ("Link to your Threema app",
          "Associer à votre app Threema"),
     "threesea-la-link-setup-intro":
-        ("Threesea D works beside the Threema app you already use, with the same ID and chats, like Threema for Desktop. In that app, open Settings → Linked devices, tap Link device and scan this code.",
-         "Threesea D fonctionne à côté de l’app Threema que vous utilisez déjà, avec le même ID et les mêmes discussions, comme Threema for Desktop. Dans cette app, ouvrez Paramètres → Appareils associés, touchez Associer un appareil et scannez ce code."),
+        ("Threesail D works beside the Threema app you already use, with the same ID and chats, like Threema for Desktop. In that app, open Settings → Linked devices, tap Link device and scan this code.",
+         "Threesail D fonctionne à côté de l’app Threema que vous utilisez déjà, avec le même ID et les mêmes discussions, comme Threema for Desktop. Dans cette app, ouvrez Paramètres → Appareils associés, touchez Associer un appareil et scannez ce code."),
     "threesea-la-link-setup-verify":
-        ("Check that your Threema app shows these emojis and confirm them there. Keep Threesea D open until your chats are here.",
-         "Vérifiez que votre app Threema affiche ces emojis et confirmez-les là-bas. Gardez Threesea D ouvert jusqu’à ce que vos discussions soient là."),
+        ("Check that your Threema app shows these emojis and confirm them there. Keep Threesail D open until your chats are here.",
+         "Vérifiez que votre app Threema affiche ces emojis et confirmez-les là-bas. Gardez Threesail D ouvert jusqu’à ce que vos discussions soient là."),
     "threesea-bt-link-setup-again":
         ("Try again",
          "Réessayer"),
     "threesea-la-error-main-app-only":
-        ("Threesea D is a linked device: do this in your Threema app.",
-         "Threesea D est un appareil associé : faites-le dans votre app Threema."),
+        ("Threesail D is a linked device: do this in your Threema app.",
+         "Threesail D est un appareil associé : faites-le dans votre app Threema."),
     "threesea-la-error-linked-device-only":
         ("This is done only on a linked device.",
          "Cela ne se fait que sur un appareil associé."),
     "threesea-la-dropped-from-group":
-        ("Threesea D was removed from your ID's linked devices, so its data on this phone was deleted. To use it again, link it in your Threema app.",
-         "Threesea D a été retiré des appareils associés à votre ID ; ses données sur ce téléphone ont donc été supprimées. Pour l’utiliser à nouveau, associez-le dans votre app Threema."),
+        ("Threesail D was removed from your ID's linked devices, so its data on this phone was deleted. To use it again, link it in your Threema app.",
+         "Threesail D a été retiré des appareils associés à votre ID ; ses données sur ce téléphone ont donc été supprimées. Pour l’utiliser à nouveau, associez-le dans votre app Threema."),
     "threesea-la-dropped-from-group-notification":
-        ("Threesea D is no longer linked",
-         "Threesea D n’est plus associé"),
+        ("Threesail D is no longer linked",
+         "Threesail D n’est plus associé"),
     "threesea-me-remove-this-device":
         ("Remove this device",
          "Retirer cet appareil"),
@@ -2725,38 +2725,38 @@ FR = {
         ("Removing this device",
          "Retrait de cet appareil"),
     "threesea-la-remove-device-goes":
-        ("This removes Threesea D from your ID's linked devices and deletes your contacts, chats, media and settings from this device.",
-         "Cela retire Threesea D des appareils associés à votre ID et supprime vos contacts, discussions, médias et paramètres de cet appareil."),
+        ("This removes Threesail D from your ID's linked devices and deletes your contacts, chats, media and settings from this device.",
+         "Cela retire Threesail D des appareils associés à votre ID et supprime vos contacts, discussions, médias et paramètres de cet appareil."),
     "threesea-la-remove-device-stays":
-        ("Your ID, its chats and your other devices stay as they are in your Threema app. You can link Threesea D again later; messages from before that stay on your other devices.",
-         "Votre ID, ses discussions et vos autres appareils restent tels quels dans votre app Threema. Vous pourrez associer Threesea D à nouveau plus tard ; les messages d’avant restent sur vos autres appareils."),
+        ("Your ID, its chats and your other devices stay as they are in your Threema app. You can link Threesail D again later; messages from before that stay on your other devices.",
+         "Votre ID, ses discussions et vos autres appareils restent tels quels dans votre app Threema. Vous pourrez associer Threesail D à nouveau plus tard ; les messages d’avant restent sur vos autres appareils."),
     "threesea-la-remove-device-stays-files":
-        ("Pictures saved to the Threesea D folder in Pictures, and files you exported, stay on this device.",
-         "Les images enregistrées dans le dossier Threesea D des Images, et les fichiers exportés, restent sur cet appareil."),
+        ("Pictures saved to the Threesail D folder in Pictures, and files you exported, stay on this device.",
+         "Les images enregistrées dans le dossier Threesail D des Images, et les fichiers exportés, restent sur cet appareil."),
     "threesea-la-remove-device-understood":
         ("Remove this device and its data",
          "Retirer cet appareil et ses données"),
     "threesea-la-remove-device-remains":
-        ("This phone could not reach the server, so Threesea D may still be listed as linked. Remove it in your Threema app under Linked devices.",
-         "Ce téléphone n’a pas pu joindre le serveur : Threesea D figure peut-être encore parmi les appareils associés. Retirez-le dans votre app Threema, sous Appareils associés."),
+        ("This phone could not reach the server, so Threesail D may still be listed as linked. Remove it in your Threema app under Linked devices.",
+         "Ce téléphone n’a pas pu joindre le serveur : Threesail D figure peut-être encore parmi les appareils associés. Retirez-le dans votre app Threema, sous Appareils associés."),
     "threesea-la-qr-main-app-only":
-        ("Threesea D is a linked device. Link Threema Web or Threema for Desktop, or use an ID backup, in your Threema app.",
-         "Threesea D est un appareil associé. Associez Threema Web ou Threema for Desktop, ou utilisez une sauvegarde d’ID, dans votre app Threema."),
+        ("Threesail D is a linked device. Link Threema Web or Threema for Desktop, or use an ID backup, in your Threema app.",
+         "Threesail D est un appareil associé. Associez Threema Web ou Threema for Desktop, ou utilisez une sauvegarde d’ID, dans votre app Threema."),
     "threesea-la-app-lock-about-linked":
-        ("With a lock you can also make chats private: they are hidden from the chat list and are opened from its bottom menu. If you forget the app lock's PIN or passphrase, the way back in is to delete Threesea D's data folder .local/share/org.threesea/harbour-threesea-d with the chats and media in it, restart the phone and link Threesea D again in your Threema app, where you remove its old entry under Linked devices. A passphrase for the stored data stays set: Threesea D asks for it first.",
-         "Avec un verrouillage, vous pouvez aussi rendre des discussions privées : elles sont masquées dans la liste des discussions et s’ouvrent depuis son menu du bas. Si vous oubliez le code PIN ou la phrase secrète du verrouillage, le seul moyen de revenir est de supprimer le dossier de données de Threesea D, .local/share/org.threesea/harbour-threesea-d, avec les discussions et les médias qu’il contient, de redémarrer le téléphone et d’associer à nouveau Threesea D dans votre app Threema, où vous retirez son ancienne entrée sous Appareils associés. Une phrase secrète pour les données enregistrées reste définie : Threesea D la demande d’abord."),
+        ("With a lock you can also make chats private: they are hidden from the chat list and are opened from its bottom menu. If you forget the app lock's PIN or passphrase, the way back in is to delete Threesail D's data folder .local/share/org.threesail/harbour-threesail-d with the chats and media in it, restart the phone and link Threesail D again in your Threema app, where you remove its old entry under Linked devices. A passphrase for the stored data stays set: Threesail D asks for it first.",
+         "Avec un verrouillage, vous pouvez aussi rendre des discussions privées : elles sont masquées dans la liste des discussions et s’ouvrent depuis son menu du bas. Si vous oubliez le code PIN ou la phrase secrète du verrouillage, le seul moyen de revenir est de supprimer le dossier de données de Threesail D, .local/share/org.threesail/harbour-threesail-d, avec les discussions et les médias qu’il contient, de redémarrer le téléphone et d’associer à nouveau Threesail D dans votre app Threema, où vous retirez son ancienne entrée sous Appareils associés. Une phrase secrète pour les données enregistrées reste définie : Threesail D la demande d’abord."),
     "threesea-la-data-passphrase-note-linked":
-        ("If you forget it, Threesea D can start fresh only without what it has stored on this phone, and is then linked again in your Threema app.",
-         "Si vous l’oubliez, Threesea D ne peut repartir de zéro que sans ce qu’il a enregistré sur ce téléphone, et il est alors associé à nouveau dans votre app Threema."),
+        ("If you forget it, Threesail D can start fresh only without what it has stored on this phone, and is then linked again in your Threema app.",
+         "Si vous l’oubliez, Threesail D ne peut repartir de zéro que sans ce qu’il a enregistré sur ce téléphone, et il est alors associé à nouveau dans votre app Threema."),
     "threesea-la-data-passphrase-about-linked":
-        ("Your messages are stored encrypted with a key that is kept encrypted with this passphrase. Threesea D asks for it every time it starts, also after restarting the phone or deleting its data folder, and only this passphrase opens it. It receives messages once it is entered. If you forget it, pull down where it is asked for to start fresh, without what Threesea D has stored on this phone, and link it again in your Threema app.",
-         "Vos messages sont enregistrés chiffrés avec une clé elle-même chiffrée par cette phrase secrète. Threesea D la demande à chaque démarrage, y compris après un redémarrage du téléphone ou la suppression de son dossier de données, et seule cette phrase secrète l’ouvre. Il reçoit les messages une fois qu’elle est saisie. Si vous l’oubliez, tirez vers le bas là où elle est demandée pour repartir de zéro, sans ce que Threesea D a enregistré sur ce téléphone, puis associez-le à nouveau dans votre app Threema."),
+        ("Your messages are stored encrypted with a key that is kept encrypted with this passphrase. Threesail D asks for it every time it starts, also after restarting the phone or deleting its data folder, and only this passphrase opens it. It receives messages once it is entered. If you forget it, pull down where it is asked for to start fresh, without what Threesail D has stored on this phone, and link it again in your Threema app.",
+         "Vos messages sont enregistrés chiffrés avec une clé elle-même chiffrée par cette phrase secrète. Threesail D la demande à chaque démarrage, y compris après un redémarrage du téléphone ou la suppression de son dossier de données, et seule cette phrase secrète l’ouvre. Il reçoit les messages une fois qu’elle est saisie. Si vous l’oubliez, tirez vers le bas là où elle est demandée pour repartir de zéro, sans ce que Threesail D a enregistré sur ce téléphone, puis associez-le à nouveau dans votre app Threema."),
     "threesea-la-start-fresh-goes-linked":
-        ("This deletes Threesea D's own data on this phone: chats, contacts, media and settings. Pictures saved to your folders stay.",
-         "Ceci supprime les données propres à Threesea D sur ce téléphone : discussions, contacts, médias et paramètres. Les images enregistrées dans vos dossiers restent."),
+        ("This deletes Threesail D's own data on this phone: chats, contacts, media and settings. Pictures saved to your folders stay.",
+         "Ceci supprime les données propres à Threesail D sur ce téléphone : discussions, contacts, médias et paramètres. Les images enregistrées dans vos dossiers restent."),
     "threesea-la-start-fresh-comes-back-linked":
-        ("You can then link Threesea D again in your Threema app. Messages from before that stay on your other devices.",
-         "Vous pourrez ensuite associer à nouveau Threesea D dans votre app Threema. Les messages d’avant restent sur vos autres appareils."),
+        ("You can then link Threesail D again in your Threema app. Messages from before that stay on your other devices.",
+         "Vous pourrez ensuite associer à nouveau Threesail D dans votre app Threema. Les messages d’avant restent sur vos autres appareils."),
     "threesea-la-start-fresh-listed-linked":
         ("Your Threema app still lists this device under Linked devices: remove it there.",
          "Votre app Threema affiche encore cet appareil sous Appareils associés : retirez-le là."),
@@ -2788,14 +2788,14 @@ FR = {
         ("Updating the stored chats needs more free space. Free some space; the chats stay as they were until then.",
          "La mise à jour des discussions enregistrées demande plus d’espace libre. Libérez de l’espace ; d’ici là, les discussions restent telles quelles."),
     "threesea-la-error-store-too-new":
-        ("This version of Threesea is older than your stored data. Install the newest version.",
-         "Cette version de Threesea est plus ancienne que vos données enregistrées. Installez la version la plus récente."),
+        ("This version of Threesail is older than your stored data. Install the newest version.",
+         "Cette version de Threesail est plus ancienne que vos données enregistrées. Installez la version la plus récente."),
     "threesea-la-error-store-key":
-        ("The stored data could not be opened: the key does not fit, or the file is damaged. Threesea leaves the data as it is. It is worth closing Threesea and opening it again, then restarting the phone.",
-         "Les données enregistrées n’ont pas pu être ouvertes : la clé ne correspond pas, ou le fichier est endommagé. Threesea laisse les données telles quelles. Essayez de fermer puis rouvrir Threesea, puis de redémarrer le téléphone."),
+        ("The stored data could not be opened: the key does not fit, or the file is damaged. Threesail leaves the data as it is. It is worth closing Threesail and opening it again, then restarting the phone.",
+         "Les données enregistrées n’ont pas pu être ouvertes : la clé ne correspond pas, ou le fichier est endommagé. Threesail laisse les données telles quelles. Essayez de fermer puis rouvrir Threesail, puis de redémarrer le téléphone."),
     "threesea-la-error-store-damaged":
-        ("Part of the stored data could not be read. It may be damaged. Threesea leaves the data as it is. It is worth closing Threesea and opening it again, then restarting the phone.",
-         "Une partie des données enregistrées n’a pas pu être lue. Elle est peut-être endommagée. Threesea laisse les données telles quelles. Essayez de fermer puis rouvrir Threesea, puis de redémarrer le téléphone."),
+        ("Part of the stored data could not be read. It may be damaged. Threesail leaves the data as it is. It is worth closing Threesail and opening it again, then restarting the phone.",
+         "Une partie des données enregistrées n’a pas pu être lue. Elle est peut-être endommagée. Threesail laisse les données telles quelles. Essayez de fermer puis rouvrir Threesail, puis de redémarrer le téléphone."),
     "threesea-la-error-store-unreadable":
         ("The stored data could not be read. Check that the phone has free storage.",
          "Les données enregistrées n’ont pas pu être lues. Vérifiez que le téléphone a de l’espace libre."),
@@ -2803,11 +2803,11 @@ FR = {
         ("The stored data could not be opened.",
          "Les données enregistrées n’ont pas pu être ouvertes."),
     "threesea-la-error-key-missing":
-        ("The key to the stored data was not found in the phone's key storage, so the data could not be opened. Threesea leaves the data as it is. It is worth closing Threesea and opening it again, then restarting the phone.",
-         "La clé des données enregistrées est introuvable dans le stockage des clés du téléphone : les données n’ont pas pu être ouvertes. Threesea laisse les données telles quelles. Essayez de fermer puis rouvrir Threesea, puis de redémarrer le téléphone."),
+        ("The key to the stored data was not found in the phone's key storage, so the data could not be opened. Threesail leaves the data as it is. It is worth closing Threesail and opening it again, then restarting the phone.",
+         "La clé des données enregistrées est introuvable dans le stockage des clés du téléphone : les données n’ont pas pu être ouvertes. Threesail laisse les données telles quelles. Essayez de fermer puis rouvrir Threesail, puis de redémarrer le téléphone."),
     "threesea-la-error-secrets":
-        ("Threesea could not get the key to its data from the phone's key storage. Allow the access if the phone asks for it.",
-         "Threesea n’a pas pu obtenir la clé de ses données depuis le stockage des clés du téléphone. Autorisez l’accès si le téléphone le demande."),
+        ("Threesail could not get the key to its data from the phone's key storage. Allow the access if the phone asks for it.",
+         "Threesail n’a pas pu obtenir la clé de ses données depuis le stockage des clés du téléphone. Autorisez l’accès si le téléphone le demande."),
     "threesea-la-error-internal-plain":
         ("Something went wrong.",
          "Quelque chose s’est mal passé."),
@@ -2885,8 +2885,8 @@ FR = {
         ("The file could not be downloaded. It may no longer be on the server.",
          "Le fichier n’a pas pu être téléchargé. Il n’est peut-être plus sur le serveur."),
     "threesea-la-send-in-turn-failed":
-        ("Threesea did not send everything",
-         "Threesea n’a pas tout envoyé"),
+        ("Threesail did not send everything",
+         "Threesail n’a pas tout envoyé"),
     "threesea-la-not-sent-to-chats":
         ("Not everything went to %n chat(s)",
          ("Tout n’est pas parti vers %n discussion",
@@ -2900,7 +2900,7 @@ FR = {
          "Certaines discussions n’ont pas reçu ce que vous leur avez envoyé. Envoyez-le-leur à nouveau."),
     "threesea-la-locked-notification-reply-body":
         ("Open it and enter your PIN or passphrase to send your reply and receive messages.",
-         "Ouvrez Threesea et saisissez votre code PIN ou votre phrase secrète pour envoyer votre réponse et recevoir les messages."),
+         "Ouvrez Threesail et saisissez votre code PIN ou votre phrase secrète pour envoyer votre réponse et recevoir les messages."),
     "threesea-la-startup-failed-notification-body":
         ("Open it to see why. Messages arrive again once it runs.",
          "Ouvrez-le pour savoir pourquoi. Les messages arrivent à nouveau dès qu’il fonctionne."),
@@ -2915,11 +2915,11 @@ FR = {
         ("Threema's server keeps closing the connection during login.",
          "Le serveur de Threema ferme sans cesse la connexion pendant l’identification."),
     "threesea-la-reason-another-connection":
-        ("Another device keeps taking over this Threema ID. An ID works on one phone at a time, so Threesea tries again every 10 minutes.",
-         "Un autre appareil reprend sans cesse cet ID Threema. Un ID fonctionne sur un seul téléphone à la fois : Threesea réessaie toutes les 10 minutes."),
+        ("Another device keeps taking over this Threema ID. An ID works on one phone at a time, so Threesail tries again every 10 minutes.",
+         "Un autre appareil reprend sans cesse cet ID Threema. Un ID fonctionne sur un seul téléphone à la fois : Threesail réessaie toutes les 10 minutes."),
     "threesea-la-reason-mediator-version":
-        ("Threema's server for linked devices no longer accepts this version of Threesea.",
-         "Le serveur de Threema pour les appareils associés n’accepte plus cette version de Threesea."),
+        ("Threema's server for linked devices no longer accepts this version of Threesail.",
+         "Le serveur de Threema pour les appareils associés n’accepte plus cette version de Threesail."),
     "threesea-la-reason-mediator-device-limit":
         ("Threema's server for linked devices turned this device away: this Threema ID has reached its limit of linked devices.",
          "Le serveur de Threema pour les appareils associés a refusé cet appareil : cet ID Threema a atteint sa limite d’appareils associés."),
@@ -2945,14 +2945,14 @@ FR = {
         ("Phone number confirmed",
          "Numéro de téléphone confirmé"),
     "threesea-la-share-before-setup":
-        ("Set up Threesea first, then share this again",
-         "Configurez d’abord Threesea, puis partagez cela à nouveau"),
+        ("Set up Threesail first, then share this again",
+         "Configurez d’abord Threesail, puis partagez cela à nouveau"),
     "threesea-la-storage-problem-title":
         ("Saving messages failed",
          "L’enregistrement des messages a échoué"),
     "threesea-la-storage-problem-body":
-        ("Threesea can't write to its data, so new messages wait on the server, for a limited time. Check that this device has free storage. The log in Settings, Advanced has the error code.",
-         "Threesea ne peut pas écrire dans ses données : les nouveaux messages attendent sur le serveur, pour une durée limitée. Vérifiez que cet appareil a de l’espace libre. Le journal dans Paramètres, Avancé contient le code d’erreur."),
+        ("Threesail can't write to its data, so new messages wait on the server, for a limited time. Check that this device has free storage. The log in Settings, Advanced has the error code.",
+         "Threesail ne peut pas écrire dans ses données : les nouveaux messages attendent sur le serveur, pour une durée limitée. Vérifiez que cet appareil a de l’espace libre. Le journal dans Paramètres, Avancé contient le code d’erreur."),
     "threesea-la-web-connected-notification":
         ("Connected to Threema Web",
          "Connecté à Threema Web"),
@@ -2974,19 +2974,19 @@ FR = {
          "Répondre"),
     "threesea-la-app-locked-reply-body":
         ("Open it and enter your PIN or passphrase to send your reply.",
-         "Ouvrez Threesea et saisissez votre code PIN ou votre phrase secrète pour envoyer votre réponse."),
+         "Ouvrez Threesail et saisissez votre code PIN ou votre phrase secrète pour envoyer votre réponse."),
     "threesea-la-updated":
-        ("Threesea was updated",
-         "Threesea a été mis à jour"),
+        ("Threesail was updated",
+         "Threesail a été mis à jour"),
     "threesea-la-removed":
-        ("Threesea was removed from this device",
-         "Threesea a été supprimé de cet appareil"),
+        ("Threesail was removed from this device",
+         "Threesail a été supprimé de cet appareil"),
     "threesea-la-reply-not-sent":
         ("Your reply was not sent",
          "Votre réponse n’a pas été envoyée"),
     "threesea-la-app-locked-body":
         ("Something new has arrived. Open it and enter your PIN or passphrase to see it.",
-         "Du nouveau est arrivé. Ouvrez Threesea et saisissez votre code PIN ou votre phrase secrète pour le voir."),
+         "Du nouveau est arrivé. Ouvrez Threesail et saisissez votre code PIN ou votre phrase secrète pour le voir."),
     "threesea-la-removed-body":
         ("Close it to end it.",
          "Fermez-le pour le quitter."),
@@ -3000,32 +3000,32 @@ FR = {
         ("Open it to receive messages again.",
          "Ouvrez-le pour recevoir à nouveau les messages."),
     "threesea-la-reply-not-sent-ended-kept":
-        ("Threesea ended before sending it. Your text is kept as a draft in its chat.",
-         "Threesea s’est arrêté avant de l’envoyer. Votre texte est conservé comme brouillon dans sa discussion."),
+        ("Threesail ended before sending it. Your text is kept as a draft in its chat.",
+         "Threesail s’est arrêté avant de l’envoyer. Votre texte est conservé comme brouillon dans sa discussion."),
     "threesea-la-reply-not-sent-ended":
-        ("Threesea ended before sending it. Write it again in the chat.",
-         "Threesea s’est arrêté avant de l’envoyer. Écrivez-la à nouveau dans la discussion."),
+        ("Threesail ended before sending it. Write it again in the chat.",
+         "Threesail s’est arrêté avant de l’envoyer. Écrivez-la à nouveau dans la discussion."),
     "threesea-la-delete-data-linked-remain":
         ("This phone could not reach the server, so your linked devices stay linked to this ID.",
          "Ce téléphone n’a pas pu joindre le serveur : vos appareils associés restent associés à cet ID."),
     "threesea-la-reply-not-sent-body":
-        ("Threesea could not start. Open it to see why.",
-         "Threesea n’a pas pu démarrer. Ouvrez-le pour savoir pourquoi."),
+        ("Threesail could not start. Open it to see why.",
+         "Threesail n’a pas pu démarrer. Ouvrez-le pour savoir pourquoi."),
     "threesea-la-reply-not-sent-yet":
-        ("It is sent when you next open Threesea.",
-         "Elle sera envoyée à la prochaine ouverture de Threesea."),
+        ("It is sent when you next open Threesail.",
+         "Elle sera envoyée à la prochaine ouverture de Threesail."),
     "threesea-la-reply-not-sent-kept":
         ("%1 Your text is kept as a draft in the chat.",
          "%1 Votre texte est conservé comme brouillon dans la discussion."),
     "threesea-la-reply-not-sent-late":
-        ("It reached Threesea too late. Write it again in the chat.",
-         "Elle est arrivée trop tard à Threesea. Écrivez-la à nouveau dans la discussion."),
+        ("It reached Threesail too late. Write it again in the chat.",
+         "Elle est arrivée trop tard à Threesail. Écrivez-la à nouveau dans la discussion."),
     "threesea-la-share-empty":
         ("What was shared holds nothing to send",
          "Ce qui a été partagé ne contient rien à envoyer"),
     "threesea-la-share-own-files":
-        ("Files of Threesea's own were left out of what was shared",
-         "Des fichiers propres à Threesea ont été écartés de ce qui a été partagé"),
+        ("Files of Threesail's own were left out of what was shared",
+         "Des fichiers propres à Threesail ont été écartés de ce qui a été partagé"),
     "threesea-la-call-route-failed":
         ("The sound could not be switched",
          "Le son n’a pas pu être basculé"),
@@ -3060,8 +3060,8 @@ FR = {
         ("Emoji search terms from threema-android (AGPL-3.0).",
          "Mots-clés de recherche des émojis issus de threema-android (AGPL-3.0)."),
     "threesea-la-license-copyright":
-        ("Copyright © 2026 the Threesea developers. libthreema and the code taken from threema-android: copyright Threema AG.",
-         "Copyright © 2026 les développeurs de Threesea. libthreema et le code repris de threema-android : copyright Threema AG."),
+        ("Copyright © 2026 the Threesail developers. libthreema and the code taken from threema-android: copyright Threema AG.",
+         "Copyright © 2026 les développeurs de Threesail. libthreema et le code repris de threema-android : copyright Threema AG."),
     "threesea-la-license-source":
         ("Source code and bug reports: %1",
          "Code source et signalement de bogues : %1"),
@@ -3075,8 +3075,8 @@ FR = {
         ("Adds this Threema ID to your contacts with the key from Threema's directory. To verify it, scan the QR code in the other person's app.",
          "Ajoute cet ID Threema à vos contacts avec la clé de l’annuaire de Threema. Pour le vérifier, scannez le code QR dans l’application de l’autre personne."),
     "threesea-la-app-lock-about":
-        ("With a lock you can also make chats private: they are hidden from the chat list and are opened from its bottom menu. If you forget the app lock's PIN or passphrase, the way back in is to delete Threesea's data folder .local/share/org.threesea/harbour-threesea with the chats and media in it, restart the phone and restore from a backup. A passphrase for the stored data stays set: Threesea asks for it first.",
-         "Avec un verrouillage, vous pouvez aussi rendre des discussions privées : elles sont masquées dans la liste des discussions et s’ouvrent depuis son menu du bas. Si vous oubliez le code PIN ou la phrase secrète du verrouillage, le seul moyen de revenir est de supprimer le dossier de données de Threesea, .local/share/org.threesea/harbour-threesea, avec les discussions et les médias qu’il contient, de redémarrer le téléphone et de restaurer depuis une sauvegarde. Une phrase secrète pour les données enregistrées reste définie : Threesea la demande d’abord."),
+        ("With a lock you can also make chats private: they are hidden from the chat list and are opened from its bottom menu. If you forget the app lock's PIN or passphrase, the way back in is to delete Threesail's data folder .local/share/org.threesail/harbour-threesail with the chats and media in it, restart the phone and restore from a backup. A passphrase for the stored data stays set: Threesail asks for it first.",
+         "Avec un verrouillage, vous pouvez aussi rendre des discussions privées : elles sont masquées dans la liste des discussions et s’ouvrent depuis son menu du bas. Si vous oubliez le code PIN ou la phrase secrète du verrouillage, le seul moyen de revenir est de supprimer le dossier de données de Threesail, .local/share/org.threesail/harbour-threesail, avec les discussions et les médias qu’il contient, de redémarrer le téléphone et de restaurer depuis une sauvegarde. Une phrase secrète pour les données enregistrées reste définie : Threesail la demande d’abord."),
     "threesea-la-call-interrupted":
         ("Connection interrupted…",
          "Connexion interrompue…"),
@@ -3219,8 +3219,8 @@ FR = {
         ("Restore from Data backup",
          "Restaurer depuis une sauvegarde des données"),
     "threesea-la-restore-data-backup-intro":
-        ("Choose a Data backup from Threema for Android or Threesea and enter its password. It brings your ID, contacts, groups, chats and media. The password stays on this device.",
-         "Choisissez une sauvegarde des données de Threema pour Android ou de Threesea et saisissez son mot de passe. Elle ramène votre ID, vos contacts, vos groupes, vos discussions et vos médias. Le mot de passe reste sur cet appareil."),
+        ("Choose a Data backup from Threema for Android or Threesail and enter its password. It brings your ID, contacts, groups, chats and media. The password stays on this device.",
+         "Choisissez une sauvegarde des données de Threema pour Android ou de Threesail et saisissez son mot de passe. Elle ramène votre ID, vos contacts, vos groupes, vos discussions et vos médias. Le mot de passe reste sur cet appareil."),
     "threesea-la-restore-one-phone":
         ("An ID works on one phone at a time: new messages go only to the phone that connected last.",
          "Un ID fonctionne sur un seul téléphone à la fois : les nouveaux messages ne vont qu’au dernier téléphone connecté."),
@@ -3300,8 +3300,8 @@ FR = {
         ("Your ID itself is not revoked: you can restore it later from Threema Safe, an ID backup or a Data backup — without one of them, the ID is lost. Chats and media come back only from a Data backup.",
          "L’ID lui-même n’est pas révoqué : vous pourrez le restaurer depuis Threema Safe, une sauvegarde d’ID ou une sauvegarde des données — sans l’une d’elles, l’ID est perdu. Les discussions et les médias ne reviennent que depuis une sauvegarde des données."),
     "threesea-la-delete-data-stays":
-        ("Pictures saved to the Threesea folder in Pictures, and backups and files you exported, stay on this device. A Threema Safe backup stays on the server.",
-         "Les images enregistrées dans le dossier Threesea des images, ainsi que les sauvegardes et les fichiers que vous avez exportés, restent sur cet appareil. Une sauvegarde Threema Safe reste sur le serveur."),
+        ("Pictures saved to the Threesail folder in Pictures, and backups and files you exported, stay on this device. A Threema Safe backup stays on the server.",
+         "Les images enregistrées dans le dossier Threesail des images, ainsi que les sauvegardes et les fichiers que vous avez exportés, restent sur cet appareil. Une sauvegarde Threema Safe reste sur le serveur."),
     "threesea-la-delete-data-linked":
         ("Your linked devices are removed from this ID first, which takes a connection. If this phone can't reach the server then, they stay linked and keep the ID.",
          "Vos appareils associés sont d’abord retirés de cet ID, ce qui demande une connexion. Si ce téléphone ne joint pas le serveur à ce moment-là, ils restent associés et gardent l’ID."),
@@ -3384,8 +3384,8 @@ FR = {
         ("Text",
          "Texte"),
     "threesea-la-data-passphrase-note":
-        ("If you forget it, Threesea can start fresh only without what it has stored on this phone. Your ID and chats can then come back from a backup, if you have one.",
-         "Si vous l’oubliez, Threesea ne peut repartir de zéro que sans ce qu’il a enregistré sur ce téléphone. Votre ID et vos discussions peuvent alors revenir d’une sauvegarde, si vous en avez une."),
+        ("If you forget it, Threesail can start fresh only without what it has stored on this phone. Your ID and chats can then come back from a backup, if you have one.",
+         "Si vous l’oubliez, Threesail ne peut repartir de zéro que sans ce qu’il a enregistré sur ce téléphone. Votre ID et vos discussions peuvent alors revenir d’une sauvegarde, si vous en avez une."),
     "threesea-me-try-again":
         ("Try again",
          "Réessayer"),
@@ -3650,8 +3650,8 @@ FR = {
         ("Not checked yet",
          "Pas encore vérifié"),
     "threesea-la-data-passphrase-about":
-        ("Your messages are stored encrypted with a key that is kept encrypted with this passphrase. Threesea asks for it every time it starts, also after restarting the phone or deleting its data folder, and only this passphrase opens it. It receives messages once it is entered. If you forget it, pull down where it is asked for to start fresh, without what Threesea has stored on this phone: Threema Safe or an ID backup brings your ID back, a Data backup your chats.",
-         "Vos messages sont enregistrés chiffrés avec une clé elle-même chiffrée par cette phrase secrète. Threesea la demande à chaque démarrage, y compris après un redémarrage du téléphone ou la suppression de son dossier de données, et seule cette phrase secrète l’ouvre. Il reçoit les messages une fois qu’elle est saisie. Si vous l’oubliez, tirez vers le bas là où elle est demandée pour repartir de zéro, sans ce que Threesea a enregistré sur ce téléphone : Threema Safe ou une sauvegarde d’ID ramène votre ID, une sauvegarde des données vos discussions."),
+        ("Your messages are stored encrypted with a key that is kept encrypted with this passphrase. Threesail asks for it every time it starts, also after restarting the phone or deleting its data folder, and only this passphrase opens it. It receives messages once it is entered. If you forget it, pull down where it is asked for to start fresh, without what Threesail has stored on this phone: Threema Safe or an ID backup brings your ID back, a Data backup your chats.",
+         "Vos messages sont enregistrés chiffrés avec une clé elle-même chiffrée par cette phrase secrète. Threesail la demande à chaque démarrage, y compris après un redémarrage du téléphone ou la suppression de son dossier de données, et seule cette phrase secrète l’ouvre. Il reçoit les messages une fois qu’elle est saisie. Si vous l’oubliez, tirez vers le bas là où elle est demandée pour repartir de zéro, sans ce que Threesail a enregistré sur ce téléphone : Threema Safe ou une sauvegarde d’ID ramène votre ID, une sauvegarde des données vos discussions."),
     "threesea-la-web-pair-grants":
         ("This code connects a browser to your Threema ID. That browser can read your contacts and chats and send messages in your name.",
          "Ce code connecte un navigateur à votre ID Threema. Ce navigateur peut lire vos contacts et vos discussions et envoyer des messages en votre nom."),
@@ -3722,8 +3722,8 @@ FR = {
         ("Removing the ID did not finish",
          "La suppression de l’ID n’est pas allée au bout"),
     "threesea-la-removal-stuck-hint":
-        ("Pull down to try again, or close Threesea and open it again (%1).",
-         "Tirez vers le bas pour réessayer, ou fermez Threesea et rouvrez-le (%1)."),
+        ("Pull down to try again, or close Threesail and open it again (%1).",
+         "Tirez vers le bas pour réessayer, ou fermez Threesail et rouvrez-le (%1)."),
     "threesea-he-enter-data-passphrase":
         ("Enter the passphrase of your stored data",
          "Saisissez la phrase secrète de vos données enregistrées"),
@@ -3740,14 +3740,14 @@ FR = {
         ("This picture keeps what its file says about it",
          "Cette image garde ce que son fichier dit d’elle"),
     "threesea-la-video-keeps-metadata-description":
-        ("Threesea can't remove the metadata of this file. It can hold where and when the video was made and on what device, and the recipient gets all of it, along with the file's name: %1. Sent as it is, it goes out as a plain file.",
-         "Threesea ne peut pas supprimer les métadonnées de ce fichier. Elles peuvent indiquer où, quand et avec quel appareil la vidéo a été filmée, et le destinataire les reçoit toutes, avec le nom du fichier : %1. Envoyée telle quelle, elle part comme simple fichier."),
+        ("Threesail can't remove the metadata of this file. It can hold where and when the video was made and on what device, and the recipient gets all of it, along with the file's name: %1. Sent as it is, it goes out as a plain file.",
+         "Threesail ne peut pas supprimer les métadonnées de ce fichier. Elles peuvent indiquer où, quand et avec quel appareil la vidéo a été filmée, et le destinataire les reçoit toutes, avec le nom du fichier : %1. Envoyée telle quelle, elle part comme simple fichier."),
     "threesea-la-picture-keeps-metadata-description":
-        ("Threesea can't remove the metadata of this file. It can hold where and when the picture was made and on what device, and the recipient gets all of it, along with the file's name: %1. Sent as it is, it goes out as a plain file.",
-         "Threesea ne peut pas supprimer les métadonnées de ce fichier. Elles peuvent indiquer où, quand et avec quel appareil l’image a été prise, et le destinataire les reçoit toutes, avec le nom du fichier : %1. Envoyée telle quelle, elle part comme simple fichier."),
+        ("Threesail can't remove the metadata of this file. It can hold where and when the picture was made and on what device, and the recipient gets all of it, along with the file's name: %1. Sent as it is, it goes out as a plain file.",
+         "Threesail ne peut pas supprimer les métadonnées de ce fichier. Elles peuvent indiquer où, quand et avec quel appareil l’image a été prise, et le destinataire les reçoit toutes, avec le nom du fichier : %1. Envoyée telle quelle, elle part comme simple fichier."),
     "threesea-la-ended-early":
-        ("Threesea ended before it was done",
-         "Threesea s’est arrêté avant d’avoir fini"),
+        ("Threesail ended before it was done",
+         "Threesail s’est arrêté avant d’avoir fini"),
     "threesea-la-ended-early-body":
         ("Your last files or draft did not reach the chat. Add them again there.",
          "Vos derniers fichiers ou votre brouillon ne sont pas arrivés dans la discussion. Ajoutez-les à nouveau là-bas."),
@@ -3797,8 +3797,8 @@ FR = {
         ("Start fresh",
          "Repartir de zéro"),
     "threesea-la-start-fresh-goes":
-        ("This deletes Threesea's own data on this phone: chats, contacts, media, settings and your Threema ID. Backups and pictures saved to your folders stay.",
-         "Ceci supprime les données propres à Threesea sur ce téléphone : discussions, contacts, médias, paramètres et votre ID Threema. Les sauvegardes et les images enregistrées dans vos dossiers restent."),
+        ("This deletes Threesail's own data on this phone: chats, contacts, media, settings and your Threema ID. Backups and pictures saved to your folders stay.",
+         "Ceci supprime les données propres à Threesail sur ce téléphone : discussions, contacts, médias, paramètres et votre ID Threema. Les sauvegardes et les images enregistrées dans vos dossiers restent."),
     "threesea-la-start-fresh-comes-back":
         ("You can then restore your ID from Threema Safe, an ID backup or a Data backup, and your chats from a Data backup. Without one of them, the ID is lost.",
          "Vous pourrez ensuite restaurer votre ID depuis Threema Safe, une sauvegarde d’ID ou une sauvegarde des données, et vos discussions depuis une sauvegarde des données. Sans l’une d’elles, l’ID est perdu."),
@@ -3827,11 +3827,11 @@ FR = {
         ("Map data © OpenMapTiles © OpenStreetMap contributors (ODbL), from Threema's map server.",
          "Données cartographiques © OpenMapTiles © contributeurs d’OpenStreetMap (ODbL), depuis le serveur de cartes de Threema."),
     "threesea-la-key-confirmation-notification":
-        ("Threesea is waiting for your OK",
-         "Threesea attend votre accord"),
+        ("Threesail is waiting for your OK",
+         "Threesail attend votre accord"),
     "threesea-la-key-confirmation-notification-body":
-        ("After a restart the phone asks once whether Threesea may read the key to its data. Confirm that to receive messages.",
-         "Après un redémarrage, le téléphone demande une fois si Threesea peut lire la clé de ses données. Confirmez pour recevoir les messages."),
+        ("After a restart the phone asks once whether Threesail may read the key to its data. Confirm that to receive messages.",
+         "Après un redémarrage, le téléphone demande une fois si Threesail peut lire la clé de ses données. Confirmez pour recevoir les messages."),
     "threesea-me-open-in-maps":
         ("Open in maps app",
          "Ouvrir dans l’app de cartes"),
@@ -3945,7 +3945,7 @@ def fill(path, table):
     return missing, stale
 
 
-missing, stale = fill("translations/harbour-threesea-fr.ts", FR)
+missing, stale = fill("translations/harbour-threesail-fr.ts", FR)
 for key in stale:
     print(f"English changed, translate again: {key}", file=sys.stderr)
 if missing:

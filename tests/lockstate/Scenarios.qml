@@ -1349,7 +1349,7 @@ QtObject {
                 check("published", fakes.dbus.tokensAsked.join(", "), "call new")
                 check("nobody named", [n.summary, n.body, n.previewSummary, n.previewBody].join("|"),
                       "threesea-la-call-incoming||threesea-la-call-incoming|")
-                check("no picture of anybody", n.appIcon, "harbour-threesea")
+                check("no picture of anybody", n.appIcon, "harbour-threesail")
                 backend.callerOverLock = true
                 backend.notificationSettingsChanged()
             }, 300],

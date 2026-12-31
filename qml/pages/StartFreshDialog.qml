@@ -28,15 +28,15 @@ Dialog {
             // Threesea D (ADR 0042) has no ID of its own to lose: it is linked again.
             InfoLabel {
                 text: backend.linked
-                      //% "This deletes Threesea D's own data on this phone: chats, contacts, media and settings. Pictures saved to your folders stay."
+                      //% "This deletes Threesail D's own data on this phone: chats, contacts, media and settings. Pictures saved to your folders stay."
                       ? qsTrId("threesea-la-start-fresh-goes-linked")
-                      //% "This deletes Threesea's own data on this phone: chats, contacts, media, settings and your Threema ID. Backups and pictures saved to your folders stay."
+                      //% "This deletes Threesail's own data on this phone: chats, contacts, media, settings and your Threema ID. Backups and pictures saved to your folders stay."
                       : qsTrId("threesea-la-start-fresh-goes")
             }
 
             Repeater {
                 model: backend.linked ? [
-                    //% "You can then link Threesea D again in your Threema app. Messages from before that stay on your other devices."
+                    //% "You can then link Threesail D again in your Threema app. Messages from before that stay on your other devices."
                     qsTrId("threesea-la-start-fresh-comes-back-linked"),
                     //% "Your Threema app still lists this device under Linked devices: remove it there."
                     qsTrId("threesea-la-start-fresh-listed-linked")

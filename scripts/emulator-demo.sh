@@ -21,14 +21,14 @@ case $WHAT in
     call)
         ssh -p 2223 $OPTS root@127.0.0.1 "su - defaultuser -c '
             dbus-send --session --print-reply=literal \
-              --dest=org.threesea.harbour-threesea / \
-              org.threesea.harbourthreesea.demoCall string:${2:-DEMO0001} boolean:${3:-false}' >/dev/null"
+              --dest=org.threesail.harbour-threesail / \
+              org.threesail.harbourthreesail.demoCall string:${2:-DEMO0001} boolean:${3:-false}' >/dev/null"
         echo "demo call: rings"
         exit 0 ;;
     *) echo "usage: $0 [add|remove|call]" >&2; exit 2 ;;
 esac
 ssh -p 2223 $OPTS root@127.0.0.1 "su - defaultuser -c '
     dbus-send --session --print-reply=literal \
-      --dest=org.threesea.harbour-threesea / \
-      org.threesea.harbourthreesea.demoData boolean:$REMOVE' >/dev/null"
+      --dest=org.threesail.harbour-threesail / \
+      org.threesail.harbourthreesail.demoData boolean:$REMOVE' >/dev/null"
 echo "demo data: $WHAT requested (watch the app, or the log for \"demo data\")"

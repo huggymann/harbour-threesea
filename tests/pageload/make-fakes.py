@@ -36,7 +36,7 @@ OBJECTS = {
     "callWindow": ("callwindow.h", "CallWindow"),
     "softSound": ("softsound.h", "SoftSound"),
 }
-# C++ items as plain QML items with the class's properties and signals: harbour.threesea's name ->
+# C++ items as plain QML items with the class's properties and signals: harbour.threesail's name ->
 # (header, class).
 ITEMS = {
     "AnimatedMedia": ("animatedimage.h", "AnimatedImage"),
@@ -60,7 +60,7 @@ DEFAULTS = {"string": '""', "bool": "false", "int": "0", "real": "0"}
 def values(flavour):
     full = "true" if flavour in ("full", "linked") else "false"
     linked = flavour == "linked"
-    app_id = "harbour-threesea-d" if linked else "harbour-threesea"
+    app_id = "harbour-threesail-d" if linked else "harbour-threesail"
     return {
         "backend": {
             "state": '"starting"',
@@ -71,10 +71,10 @@ def values(flavour):
             "emulator": "true",
             "linked": "true" if linked else "false",
             "appId": '"%s"' % app_id,
-            "appName": '"Threesea D"' if linked else '"Threesea"',
-            "dbusService": '"org.threesea.%s"' % app_id,
-            "dbusInterface": '"org.threesea.harbourthreesea"',
-            "callCategory": '"x-threesea-d.call"' if linked else '"x-threesea.call"',
+            "appName": '"Threesail D"' if linked else '"Threesail"',
+            "dbusService": '"org.threesail.%s"' % app_id,
+            "dbusInterface": '"org.threesail.harbourthreesail"',
+            "callCategory": '"x-threesail-d.call"' if linked else '"x-threesail.call"',
         },
         "calls": {"supported": full, "state": '"idle"'},
         "groupCalls": {"supported": full, "state": '"idle"'},

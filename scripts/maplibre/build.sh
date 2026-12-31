@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # Build the map renderer for one architecture, once, into target/maplibre/<sfos>-<arch>/:
 # libQMapLibre.so.3 (MapLibre Native's Qt bindings) and the QML module MapboxMap
-# (mapbox-gl-qml), both bundled privately under /usr/share/harbour-threesea/lib like Pure Maps'
+# (mapbox-gl-qml), both bundled privately under /usr/share/harbour-threesail/lib like Pure Maps'
 # Jolla Store build does. A finished build is kept (stamp files with the pins and options), so
 # scripts/sdk-build.sh only pays for it the first time; delete the directory to rebuild.
 #

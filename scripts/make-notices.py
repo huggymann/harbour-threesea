@@ -145,11 +145,11 @@ def main():
     texts[unicode[0]].insert(0, "Unicode CLDR (emoji annotations, the emoji search terms)")
 
     out = []
-    out.append("Threesea: third-party notices")
+    out.append("Threesail: third-party notices")
     out.append("")
-    out.append("Threesea is free software under the GNU Affero General Public License, version 3")
+    out.append("Threesail is free software under the GNU Affero General Public License, version 3")
     out.append("(AGPL-3.0-only), in the file LICENSE next to this one. Its source code:")
-    out.append("https://github.com/huggymann/harbour-threesea")
+    out.append("https://github.com/huggymann/threesail")
     out.append("It contains libthreema and code adapted from threema-android, both by Threema AG")
     out.append("(https://github.com/threema-ch/threema-android), under the same licence.")
     out.append("")

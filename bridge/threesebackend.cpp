@@ -213,7 +213,7 @@ void ThreeseBackend::tellWhatIsLost()
         return;
     }
     qWarning("threesea: ended with %d files or drafts unfinished", m_mustArrive.size());
-    //% "Threesea ended before it was done"
+    //% "Threesail ended before it was done"
     const QString summary = qtTrId("threesea-la-ended-early");
     //% "Your last files or draft did not reach the chat. Add them again there."
     const QString body = qtTrId("threesea-la-ended-early-body");

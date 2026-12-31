@@ -2,7 +2,7 @@
 # The main app's pages, under qml/: the license, the ID's setup and restore, Threema Safe, the ID
 # and Data backups, the revocation password, the e-mail and phone links, linking and removing
 # devices, Threema Web. Threesea D (ADR 0042) is a linked device, whose core refuses all of that:
-# its package leaves these out (rpm/harbour-threesea.spec), its page test skips them
+# its package leaves these out (rpm/harbour-threesail.spec), its page test skips them
 # (scripts/test-pages.sh), and a page it keeps that opens one of them must ask backend.linked
 # first (scripts/check-qml.py). Threesea's package leaves out pages/LinkSetupPage.qml.
 pages/DataBackupImportDialog.qml

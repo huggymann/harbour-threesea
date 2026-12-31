@@ -145,7 +145,7 @@ Page {
                 checked: page.lock !== null && page.lock.appLock
                 //% "Lock the app"
                 text: qsTrId("threesea-la-lock-app")
-                //% "Ask when Threesea starts, and when you come back to it after the time you choose. Private chats always ask."
+                //% "Ask when Threesail starts, and when you come back to it after the time you choose. Private chats always ask."
                 description: qsTrId("threesea-la-lock-app-description")
                 onClicked: {
                     var options = page.current()
@@ -172,9 +172,9 @@ Page {
             // Threesea D (ADR 0042) has no backup to restore from: it is linked again.
             InfoLabel {
                 text: backend.linked
-                      //% "With a lock you can also make chats private: they are hidden from the chat list and are opened from its bottom menu. If you forget the app lock's PIN or passphrase, the way back in is to delete Threesea D's data folder .local/share/org.threesea/harbour-threesea-d with the chats and media in it, restart the phone and link Threesea D again in your Threema app, where you remove its old entry under Linked devices. A passphrase for the stored data stays set: Threesea D asks for it first."
+                      //% "With a lock you can also make chats private: they are hidden from the chat list and are opened from its bottom menu. If you forget the app lock's PIN or passphrase, the way back in is to delete Threesail D's data folder .local/share/org.threesail/harbour-threesail-d with the chats and media in it, restart the phone and link Threesail D again in your Threema app, where you remove its old entry under Linked devices. A passphrase for the stored data stays set: Threesail D asks for it first."
                       ? qsTrId("threesea-la-app-lock-about-linked")
-                      //% "With a lock you can also make chats private: they are hidden from the chat list and are opened from its bottom menu. If you forget the app lock's PIN or passphrase, the way back in is to delete Threesea's data folder .local/share/org.threesea/harbour-threesea with the chats and media in it, restart the phone and restore from a backup. A passphrase for the stored data stays set: Threesea asks for it first."
+                      //% "With a lock you can also make chats private: they are hidden from the chat list and are opened from its bottom menu. If you forget the app lock's PIN or passphrase, the way back in is to delete Threesail's data folder .local/share/org.threesail/harbour-threesail with the chats and media in it, restart the phone and restore from a backup. A passphrase for the stored data stays set: Threesail asks for it first."
                       : qsTrId("threesea-la-app-lock-about")
                 font.pixelSize: Theme.fontSizeSmall
             }

@@ -1,6 +1,6 @@
 [package]
 name = "threesea-core"
-description = "Application core of harbour-threesea, a Threema client for Sailfish OS"
+description = "Application core of harbour-threesail, a Threema client for Sailfish OS"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

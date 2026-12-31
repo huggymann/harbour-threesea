@@ -32,7 +32,7 @@ Check every picture before committing it. In particular:
 
 1. Build and install: `scripts/sdk-build.sh i486 && scripts/emulator-deploy.sh`.
 2. Stop the app and copy its data aside:
-   `cp -a ~/.local/share/org.threesea/harbour-threesea ~/threesea-backup` on the emulator.
+   `cp -a ~/.local/share/org.threesail/harbour-threesail ~/threesea-backup` on the emulator.
 3. Start the app, confirm the Secrets prompt at once if it appears (left waiting, it times out and
    the app reports a missing database key), and run `scripts/emulator-demo.sh remove`, then `add`.
 4. Long-press each real chat in the list, Delete chat. This changes the copy in use only.

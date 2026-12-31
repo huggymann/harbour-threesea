@@ -132,7 +132,7 @@ There are two independently reachable resource problems:
 
 ### S07 — D-Bus notification actions bypass caller and lock checks
 
-**Locations:** [dbusinterface.cpp](../bridge/dbusinterface.cpp), exported slots at line 29, `reply` at 61 and `markRead` at 67; [harbour-threesea.qml](../qml/harbour-threesea.qml), handlers at lines 558 and 562.
+**Locations:** [dbusinterface.cpp](../bridge/dbusinterface.cpp), exported slots at line 29, `reply` at 61 and `markRead` at 67; [harbour-threesail.qml](../qml/harbour-threesail.qml), handlers at lines 558 and 562.
 
 The session-bus object exposes notification reply and mark-read operations without verifying the caller. Their QML handlers invoke `sendText` and `markRead` without consulting the application/private-chat lock. The open-chat path has a visibility gate; it does not protect these separate action paths.
 

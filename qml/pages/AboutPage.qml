@@ -77,9 +77,9 @@ Page {
             Repeater {
                 //% "Made with Claude Code (Anthropic) and audited with OpenAI Codex, directed and tested by a human maintainer. A research and experimentation project."
                 model: [qsTrId("threesea-la-disclaimer-ai"),
-                        //% "AI makes mistakes, also in security-relevant code. There is no warranty: you use Threesea at your own risk."
+                        //% "AI makes mistakes, also in security-relevant code. There is no warranty: you use Threesail at your own risk."
                         qsTrId("threesea-la-disclaimer-warranty"),
-                        //% "Unofficial: not affiliated with, endorsed or supported by Threema AG. Threema doesn't actively block third-party apps that play fair, as Threesea aims to, but that isn't a permission. Keep a backup of your ID."
+                        //% "Unofficial: not affiliated with, endorsed or supported by Threema AG. Threema doesn't actively block third-party apps that play fair, as Threesail aims to, but that isn't a permission. Keep a backup of your ID."
                         qsTrId("threesea-la-disclaimer-threema")]
                 Label {
                     x: Theme.horizontalPageMargin
@@ -209,7 +209,7 @@ Page {
                 wrapMode: Text.Wrap
                 font.pixelSize: Theme.fontSizeSmall
                 color: Theme.highlightColor
-                //% "Copyright © 2026 the Threesea developers. libthreema and the code taken from threema-android: copyright Threema AG."
+                //% "Copyright © 2026 the Threesail developers. libthreema and the code taken from threema-android: copyright Threema AG."
                 text: qsTrId("threesea-la-license-copyright")
             }
 
@@ -222,7 +222,7 @@ Page {
                 color: Theme.highlightColor
                 linkColor: Theme.primaryColor
                 //% "Source code and bug reports: %1"
-                plainText: qsTrId("threesea-la-license-source").arg("https://github.com/huggymann/harbour-threesea")
+                plainText: qsTrId("threesea-la-license-source").arg("https://github.com/huggymann/threesail")
             }
         }
 

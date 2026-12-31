@@ -75,7 +75,7 @@ Expose “Import Android data backup” in Settings → Backup, so that a restor
 
 Proposed command lifecycle: start inspection → poll/receive progress → receive preview plus opaque job token → apply token → progress → completion summary; cancel/retry explicitly. A token binds to the same validated archive bytes and chosen options, not merely a mutable path. Passwords must not enter logs, command-line arguments, persisted settings or reports. Keep secrets out of generic Debug output and clear QML password fields on completion/cancel. Clear password-owning buffers where supported.
 
-`harbour-threesea.desktop` already requests Documents and Downloads. Still test real Sailjail picker access: normalize local file URLs in the bridge and pass a stable readable handle or protected encrypted source copy into the worker. Do not load an entire multi-gigabyte ZIP into `Command` JSON or existing attachment buffers.
+`harbour-threesail.desktop` already requests Documents and Downloads. Still test real Sailjail picker access: normalize local file URLs in the bridge and pass a stable readable handle or protected encrypted source copy into the worker. Do not load an entire multi-gigabyte ZIP into `Command` JSON or existing attachment buffers.
 
 ### Worker and persistence design
 

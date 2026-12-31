@@ -57,15 +57,15 @@ Page {
                 title: page.refused
                        //% "License key"
                        ? qsTrId("threesea-he-license-key")
-                       //% "Welcome to Threesea"
+                       //% "Welcome to Threesail"
                        : qsTrId("threesea-he-welcome")
             }
 
             InfoLabel {
                 text: page.refused
-                      //% "Threesea stays offline until a license key is accepted. Your chats stay on this device."
+                      //% "Threesail stays offline until a license key is accepted. Your chats stay on this device."
                       ? qsTrId("threesea-la-license-refused")
-                      //% "Threesea is an unofficial Threema client for Sailfish OS. It needs a Threema Libre license key, which you can buy in the Threema Shop (shop.threema.ch)."
+                      //% "Threesail is an unofficial Threema client for Sailfish OS. It needs a Threema Libre license key, which you can buy in the Threema Shop (shop.threema.ch)."
                       : qsTrId("threesea-la-license-intro")
             }
 

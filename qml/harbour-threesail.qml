@@ -102,7 +102,7 @@ ApplicationWindow {
             if (n && n.body === body) return
             // The last run's, taken over.
             clearNotification("appLocked")
-            //% "Threesea is locked"
+            //% "Threesail is locked"
             plainNotification("locked", qsTrId("threesea-la-locked-notification"), body)
         }
     }
@@ -146,9 +146,9 @@ ApplicationWindow {
         onTriggered: {
             if (!backend.awaitingKeyConfirmation || Qt.application.state === Qt.ApplicationActive
                     || notifications["keyConfirmation"]) return
-            //% "Threesea is waiting for your OK"
+            //% "Threesail is waiting for your OK"
             plainNotification("keyConfirmation", qsTrId("threesea-la-key-confirmation-notification"),
-                              //% "After a restart the phone asks once whether Threesea may read the key to its data. Confirm that to receive messages."
+                              //% "After a restart the phone asks once whether Threesail may read the key to its data. Confirm that to receive messages."
                               qsTrId("threesea-la-key-confirmation-notification-body"))
         }
     }
@@ -157,9 +157,9 @@ ApplicationWindow {
     // there is no other way to find out.
     function licenseNotification() {
         if (Qt.application.state === Qt.ApplicationActive || notifications["license"]) return
-        //% "Threesea is offline"
+        //% "Threesail is offline"
         plainNotification("license", qsTrId("threesea-la-license-notification"),
-                          //% "Threema no longer accepts this license key. Open Threesea to check it."
+                          //% "Threema no longer accepts this license key. Open Threesail to check it."
                           qsTrId("threesea-la-license-notification-body"))
     }
 
@@ -213,11 +213,11 @@ ApplicationWindow {
         if (reason.kind === "server") return reason.text
         //% "Threema's server keeps closing the connection during login."
         if (reason.kind === "loginRefused") return qsTrId("threesea-la-reason-login-refused")
-        //% "Another device keeps taking over this Threema ID. An ID works on one phone at a time, so Threesea tries again every 10 minutes."
+        //% "Another device keeps taking over this Threema ID. An ID works on one phone at a time, so Threesail tries again every 10 minutes."
         if (reason.kind === "anotherConnection") return qsTrId("threesea-la-reason-another-connection")
         switch (reason.code) {
         case 4110:
-            //% "Threema's server for linked devices no longer accepts this version of Threesea."
+            //% "Threema's server for linked devices no longer accepts this version of Threesail."
             return qsTrId("threesea-la-reason-mediator-version")
         case 4111:
             //% "Threema's server for linked devices turned this device away: this Threema ID has reached its limit of linked devices."
@@ -878,7 +878,7 @@ ApplicationWindow {
                 window.showShare()
             } else if (window.pendingShare !== null) {
                 window.pendingShare = null
-                //% "Set up Threesea first, then share this again"
+                //% "Set up Threesail first, then share this again"
                 Notices.show(qsTrId("threesea-la-share-before-setup"), Notice.Long, Notice.Center)
             }
             // showUpdate() asks again for later if it still can't.
@@ -1080,7 +1080,7 @@ ApplicationWindow {
         appIcon: backend.appId
         //% "Saving messages failed"
         summary: qsTrId("threesea-la-storage-problem-title")
-        //% "Threesea can't write to its data, so new messages wait on the server, for a limited time. Check that this device has free storage. The log in Settings, Advanced has the error code."
+        //% "Threesail can't write to its data, so new messages wait on the server, for a limited time. Check that this device has free storage. The log in Settings, Advanced has the error code."
         body: qsTrId("threesea-la-storage-problem-body")
         previewSummary: summary
         previewBody: body
@@ -1963,12 +1963,12 @@ ApplicationWindow {
             repliesOnTheirWay = ({})
             forgetNotifications()
         } else if (removed) {
-            //% "Threesea was removed from this device"
+            //% "Threesail was removed from this device"
             plainNotification("installChanged", qsTrId("threesea-la-removed"),
                               //% "Close it to end it."
                               qsTrId("threesea-la-removed-body"))
         } else if (windowOpen) {
-            //% "Threesea was updated"
+            //% "Threesail was updated"
             plainNotification("installChanged", qsTrId("threesea-la-updated"),
                               //% "Close it and open it again to use the new version."
                               qsTrId("threesea-la-updated-body"))
@@ -2021,9 +2021,9 @@ ApplicationWindow {
 
     function replyEnded(kept) {
         plainNotification("replyNotSent", qsTrId("threesea-la-reply-not-sent"), kept
-                          //% "Threesea ended before sending it. Your text is kept as a draft in its chat."
+                          //% "Threesail ended before sending it. Your text is kept as a draft in its chat."
                           ? qsTrId("threesea-la-reply-not-sent-ended-kept")
-                          //% "Threesea ended before sending it. Write it again in the chat."
+                          //% "Threesail ended before sending it. Write it again in the chat."
                           : qsTrId("threesea-la-reply-not-sent-ended"))
     }
 
@@ -2160,17 +2160,17 @@ ApplicationWindow {
         groupCallName = ""
         voiceFrom = ""
         if (linkedDevicesRemain) Notices.show(backend.linked
-                                              //% "This phone could not reach the server, so Threesea D may still be listed as linked. Remove it in your Threema app under Linked devices."
+                                              //% "This phone could not reach the server, so Threesail D may still be listed as linked. Remove it in your Threema app under Linked devices."
                                               ? qsTrId("threesea-la-remove-device-remains")
                                               //% "This phone could not reach the server, so your linked devices stay linked to this ID."
                                               : qsTrId("threesea-la-delete-data-linked-remain"), Notice.Long, Notice.Center)
         // Threesea D dropped from the device group (ADR 0042): told here, and in the background
         // by a notification, as nothing else would say why the chats are gone.
         if (dropped) {
-            //% "Threesea D was removed from your ID's linked devices, so its data on this phone was deleted. To use it again, link it in your Threema app."
+            //% "Threesail D was removed from your ID's linked devices, so its data on this phone was deleted. To use it again, link it in your Threema app."
             var droppedText = qsTrId("threesea-la-dropped-from-group")
             Notices.show(droppedText, Notice.Long, Notice.Center)
-            //% "Threesea D is no longer linked"
+            //% "Threesail D is no longer linked"
             if (Qt.application.state !== Qt.ApplicationActive) plainNotification("droppedFromGroup", qsTrId("threesea-la-dropped-from-group-notification"), droppedText)
         }
     }
@@ -2221,7 +2221,7 @@ ApplicationWindow {
         if (backend.state === "error" && NotificationActions.drop()) {
             //% "Your reply was not sent"
             plainNotification("replyNotSent", qsTrId("threesea-la-reply-not-sent"),
-                              //% "Threesea could not start. Open it to see why."
+                              //% "Threesail could not start. Open it to see why."
                               qsTrId("threesea-la-reply-not-sent-body"))
         }
         leaveAfterActions()
@@ -2250,7 +2250,7 @@ ApplicationWindow {
                 notifications[key] = n
             }
             n.summary = qsTrId("threesea-la-reply-not-sent")
-            //% "It is sent when you next open Threesea."
+            //% "It is sent when you next open Threesail."
             n.body = qsTrId("threesea-la-reply-not-sent-yet")
             n.previewSummary = n.summary
             n.previewBody = n.body
@@ -2343,7 +2343,7 @@ ApplicationWindow {
     function replyLost() {
         if (notifications["replyNotSent"]) return
         plainNotification("replyNotSent", qsTrId("threesea-la-reply-not-sent"),
-                          //% "It reached Threesea too late. Write it again in the chat."
+                          //% "It reached Threesail too late. Write it again in the chat."
                           qsTrId("threesea-la-reply-not-sent-late"))
     }
 
@@ -2443,7 +2443,7 @@ ApplicationWindow {
                     text += (text.length > 0 ? "\n" : "") + resource.data
                 }
             }
-            //% "Files of Threesea's own were left out of what was shared"
+            //% "Files of Threesail's own were left out of what was shared"
             if (own) Notices.show(qsTrId("threesea-la-share-own-files"), Notice.Long, Notice.Center)
             if (!own || files.length > 0 || text.length > 0) window.receiveShare(files, text)
             else dbus.activate()
@@ -2800,7 +2800,7 @@ ApplicationWindow {
                 if (data.active) storageNotification.publish()
                 else storageNotification.close()
             } else if (name === "updateAvailable") {
-                //% "Threesea %1 is available"
+                //% "Threesail %1 is available"
                 updateNotification.summary = qsTrId("threesea-la-update-notification").arg(data.version)
                 //% "Tap for details and the download page."
                 updateNotification.body = qsTrId("threesea-la-update-notification-body")

@@ -2,7 +2,7 @@
 import QtQuick 2.6
 import Sailfish.Silica 1.0
 
-// About → a licence text the package installs (/usr/share/harbour-threesea/licenses): the AGPL or
+// About → a licence text the package installs (/usr/share/harbour-threesail/licenses): the AGPL or
 // the third-party notices. Shown in pieces of a few paragraphs, so that the long notices never
 // become one huge text item.
 Page {
@@ -33,7 +33,7 @@ Page {
             pieces = result
             loading = false
         }
-        // The QML lives in /usr/share/harbour-threesea/qml/pages.
+        // The QML lives in /usr/share/harbour-threesail/qml/pages.
         xhr.open("GET", Qt.resolvedUrl("../../licenses/" + file))
         xhr.send()
     }

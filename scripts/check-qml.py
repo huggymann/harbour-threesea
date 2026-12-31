@@ -51,7 +51,7 @@ ALLOWED_IMPORTS = {
     "Sailfish.Silica": {"1.0"},
     "org.nemomobile.contacts": {"1.0"},
     # Our own, registered by the app itself.
-    "harbour.threesea": {"1.0"},
+    "harbour.threesail": {"1.0"},
     # The map renderer's module, shipped in the package (scripts/maplibre; the validator takes a
     # module the package brings along).
     "MapboxMap": {"1.0"},
@@ -310,7 +310,7 @@ def check_texts(errors):
         if not commented:
             errors.append("no //% comment for " + text_id)
     for path in sorted((ROOT / "translations").glob("*.ts")):
-        base = path.name == "harbour-threesea.ts"
+        base = path.name == "harbour-threesail.ts"
         for message in ET.parse(path).iter("message"):
             translation = message.find("translation")
             if message.get("numerus") == "yes":

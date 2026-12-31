@@ -907,7 +907,7 @@ async fn download(
     }
 }
 
-/// A received photo or video on its way to `<Pictures>/Threesea` (`Threesea D` on a linked device;
+/// A received photo or video on its way to `<Pictures>/Threesail` (`Threesail D` on a linked device;
 /// Android's "Auto-save to gallery"),
 /// unencrypted, as the user asked. Voice messages and other files stay in the app, and so does
 /// everything of a private chat (ADR 0009): [`Self::of`] checks that on the core thread, after the
@@ -5321,7 +5321,7 @@ mod tests {
             .unwrap();
         store.set_private("CCCCCCCC", true).unwrap();
         let saved = || {
-            std::fs::read_dir(pictures.join("Threesea"))
+            std::fs::read_dir(pictures.join("Threesail"))
                 .map(Iterator::count)
                 .unwrap_or(0)
         };
@@ -5330,7 +5330,7 @@ mod tests {
             &store,
             private.id,
             b"\xff\xd8\xffprivate",
-            &pictures.join("Threesea"),
+            &pictures.join("Threesail"),
         );
         assert_eq!(saved(), 0);
 
@@ -5338,7 +5338,7 @@ mod tests {
             &store,
             open.id,
             b"\xff\xd8\xffopen",
-            &pictures.join("Threesea"),
+            &pictures.join("Threesail"),
         );
         assert_eq!(saved(), 1);
     }
@@ -5358,7 +5358,7 @@ mod tests {
                 .id
         };
         let saved = || {
-            let mut names: Vec<_> = std::fs::read_dir(pictures.join("Threesea"))
+            let mut names: Vec<_> = std::fs::read_dir(pictures.join("Threesail"))
                 .map(|entries| {
                     entries
                         .map(|entry| entry.unwrap().file_name().into_string().unwrap())
@@ -5374,7 +5374,7 @@ mod tests {
             &store,
             renamed,
             b"\xff\xd8\xffphoto",
-            &pictures.join("Threesea"),
+            &pictures.join("Threesail"),
         );
         assert_eq!(saved(), ["x.desktop.jpg"]);
 
@@ -5384,14 +5384,14 @@ mod tests {
             &store,
             mislabelled,
             b"II*\0tiff",
-            &pictures.join("Threesea"),
+            &pictures.join("Threesail"),
         );
         let unknown = insert(3, json!({"mediaType": "image/tiff", "name": "z.tiff"}));
         auto_save(
             &store,
             unknown,
             b"\xff\xd8\xffphoto",
-            &pictures.join("Threesea"),
+            &pictures.join("Threesail"),
         );
         assert_eq!(saved(), ["x.desktop.jpg"]);
     }

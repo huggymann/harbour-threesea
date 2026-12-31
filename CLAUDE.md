@@ -1,4 +1,4 @@
-# CLAUDE.md — harbour-threesea (unofficial Sailfish OS client, works with Threema Libre licenses)
+# CLAUDE.md — harbour-threesail (unofficial Sailfish OS client, works with Threema Libre licenses)
 
 This file is the standing brief for Claude Code working in this repository. Read it fully before
 doing anything. It describes the goal, the chosen stack, the constraints, the phased plan and the
@@ -15,10 +15,11 @@ licenses bought in the Threema Shop, uses no Google services, runs in the backgr
 home among Jolla's apps. No custom or flashy UI elements; when Silica or a Jolla app has a pattern, use it
 (see `docs/ui-guidelines.md`). Long-term every Threema feature is in scope.
 
-The app is called **harbour-threesea** ("Threesea" in the launcher) — we do not use Threema's
+The app is called **harbour-threesail** ("Threesail" in the launcher; "Threesea" up to 0.5.4 and in
+older docs and code comments) — we do not use Threema's
 name or logo as our own, and we state that we are unofficial.
 
-**Threesea D** (package `harbour-threesea-d`, "Threesea D" in the launcher) is a second build of
+**Threesea D** (package `harbour-threesail-d`, "Threesea D" in the launcher) is a second build of
 this repository (ADR 0042; user decisions 2026-12-27): a *linked device* of an ID whose licensed
 main app runs elsewhere, like Threema for Desktop. No license and no ID of its own, set up only by
 linking; Full flavour only, released on GitHub only. One role value (`linkedDevice`) decides every
@@ -67,7 +68,7 @@ over Rust here.
 ## 3. Repository layout (create and keep to this)
 
 ```
-harbour-threesea/
+harbour-threesail/
   CLAUDE.md                 this file
   README.md                 user-facing: what works, how to build, how to install
   LICENSE                   AGPL-3.0
@@ -121,15 +122,15 @@ harbour-threesea/
                             QML warning fails), lockstate (the window's QML on
                             real Silica, no window system)
   rpm/
-    harbour-threesea.spec   %bcond_with full selects the Full flavour (ADR 0010, 0014),
+    harbour-threesail.spec   %bcond_with full selects the Full flavour (ADR 0010, 0014),
                             %bcond_with store a store's build without the GitHub update check
                             (STORE=1), %bcond_with demo the emulator's demo data, %bcond_with
-                            linked Threesea D (package harbour-threesea-d, always Full, ADR 0042;
+                            linked Threesea D (package harbour-threesail-d, always Full, ADR 0042;
                             FLAVOUR=linked)
     main-app-pages.txt      the main app's pages, left out of Threesea D's package
   systemd/                  Full only: user service starting the app at login (one per app)
   notifications/            Full only: lipstick's category of the incoming call's notification
-                            (x-threesea.call, x-threesea-d.call)
+                            (x-threesail.call, x-threesail-d.call)
   scripts/                  sdk-build.sh = full Docker build (sdk/Dockerfile), docker-check.sh =
                             check.sh with Docker only (check-image/Dockerfile), build-core.sh,
                             maplibre/ (the bundled map renderer: pins, build, our patch),
@@ -142,9 +143,9 @@ harbour-threesea/
                             flavours for all architectures), weekly cargo audit, Dependabot for
                             the actions, releases from the `release` branch (docs/release.md),
                             issue templates
-  harbour-threesea.desktop
-  harbour-threesea-d.desktop  Threesea D's launcher entry (ADR 0042)
-  harbour-threesea.pro      `CONFIG+=linked` builds Threesea D (target harbour-threesea-d,
+  harbour-threesail.desktop
+  harbour-threesail-d.desktop  Threesea D's launcher entry (ADR 0042)
+  harbour-threesail.pro      `CONFIG+=linked` builds Threesea D (target harbour-threesail-d,
                             THREESEA_LINKED; the names in bridge/appidentity.h)
   Cargo.toml                Rust workspace (excludes third_party), rust-toolchain.toml
   README.md, CHANGELOG.md, SECURITY.md
@@ -678,9 +679,9 @@ Open questions:
 - How Chum builds us: OBS builds from source in `%build`, but the SFOS 5.1/5.2 repos only have
   Rust 1.75 — need Chum's newer Rust packages or a Rust ≥ 1.95 from sailfishos/rust. Until then
   releases come from GitHub Actions (ADR 0014).
-- OrganizationName for Sailjail (`org.threesea`, needs the user's decision before the first store
+- OrganizationName for Sailjail (`org.threesail`, needs the user's decision before the first store
   release): keep it, or change it? Sailjail derives the data folder
-  (`~/.local/share/org.threesea/harbour-threesea`) and the Secrets access from it, so a change
+  (`~/.local/share/org.threesail/harbour-threesail`) and the Secrets access from it, so a change
   would leave every installed copy without its ID, chats and database key unless the update
   first moves the data folder and the key in Secrets over (and the D-Bus names, the systemd unit
   and the notifications' actions change with it). Nothing changes until it is decided

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import QtQuick 2.6
 import Sailfish.Silica 1.0
-import harbour.threesea 1.0
+import harbour.threesail 1.0
 
 // One participant of a group call: the square picture (the theme's contact icon without one),
 // their camera's picture over it while it is on, the name at the bottom on a dark ramp, a
